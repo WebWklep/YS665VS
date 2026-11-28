@@ -112,7 +112,7 @@ header h1 span:last-child{display:none!important}
 
 /* BOGDAIZBERG — independent 3D descent module */
 .berg-tabs{display:flex;gap:0;border-bottom:1px solid #e5e5e5;margin:8px 0 14px;flex-wrap:wrap}.berg-tab{height:34px;padding:0 14px;border:1px solid transparent;border-bottom:0;background:#fff;color:#999;font:9px "Courier New",monospace}.berg-tab.active{border-color:#e5e5e5;color:#171717;font-weight:700}.berg-tab:disabled{opacity:.45;cursor:default}.berg-stage{position:relative;width:100%;height:clamp(390px,68vh,680px);min-height:350px;overflow:hidden;background:#020609;border:1px solid #151d22}.berg-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}.berg-depth-readout{position:absolute;top:16px;left:17px;display:flex;flex-direction:column;gap:5px;color:#82949d;font:9px "Courier New",monospace;pointer-events:none}.berg-depth-readout strong{color:#e0edf1;font-size:11px;font-weight:400}.berg-stage-caption{position:absolute;right:15px;bottom:13px;color:#61727a;font:8px "Courier New",monospace;letter-spacing:.08em;pointer-events:none}.berg-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #e8e8e8}.berg-control-group,.berg-depth-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.berg-speed-label,.berg-depth-control label{color:#999;font:9px "Courier New",monospace}.berg-controls select{height:32px;border:1px solid #ddd;background:white;padding:0 8px;font:10px "Courier New",monospace}.berg-depth-control input{width:min(220px,36vw);accent-color:#526c78}.berg-depth-control span{min-width:32px;color:#999;font:9px "Courier New",monospace}.berg-footnote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 9px;color:#aaa;font:8px "Courier New",monospace}.berg-levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8}.berg-level{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:62px;padding:11px 8px;border:0;border-right:1px solid #eee;background:#fff;color:#999;text-align:left;cursor:pointer}.berg-level:last-child{border-right:0}.berg-level b{font:9px "Courier New",monospace;color:#bbb}.berg-level span{font:8px "Courier New",monospace}.berg-level.active{background:#f5f7f7;color:#17252b}.berg-level.active b{color:#365867}@media(max-width:650px){.berg-stage{height:62vh;min-height:360px}.berg-levels{grid-template-columns:repeat(3,minmax(0,1fr))}.berg-level:nth-child(3){border-right:0}.berg-level:nth-child(-n+3){border-bottom:1px solid #eee}.berg-depth-control{width:100%}.berg-depth-control input{flex:1}}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><div class="page"><header><h1><span style="display:block;font-size:18px;letter-spacing:-.045em"># SWEET SIX SIX FIVE</span><span style="display:block;margin-top:3px;color:#999;font:10px &quot;Courier New&quot;,monospace;letter-spacing:.02em">Motion systems</span></h1></header><main>
+.berg-export{margin:18px 0 12px;padding:13px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.berg-export-head{display:flex;justify-content:space-between;color:#999;font:9px "Courier New",monospace;margin-bottom:10px}.berg-export-row{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.berg-export-row label{display:flex;flex-direction:column;gap:5px;color:#999;font:8px "Courier New",monospace}.berg-export-row select{height:32px;min-width:88px;border:1px solid #ddd;border-radius:0;background:#fff;padding:0 7px;color:#333;font:10px "Courier New",monospace}.berg-export-note{margin:9px 0 0;color:#aaa;font:9px/1.5 "Courier New",monospace}.berg-export button:disabled{opacity:.45;cursor:wait}@media(max-width:650px){.berg-export-row{display:grid;grid-template-columns:1fr 1fr}.berg-export-row button{grid-column:1/-1;height:36px}}</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><div class="page"><header><h1><span style="display:block;font-size:18px;letter-spacing:-.045em"># SWEET SIX SIX FIVE</span><span style="display:block;margin-top:3px;color:#999;font:10px &quot;Courier New&quot;,monospace;letter-spacing:.02em">Motion systems</span></h1></header><main>
 <section id="home" class="view active">
 <nav class="path" aria-label="Путь"><button class="current" disabled>MOTION LIBRARY</button><span class="sep">/</span><span class="editorial-meta">PERSONAL VISUAL SYSTEMS</span></nav>
 <div class="library-intro"><div><div class="editorial-meta">SELECT A TEMPLATE</div><h2 class="library-heading">Motion systems<span>01 — 06</span></h2></div><p class="library-note">A small collection of reusable visual ideas.</p></div>
@@ -177,6 +177,17 @@ header h1 span:last-child{display:none!important}
 <div class="berg-tabs" role="tablist" aria-label="Bogdaizberg modules"><button class="berg-tab active" type="button" aria-selected="true">01 / ANIMATION</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">02 / LEVELS — SOON</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">03 / ASSETS — SOON</button></div>
 <div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-depth-readout"><span>DEPTH</span><strong id="berg-depth-label">SURFACE / 000 M</strong></div><div class="berg-stage-caption">BLACK WATER · TRANSLUCENT ICE · SLOW DESCENT</div></div></div>
 <div class="berg-controls"><div class="berg-control-group"><button class="small-action" id="berg-play">▶ DESCEND</button><button class="small-action" id="berg-reset">RESET</button><label class="berg-speed-label" for="berg-speed">SPEED</label><select id="berg-speed"><option value=".45">SLOW</option><option value=".8" selected>MEDIUM</option><option value="1.3">FAST</option></select></div><div class="berg-depth-control"><label for="berg-depth">CAMERA DEPTH</label><input id="berg-depth" type="range" min="0" max="100" value="0"><span id="berg-depth-value">0%</span></div></div>
+<div class="berg-export">
+ <div class="berg-export-head"><span>VIDEO OUTPUT</span><span>RENDER / MP4</span></div>
+ <div class="berg-export-row">
+  <label>RESOLUTION<select id="berg-export-size"><option value="1080">1080P</option><option value="2160" selected>2K</option><option value="3840">4K</option></select></label>
+  <label>ASPECT RATIO<select id="berg-export-ratio"><option value="16/9" selected>16:9</option><option value="9/16">9:16</option><option value="1/1">1:1</option><option value="4/5">4:5</option><option value="2.35/1">2.35:1</option></select></label>
+  <label>DURATION<select id="berg-export-duration"><option value="10">10 SEC</option><option value="20" selected>20 SEC</option><option value="30">30 SEC</option><option value="60">60 SEC</option></select></label>
+  <label>FRAME RATE<select id="berg-export-fps"><option value="30" selected>30 FPS</option><option value="60">60 FPS</option></select></label>
+  <button class="small-action" id="berg-export-button">EXPORT MP4 ↗</button>
+ </div>
+ <p class="berg-export-note" id="berg-export-note">MP4 availability depends on the browser. If native MP4 encoding is unavailable, export will use WebM rather than disguise the file extension.</p>
+</div>
 <div class="berg-footnote"><span>01 — ANIMATION</span><span>LEVEL MARKERS / PLACEHOLDERS FOR FUTURE CONTENT</span></div>
 <div class="berg-levels" id="berg-levels"><button class="berg-level active" data-depth="0"><b>00</b><span>SURFACE</span></button><button class="berg-level" data-depth="18"><b>01</b><span>UPPER ICE</span></button><button class="berg-level" data-depth="38"><b>02</b><span>BLUE ZONE</span></button><button class="berg-level" data-depth="61"><b>03</b><span>DEEP WATER</span></button><button class="berg-level" data-depth="82"><b>04</b><span>ABYSS</span></button><button class="berg-level" data-depth="100"><b>05</b><span>THE BOTTOM</span></button></div>
 </section></main><footer>YS665VS</footer></div>
@@ -189,15 +200,54 @@ const $=id=>document.getElementById(id);
 /* BOGDAIZBERG — self-contained animation module */
 let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null;
 function bergMakeIce(){
- const rings=34,segments=48,positions=[],indices=[];
- for(let j=0;j<=rings;j++){const t=j/rings,y=5.2-t*23.5,base=.65+Math.pow(Math.sin(Math.PI*t),.72)*3.2+Math.pow(t,2)*.8;
-  for(let i=0;i<segments;i++){const a=i/segments*Math.PI*2;const n=Math.sin(a*3.0+1.1)*.13+Math.sin(a*7.0+t*9)*.055+Math.sin(a*2+t*17)*.045;const taper=(.84+.16*Math.sin(t*8+1));const r=base*(1+n)*taper;positions.push(Math.cos(a)*r,y,Math.sin(a)*r);}}
+ const rings=56,segments=72,positions=[],indices=[];
+ // Irregular, broad underwater mass with broken shoulders and a tapered lower tail.
+ const seed=(n)=>{const x=Math.sin(n*127.1+78.23)*43758.5453;return x-Math.floor(x)};
+ const profile=[.62,.94,1.55,2.35,3.05,3.38,3.12,2.82,2.55,2.2,1.82,1.38,.98,.62,.28];
+ for(let j=0;j<=rings;j++){
+  const t=j/rings,y=5.7-t*25.8,pi=t*(profile.length-1),p0=Math.floor(pi),pf=pi-p0;
+  const base=THREE.MathUtils.lerp(profile[p0],profile[Math.min(profile.length-1,p0+1)],pf);
+  for(let i=0;i<segments;i++){
+   const a=i/segments*Math.PI*2;
+   const broad=Math.sin(a*2.0+.6)*.17+Math.sin(a*3.0+2.1)*.11+Math.sin(a*5.0+t*4.5)*.07;
+   const chips=Math.pow(Math.max(0,Math.sin(a*11.0+t*23.0+seed(i%9)*5)),8)*.12;
+   const fracture=Math.sin(a*17.0-t*31.0)*.025+Math.sin(a*29.0+t*47.0)*.018;
+   const asym=1+.18*Math.sin(a+1.4)+.08*Math.cos(a*3.0-t*5.0);
+   const r=base*(1+broad+chips+fracture)*asym;
+   const x=Math.cos(a)*r+Math.sin(t*8+a*2)*.16;
+   const z=Math.sin(a)*r*.82+Math.cos(t*6+a*3)*.14;
+   const yy=y+Math.sin(a*4+t*18)*.18+Math.sin(a*9-t*11)*.08;
+   positions.push(x,yy,z);
+  }
+ }
  for(let j=0;j<rings;j++)for(let i=0;i<segments;i++){const a=j*segments+i,b=j*segments+(i+1)%segments,c=(j+1)*segments+(i+1)%segments,d=(j+1)*segments+i;indices.push(a,d,b,b,d,c)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();
- const m=new THREE.MeshPhysicalMaterial({color:0x9bd4e8,metalness:.08,roughness:.13,transmission:.72,thickness:2.8,ior:1.31,transparent:true,opacity:.58,side:THREE.DoubleSide,clearcoat:1,clearcoatRoughness:.08});bergIce=new THREE.Mesh(g,m);bergScene.add(bergIce);
- const core=new THREE.Mesh(new THREE.IcosahedronGeometry(2.15,4),new THREE.MeshPhysicalMaterial({color:0x16445a,roughness:.28,metalness:.05,transparent:true,opacity:.22,transmission:.25}));core.scale.set(.9,4.8,.92);core.position.y=-6.1;bergCore=core;bergScene.add(core);
- const crackMat=new THREE.LineBasicMaterial({color:0xbcecff,transparent:true,opacity:.22});
- for(let k=0;k<9;k++){const pts=[];const a=k/9*Math.PI*2;for(let q=0;q<18;q++){const t=q/17,y=3.2-t*19,r=.9+Math.sin(t*5+k)*.6+t*2.1;pts.push(new THREE.Vector3(Math.cos(a+t*.22)*r,y,Math.sin(a+t*.22)*r));}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),crackMat);bergScene.add(line)}
+ const iceMat=new THREE.MeshPhysicalMaterial({color:0x9ed9ee,metalness:.025,roughness:.105,transmission:.92,thickness:4.6,ior:1.31,transparent:true,opacity:.78,side:THREE.DoubleSide,clearcoat:1,clearcoatRoughness:.035,attenuationColor:0x4a9dbb,attenuationDistance:4.5});
+ bergIce=new THREE.Mesh(g,iceMat);bergScene.add(bergIce);
+ // Dense, darker internal ice core gives the transparent shell visible depth.
+ const core=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,5),new THREE.MeshPhysicalMaterial({color:0x16465c,roughness:.24,metalness:.02,transparent:true,opacity:.34,transmission:.34,thickness:3,side:THREE.DoubleSide}));
+ core.scale.set(1.08,6.7,.92);core.position.set(.22,-6.2,-.12);bergCore=core;bergScene.add(core);
+ // Layered blue-white mineral veins, offset so they read as embedded fractures.
+ for(let k=0;k<13;k++){
+  const pts=[],a=k/13*Math.PI*2+seed(k)*.4;
+  for(let q=0;q<34;q++){const t=q/33,y=4.8-t*23.5,r=.72+Math.sin(t*5.2+k*1.7)*.48+t*1.85;pts.push(new THREE.Vector3(Math.cos(a+t*.32)*r,y,Math.sin(a+t*.32)*r*.82))}
+  const vein=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:k%3===0?0xe2f8ff:0x76c6e5,transparent:true,opacity:k%3===0?.38:.2}));
+  bergScene.add(vein);
+ }
+ // Small trapped air pockets and inclusions suspended inside the ice.
+ const bubbleMat=new THREE.MeshPhysicalMaterial({color:0xdaf7ff,roughness:.08,metalness:.02,transparent:true,opacity:.5,transmission:.75,thickness:.25,ior:1.18});
+ for(let i=0;i<95;i++){
+  const t=.12+seed(i+3)*.78,a=seed(i+91)*Math.PI*2,rad=(.35+seed(i+31)*1.5)*(.6+.4*Math.sin(Math.PI*t));
+  const bubble=new THREE.Mesh(new THREE.SphereGeometry(.025+seed(i+12)*.075,8,6),bubbleMat);
+  bubble.position.set(Math.cos(a)*rad,4.9-t*23.5,Math.sin(a)*rad*.8);bubble.scale.set(1,.65,.8);bergScene.add(bubble);
+ }
+ // A handful of broken translucent facets around the shoulders.
+ const shardMat=new THREE.MeshPhysicalMaterial({color:0xc6efff,roughness:.12,transmission:.72,thickness:1.8,transparent:true,opacity:.56,side:THREE.DoubleSide});
+ for(let i=0;i<17;i++){
+  const a=seed(i+180)*Math.PI*2,y=2.2-seed(i+220)*5.5,r=2.5+seed(i+260)*.85;
+  const shard=new THREE.Mesh(new THREE.TetrahedronGeometry(.35+seed(i+300)*.65,0),shardMat);
+  shard.position.set(Math.cos(a)*r,y,Math.sin(a)*r*.8);shard.rotation.set(seed(i+400)*2, a, seed(i+500)*2);shard.scale.set(1.5,.48,.9);bergScene.add(shard);
+ }
 }
 function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$('berg-stage');bergScene=new THREE.Scene();bergScene.background=new THREE.Color(0x020609);bergScene.fog=new THREE.FogExp2(0x020609,.022);bergCamera=new THREE.PerspectiveCamera(43,1,.1,100);bergCamera.position.set(0,7.8,15.5);bergCamera.lookAt(0,-2,0);
  bergRenderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});bergRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));bergRenderer.outputColorSpace=THREE.SRGBColorSpace;bergRenderer.toneMapping=THREE.ACESFilmicToneMapping;bergRenderer.toneMappingExposure=1.18;
@@ -212,6 +262,51 @@ function bergTick(now){if(!bergPlaying)return;const dt=Math.min(.05,(now-bergLas
 function bergStart(){bergInit();if(bergDepth>=100)bergSetDepth(0);bergPlaying=true;bergLast=performance.now();$('berg-play').textContent='Ⅱ PAUSE';cancelAnimationFrame(bergFrame);bergFrame=requestAnimationFrame(bergTick)}
 function bergStop(){bergPlaying=false;cancelAnimationFrame(bergFrame);if($('berg-play'))$('berg-play').textContent='▶ DESCEND'}
 $('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStart()};$('bogdaizberg-home').onclick=()=>show('home');$('berg-play').onclick=()=>{if(bergPlaying){bergStop()}else{bergStart()}};$('berg-reset').onclick=()=>{bergStop();bergSetDepth(0)};$('berg-depth').oninput=e=>{bergStop();bergSetDepth(e.target.value)};document.querySelectorAll('.berg-level').forEach(b=>b.onclick=()=>{bergStop();bergSetDepth(b.dataset.depth)});
+$('berg-export-button').onclick=async()=>{
+ const button=$('berg-export-button'),note=$('berg-export-note');
+ if(!bergRenderer)bergInit();bergStop();
+ const ratio=$('berg-export-ratio').value.split('/').map(Number),edge=Number($('berg-export-size').value)||2160;
+ const scale=Math.min(ratio[0],ratio[1])/Math.max(ratio[0],ratio[1]);
+ const short=Math.round(edge*scale/2)*2,w=ratio[0]>=ratio[1]?edge:short,h=ratio[0]>=ratio[1]?short:edge;
+ const fps=Number($('berg-export-fps').value)||30,duration=Number($('berg-export-duration').value)||20;
+ const oldRatio=bergCamera.aspect,oldDepth=bergDepth,oldPixel=bergRenderer.getPixelRatio();
+ let stream=null,recorder=null,raf=0,active=false;
+ try{
+  bergRenderer.setPixelRatio(1);bergRenderer.setSize(w,h,false);bergCamera.aspect=w/h;bergCamera.updateProjectionMatrix();
+  bergSetDepth(0);bergRender();
+  stream=$('berg-canvas').captureStream(fps);
+  const types=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'];
+  const mime=types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error('This browser cannot record video from canvas. Try Chrome or desktop Safari.');
+  recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:fps===60?24000000:16000000});
+  const chunks=[];recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+  recorder.onerror=()=>{note.textContent='Recording failed. Try a lower resolution.';button.disabled=false;button.textContent='EXPORT MP4 ↗'};
+  recorder.onstop=()=>{
+   stream.getTracks().forEach(t=>t.stop());
+   const isMp4=mime.startsWith('video/mp4'),ext=isMp4?'mp4':'webm',blob=new Blob(chunks,{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='BOGDAIZBERG-'+w+'x'+h+'-'+fps+'fps.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+   button.disabled=false;button.textContent='EXPORT MP4 ↗';
+   note.textContent=isMp4?'MP4 rendered · '+w+' × '+h+' · '+fps+' FPS':'This browser does not encode MP4 natively; exported WebM instead · '+w+' × '+h+' · '+fps+' FPS';
+   bergRenderer.setPixelRatio(oldPixel);bergRenderer.setSize(Math.max(1,$('berg-stage').clientWidth),Math.max(1,$('berg-stage').clientHeight),false);
+   bergCamera.aspect=$('berg-stage').clientWidth/Math.max(1,$('berg-stage').clientHeight);bergCamera.updateProjectionMatrix();bergSetDepth(oldDepth);
+  };
+  button.disabled=true;button.textContent='RECORDING 0%…';note.textContent='Rendering '+w+' × '+h+' at '+fps+' FPS…';
+  active=true;recorder.start(1000);const start=performance.now(),base=oldDepth;
+  const tick=now=>{
+   if(!active)return;const elapsed=(now-start)/1000,p=Math.min(100,elapsed/duration*100);
+   bergSetDepth(base+(100-base)*Math.min(1,elapsed/duration));bergRender();
+   button.textContent='RECORDING '+Math.round(p)+'%…';
+   if(elapsed>=duration){active=false;cancelAnimationFrame(raf);recorder.stop();return}
+   raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick);
+ }catch(err){
+  console.error(err);active=false;if(raf)cancelAnimationFrame(raf);if(recorder&&recorder.state!=='inactive')recorder.stop();if(stream)stream.getTracks().forEach(t=>t.stop());
+  note.textContent=err.message||'Video export failed.';button.disabled=false;button.textContent='EXPORT MP4 ↗';
+  bergRenderer.setPixelRatio(oldPixel);bergResize();bergSetDepth(oldDepth);
+ }
+};
+
 
 
 /* 3D Scene Composer — initialized only when opened */
