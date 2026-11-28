@@ -200,56 +200,63 @@ const $=id=>document.getElementById(id);
 /* BOGDAIZBERG — self-contained animation module */
 let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null;
 function bergMakeIce(){
- // One solid, broken iceberg mass: faceted geometry first, ice material second.
+ // A single sculpted iceberg: broad fractured shoulders above water,
+ // a much wider irregular submerged body, and opaque cloudy ice.
  const seed=n=>{const x=Math.sin(n*127.1+78.23)*43758.5453;return x-Math.floor(x)};
- const geo=new THREE.IcosahedronGeometry(1,2);
- const p=geo.attributes.position;
- const colors=[];
+ const geo=new THREE.IcosahedronGeometry(1,4);
+ const p=geo.attributes.position, colors=[];
  for(let i=0;i<p.count;i++){
   let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-  const len=Math.hypot(x,y,z)||1;x/=len;y/=len;z/=len;
-  const n1=Math.sin(x*5.1+z*3.7+y*2.2);
-  const n2=Math.sin(x*9.3-y*4.8+z*7.1);
-  const n3=Math.sin(z*12.4+x*3.1-y*8.2);
-  // broad irregular planes, not a smooth egg or a collection of small crystals
-  let r=1+.15*n1+.075*n2+.035*n3;
-  let xx=x*r, zz=z*r, yy=y*r;
-  const lower=Math.max(0,-y);
-  const upper=Math.max(0,y);
-  xx*=1+.22*lower-.12*upper;
-  zz*=1+.18*lower-.08*upper;
-  xx+=.13*Math.sin(y*3.4+z*2.1);
-  zz+=.12*Math.sin(y*2.8-x*2.6);
-  yy+=.11*Math.sin(x*4.2+z*3.8)+.06*n2;
-  // broken, uneven crown with several broad shoulders and cut planes
-  if(y>.28) yy+=.16*Math.sin(x*5.8+z*4.1)+.09*Math.cos(z*7.2-x*2.3);
+  const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;
+  const broad=Math.sin(x*3.1+z*2.7+y*1.8)*.095;
+  const mid=Math.sin(x*6.8-y*4.1+z*5.7)*.052;
+  const cut=Math.sin(x*11.7+z*9.2-y*7.4)*.025;
+  const lower=THREE.MathUtils.smoothstep(-y,-.05,.8);
+  const upper=THREE.MathUtils.smoothstep(y,.05,.9);
+  let r=1+broad+mid+cut;
+  // Uneven, massive submerged shoulders and a broken, low crown.
+  let xx=x*r*(1+.30*lower-.10*upper);
+  let zz=z*r*(1+.25*lower-.08*upper);
+  let yy=y*r;
+  xx+=.10*Math.sin(y*4.5+z*3.2)+.055*Math.sin(z*10.0-y*4.0);
+  zz+=.09*Math.sin(y*3.7-x*3.8)+.05*Math.sin(x*9.0+y*5.0);
+  yy+=.075*Math.sin(x*5.2+z*4.6)+.035*Math.sin(x*12.0-z*8.0);
+  if(y>.12) yy+=.11*Math.sin(x*4.7+z*3.9)+.055*Math.cos(z*8.0-x*2.1);
+  // Broad angular cut-ins; avoid a smooth egg-shaped contour.
+  const terrace=Math.sin(x*5.0+z*4.2+y*2.4);
+  yy+=upper*.055*terrace;
   p.setXYZ(i,xx,yy,zz);
-  const frost=THREE.MathUtils.clamp(.52+.19*n1+.13*n2+.10*(seed(i)-.5),.18,.92);
-  colors.push(.60+frost*.30,.78+frost*.20,.86+frost*.14);
+  const variation=.5+.22*Math.sin(x*4+z*3-y*2)+.12*Math.sin(z*9-x*5+y*4)+.08*(seed(i)-.5);
+  const deep=THREE.MathUtils.smoothstep(-y,-.15,.85);
+  const blue=deep*.10;
+  colors.push(
+   THREE.MathUtils.clamp(.72+variation*.13-blue*.28,.58,.91),
+   THREE.MathUtils.clamp(.84+variation*.11-blue*.08,.70,.98),
+   THREE.MathUtils.clamp(.91+variation*.08+blue*.10,.79,1)
+  );
  }
  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
  geo.computeVertexNormals();
  const iceMat=new THREE.MeshPhysicalMaterial({
-  color:0xffffff,vertexColors:true,metalness:0,roughness:.34,
-  transmission:.045,thickness:2.8,ior:1.31,
-  clearcoat:.34,clearcoatRoughness:.28,
-  attenuationColor:0x9acbdc,attenuationDistance:8,
-  flatShading:true
+  color:0xffffff,vertexColors:true,metalness:0,roughness:.29,
+  transmission:.018,thickness:3.8,ior:1.31,
+  clearcoat:.18,clearcoatRoughness:.32,
+  attenuationColor:0x9ccbdc,attenuationDistance:5,
+  flatShading:true,envMapIntensity:.42
  });
  const mass=new THREE.Mesh(geo,iceMat);
- mass.scale.set(4.35,12.1,3.55);
- mass.position.set(-.22,-6.45,-.12);
+ mass.scale.set(5.05,12.0,4.35);
+ mass.position.set(-.28,-6.35,-.18);
  bergIce=mass;bergScene.add(mass);
- // A few large internal fracture planes, kept embedded in the same mass.
- const crackMat=new THREE.LineBasicMaterial({color:0x8fc8dc,transparent:true,opacity:.34});
- for(let k=0;k<8;k++){
+ // Large embedded blue fracture seams, not decorative surface wire.
+ const crackMat=new THREE.LineBasicMaterial({color:0x75b9d1,transparent:true,opacity:.24});
+ for(let k=0;k<10;k++){
   const angle=seed(k+41)*Math.PI*2;
-  const y0=2.6-seed(k+71)*5.2;
-  const pts=[];
-  for(let j=0;j<9;j++){
-   const t=j/8,ang=angle+Math.sin(t*3.4+k)*.09;
-   const radius=2.25+Math.sin(t*4+k)*.22;
-   pts.push(new THREE.Vector3(Math.cos(ang)*radius,y0-t*(3.8+seed(k+8)*7.5),Math.sin(ang)*radius*.76));
+  const y0=2.1-seed(k+71)*5.0, pts=[];
+  for(let j=0;j<11;j++){
+   const t=j/10,ang=angle+Math.sin(t*3.1+k)*.12;
+   const radius=2.35+Math.sin(t*3.7+k)*.30;
+   pts.push(new THREE.Vector3(Math.cos(ang)*radius,y0-t*(4.0+seed(k+8)*7.0),Math.sin(ang)*radius*.82));
   }
   bergScene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),crackMat));
  }
