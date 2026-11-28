@@ -237,13 +237,29 @@ function bergMakeIce(){
  }
  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
  geo.computeVertexNormals();
+ // Fine cloudy surface relief: subtle mineral-like variation, not glitter/noise.
+ const texCanvas=document.createElement('canvas');texCanvas.width=512;texCanvas.height=512;
+ const ctx=texCanvas.getContext('2d'),img=ctx.createImageData(512,512);
+ for(let yy=0;yy<512;yy++)for(let xx=0;xx<512;xx++){
+  const n= Math.sin(xx*.021+Math.sin(yy*.013)*2.1)*.24+
+          Math.sin(yy*.034-xx*.009)*.19+
+          Math.sin((xx+yy)*.071)*.08+
+          (seed(xx*512+yy)-.5)*.045;
+  const v=Math.round(128+n*255),q=(yy*512+xx)*4;
+  img.data[q]=img.data[q+1]=img.data[q+2]=v;img.data[q+3]=255;
+ }
+ ctx.putImageData(img,0,0);
+ const iceRelief=new THREE.CanvasTexture(texCanvas);
+ iceRelief.wrapS=iceRelief.wrapT=THREE.RepeatWrapping;iceRelief.repeat.set(2.2,2.2);
+ iceRelief.colorSpace=THREE.NoColorSpace;
  const iceMat=new THREE.MeshPhysicalMaterial({
-  color:0xffffff,vertexColors:true,metalness:0,roughness:.29,
+  color:0xffffff,vertexColors:true,metalness:0,roughness:.31,
+  roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.12,
   transmission:.018,thickness:3.8,ior:1.31,
   clearcoat:.18,clearcoatRoughness:.32,
   attenuationColor:0x9ccbdc,attenuationDistance:5,
-  flatShading:true,envMapIntensity:.42
- });
+  flatShading:true,envMapIntensity:.72
+ });;
  const mass=new THREE.Mesh(geo,iceMat);
  mass.scale.set(5.05,12.0,4.35);
  mass.position.set(-.28,-6.35,-.18);
@@ -262,7 +278,11 @@ function bergMakeIce(){
  }
 }
 function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$('berg-stage');bergScene=new THREE.Scene();bergScene.background=new THREE.Color(0x020609);bergScene.fog=new THREE.FogExp2(0x020609,.022);bergCamera=new THREE.PerspectiveCamera(43,1,.1,100);bergCamera.position.set(0,7.8,15.5);bergCamera.lookAt(0,-2,0);
- bergRenderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});bergRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));bergRenderer.outputColorSpace=THREE.SRGBColorSpace;bergRenderer.toneMapping=THREE.ACESFilmicToneMapping;bergRenderer.toneMappingExposure=1.18;
+ bergRenderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});bergRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+ const pmrem=new THREE.PMREMGenerator(bergRenderer);
+ const iceRoom=new RoomEnvironment();
+ bergScene.environment=pmrem.fromScene(iceRoom,.04).texture;
+ iceRoom.dispose();pmrem.dispose();bergRenderer.outputColorSpace=THREE.SRGBColorSpace;bergRenderer.toneMapping=THREE.ACESFilmicToneMapping;bergRenderer.toneMappingExposure=1.18;
  bergScene.add(new THREE.HemisphereLight(0x9bd8f0,0x06111a,1.05));const key=new THREE.DirectionalLight(0xd5f4ff,3.2);key.position.set(-5,9,7);bergScene.add(key);const rim=new THREE.PointLight(0x3b9fc7,38,35);rim.position.set(5,-5,-4);bergScene.add(rim);
  bergMakeIce();const waterGeo=new THREE.PlaneGeometry(50,50);const waterMat=new THREE.MeshPhysicalMaterial({color:0x07141b,metalness:.35,roughness:.18,transparent:true,opacity:.78});bergWater=new THREE.Mesh(waterGeo,waterMat);bergWater.rotation.x=-Math.PI/2;bergWater.position.y=0;bergScene.add(bergWater);
  const line=new THREE.Mesh(new THREE.PlaneGeometry(50,.035),new THREE.MeshBasicMaterial({color:0x8acde0,transparent:true,opacity:.5}));line.position.y=.025;line.rotation.x=0;bergScene.add(line);
