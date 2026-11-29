@@ -549,6 +549,7 @@ function bergApplyWaterSettings(){
 }
 function bergSetDepth(v){
  bergDepth=THREE.MathUtils.clamp(Number(v)||0,0,100);$('berg-depth').value=bergDepth;$('berg-depth-value').textContent=Math.round(bergDepth)+'%';
+ const liftIndex=Math.min(bergLevelNames.length-1,Math.round(bergDepth/100*(bergLevelNames.length-1)));const liftLabel=$('berg-lift-index');if(liftLabel)liftLabel.textContent=String(liftIndex+1).padStart(2,'0')+' / '+String(bergLevelNames.length).padStart(2,'0');
  const meters=Math.round(bergDepth*(24+(bergLevelNames.length-6)*8)/100);
  const levelIndex=Math.min(bergLevelNames.length-1,Math.floor(bergDepth/100*bergLevelNames.length));
  if(levelIndex!==bergActiveTitle)bergShowLevelTitle(levelIndex);
