@@ -421,24 +421,23 @@ function bergMakeStockIce(){
  const iceMat=new THREE.MeshPhysicalMaterial({
   color:0xffffff,vertexColors:true,map:iceMap,metalness:0,
   roughness:.28,roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.13,
-  transmission:.14,thickness:3.8,ior:1.31,
-  clearcoat:.52,clearcoatRoughness:.16,
-  emissive:0x6daec4,emissiveMap:bergCaustics,emissiveIntensity:.13,
-  attenuationColor:0x78c5e2,attenuationDistance:4.4,
-  envMapIntensity:.9,transparent:true,opacity:1,depthWrite:false
+  transmission:0,thickness:1.8,ior:1.31,
+  clearcoat:.68,clearcoatRoughness:.12,
+  emissive:0x6daec4,emissiveMap:bergCaustics,emissiveIntensity:.10,
+  envMapIntensity:1.05,transparent:false,opacity:1,depthWrite:true
  });
- // Grazing-angle translucency and thin crown tips: solid frosted body, icy luminous edges.
+ // Opaque body for stable rendering; translucent-looking crown tips and edges use a cool rim tint.
  iceMat.onBeforeCompile=shader=>{
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float iceTip;\nvarying float vIceTip;');
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvIceTip=iceTip;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vIceTip;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-   float iceGrazing=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.35);
-   float iceThin=clamp(vIceTip*.62+iceGrazing*.72,0.0,.88);
-   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.48,.79,.91),iceGrazing*.34+vIceTip*.16);
-   diffuseColor.a*=1.0-iceThin*.66;`);
+   float iceGrazing=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.15);
+   float iceRim=clamp(iceGrazing*.62+vIceTip*.72,0.0,1.0);
+   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.84,.96),iceRim*.52);
+   diffuseColor.rgb+=vec3(.035,.075,.095)*iceRim;`);
  };
- iceMat.customProgramCacheKey=()=> 'bogdaizberg-ice-edge-v2';
+ iceMat.customProgramCacheKey=()=> 'bogdaizberg-ice-edge-v3';
  const mass=new THREE.Mesh(geo,iceMat);
  mass.scale.set(5.05,bergLevelNames.length*2,4.35);
  mass.position.set(-.28,-bergLevelNames.length*2*.5291667,-.18);
