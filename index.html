@@ -198,7 +198,7 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
 import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
 const $=id=>document.getElementById(id);
 /* BOGDAIZBERG — self-contained animation module */
-let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergVisualFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null,bergWaterBase=null,bergSun=null,bergShafts=[];
+let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergVisualFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null,bergWaterBase=null,bergSun=null,bergCaustics=null,bergShafts=[];
 function bergMakeIce(){
  // High-resolution glacial mass: broad submerged shoulders, fractured crown,
  // irregular erosion at several scales, and a cloudy mineral ice body.
@@ -284,11 +284,24 @@ function bergMakeIce(){
  }
  rc.putImageData(ri,0,0);
  const iceRelief=new THREE.CanvasTexture(relief);iceRelief.wrapS=iceRelief.wrapT=THREE.RepeatWrapping;iceRelief.repeat.set(2.6,2.6);iceRelief.colorSpace=THREE.NoColorSpace;
+ // Fine moving caustic filaments: a restrained light projection, not glitter.
+ const causticCanvas=document.createElement('canvas');causticCanvas.width=512;causticCanvas.height=512;
+ const cc=causticCanvas.getContext('2d'),ci=cc.createImageData(512,512);
+ for(let y=0;y<512;y++)for(let x=0;x<512;x++){
+  const u=x/512,v=y/512;
+  const ax=u*18+Math.sin(v*8.5)*1.55,ay=v*15+Math.sin(u*7.2+1.4)*1.35;
+  const filament=Math.pow(Math.max(0,Math.sin(ax)*Math.sin(ay)),18);
+  const q=(y*512+x)*4,val=Math.round(filament*220);
+  ci.data[q]=Math.round(val*.62);ci.data[q+1]=Math.round(val*.88);ci.data[q+2]=val;ci.data[q+3]=255;
+ }
+ cc.putImageData(ci,0,0);
+ bergCaustics=new THREE.CanvasTexture(causticCanvas);bergCaustics.wrapS=bergCaustics.wrapT=THREE.RepeatWrapping;bergCaustics.colorSpace=THREE.SRGBColorSpace;
  const iceMat=new THREE.MeshPhysicalMaterial({
   color:0xffffff,vertexColors:true,map:iceMap,metalness:0,
   roughness:.46,roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.075,
   transmission:.045,thickness:1.8,ior:1.31,
   clearcoat:.08,clearcoatRoughness:.52,
+  emissive:0x6daec4,emissiveMap:bergCaustics,emissiveIntensity:.18,
   attenuationColor:0x91c9dc,attenuationDistance:2.8,
   envMapIntensity:.52
  });
@@ -356,6 +369,8 @@ function bergSetDepth(v){bergDepth=THREE.MathUtils.clamp(Number(v)||0,0,100);$('
 function bergVisualTick(now){
  if(!bergRenderer)return;
  const t=now*.001;
+ if(bergCaustics){bergCaustics.offset.set((t*.003)%1,(t*.0017)%1);}
+ if(bergWater?.material?.bumpMap){bergWater.material.bumpMap.offset.set((t*.0018)%1,(t*.0011)%1);}
  if(bergWater&&bergWater.geometry&&bergWaterBase){
   const a=bergWater.geometry.attributes.position;
   for(let i=0;i<a.count;i++){
