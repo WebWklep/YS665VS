@@ -249,7 +249,7 @@ header h1 span:last-child{display:none!important}
    <label>LETTER STAGGER <input id="berg-type-stagger" type="range" min="15" max="110" step="5" value="45"><span id="berg-type-stagger-value">45 MS</span></label>
   </div></div>
  </details>
- <details class="berg-fold">
+ <details class="berg-fold" style="display:none">
   <summary><span>WATER / ENVIRONMENT</span><span>SURFACE + REFLECTIONS</span></summary>
   <div class="berg-fold-content">
    <div class="berg-water-grid">
@@ -333,15 +333,15 @@ function bergMakeIce(){
  geo.computeVertexNormals();
 
  // Layered cloudy ice, mineral bands and fine fracture marks baked into the surface.
- const tex=document.createElement('canvas');tex.width=1024;tex.height=1024;
- const ctx=tex.getContext('2d'),pixels=ctx.createImageData(1024,1024);
- for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){
-  const u=x/1024,v=y/1024;
-  const cloud=Math.sin(u*19+Math.sin(v*11)*2.2)*.30+
-   Math.sin(v*31-u*8)*.22+Math.sin((u+v)*57)*.08+
-   Math.sin(u*7+v*5)*.20+(hash(x*.09,y*.09,4)-.5)*.12;
-  const band=Math.sin(v*37+Math.sin(u*13)*1.7)*.045;
-  const q=(y*1024+x)*4,base=218+cloud*42+band*90;
+ const tex=document.createElement('canvas');tex.width=1536;tex.height=1536;
+ const ctx=tex.getContext('2d'),pixels=ctx.createImageData(1536,1536);
+ for(let y=0;y<1536;y++)for(let x=0;x<1536;x++){
+  const u=x/1536,v=y/1536;
+  const warp=fbm(u*5+3,v*5-2,4)*.055+fbm(u*13,v*13,9)*.012;
+  const cloud=fbm(u*7+2,v*7-4,6)*.42+fbm(u*19-5,v*19+3,2)*.16+(hash(x*.13,y*.13,4)-.5)*.055;
+  const band=Math.sin((v+warp)*24+Math.sin(u*8+warp*9)*1.5+fbm(u*4,v*4,1)*1.8);
+  const strata=Math.pow(Math.max(0,band),10)*.24-Math.pow(Math.max(0,-band),14)*.12;
+  const q=(y*1536+x)*4,base=211+cloud*49+strata*105;
   pixels.data[q]=Math.max(120,Math.min(255,base-18));
   pixels.data[q+1]=Math.max(145,Math.min(255,base+2));
   pixels.data[q+2]=Math.max(165,Math.min(255,base+20));
@@ -349,21 +349,29 @@ function bergMakeIce(){
  }
  ctx.putImageData(pixels,0,0);
  // Hairline fractures: sparse, branching, and low contrast rather than wire outlines.
- for(let k=0;k<23;k++){
-  const x=hash(k,4,1)*1024,y=hash(k,8,2)*1024;
+ for(let k=0;k<38;k++){
+  const x=hash(k,4,1)*1536,y=hash(k,8,2)*1536;
   ctx.beginPath();ctx.moveTo(x,y);
   let px=x,py=y,angle=(hash(k,2,9)-.5)*.8-Math.PI/2;
   for(let j=0;j<8;j++){
    angle+=(hash(k,j,5)-.5)*.48;px+=Math.cos(angle)*(18+hash(k,j,7)*23);py+=Math.sin(angle)*(18+hash(k,j,6)*23);
    ctx.lineTo(px,py);
   }
-  ctx.strokeStyle='rgba(91,157,184,'+(0.08+hash(k,3,7)*.10)+')';ctx.lineWidth=.7+hash(k,5,3)*1.1;ctx.stroke();
+  ctx.strokeStyle='rgba(75,139,166,'+(0.07+hash(k,3,7)*.12)+')';ctx.lineWidth=.55+hash(k,5,3)*1.15;ctx.stroke();
+  if(k%3===0){ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+(hash(k,9,2)-.5)*46,py+18+hash(k,7,8)*38);ctx.strokeStyle='rgba(104,166,187,.10)';ctx.lineWidth=.65;ctx.stroke();}
+ }
+ // Tiny trapped-air inclusions: irregular clusters, kept subtle and embedded-looking.
+ for(let k=0;k<430;k++){
+  const x=hash(k,17,3)*1536,y=hash(k,21,6)*1536,r=.35+hash(k,4,12)*1.7;
+  ctx.beginPath();ctx.ellipse(x,y,r,r*(.55+hash(k,2,4)*.8),hash(k,3,9),0,Math.PI*2);
+  ctx.fillStyle='rgba(245,253,255,'+(.045+hash(k,5,11)*.12)+')';ctx.fill();
+  ctx.strokeStyle='rgba(104,165,188,.10)';ctx.lineWidth=.5;ctx.stroke();
  }
  const iceMap=new THREE.CanvasTexture(tex);iceMap.colorSpace=THREE.SRGBColorSpace;iceMap.wrapS=iceMap.wrapT=THREE.RepeatWrapping;
  const relief=document.createElement('canvas');relief.width=512;relief.height=512;
  const rc=relief.getContext('2d'),ri=rc.createImageData(512,512);
  for(let y=0;y<512;y++)for(let x=0;x<512;x++){
-  const n=fbm(x*.022,y*.022,2)+noise(x*.075,y*.075,8)*.12,v=Math.round(128+n*34),q=(y*512+x)*4;
+  const n=fbm(x*.035,y*.035,2)*.72+noise(x*.16,y*.16,8)*.18+noise(x*.42,y*.42,3)*.10,v=Math.round(128+n*47),q=(y*512+x)*4;
   ri.data[q]=ri.data[q+1]=ri.data[q+2]=v;ri.data[q+3]=255;
  }
  rc.putImageData(ri,0,0);
@@ -382,12 +390,12 @@ function bergMakeIce(){
  bergCaustics=new THREE.CanvasTexture(causticCanvas);bergCaustics.wrapS=bergCaustics.wrapT=THREE.RepeatWrapping;bergCaustics.colorSpace=THREE.SRGBColorSpace;
  const iceMat=new THREE.MeshPhysicalMaterial({
   color:0xffffff,vertexColors:true,map:iceMap,metalness:0,
-  roughness:.34,roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.075,
-  metalness:.035,transmission:.055,thickness:1.8,ior:1.31,
-  clearcoat:.42,clearcoatRoughness:.16,
+  roughness:.39,roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.105,
+  metalness:.012,transmission:.035,thickness:2.6,ior:1.31,
+  clearcoat:.28,clearcoatRoughness:.24,
   emissive:0x6daec4,emissiveMap:bergCaustics,emissiveIntensity:.2,
   attenuationColor:0x91c9dc,attenuationDistance:2.8,
-  envMapIntensity:.92
+  envMapIntensity:.72
  });
  const mass=new THREE.Mesh(geo,iceMat);
  mass.scale.set(5.05,bergLevelNames.length*2,4.35);
@@ -421,7 +429,7 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
  const waterGeo=new THREE.PlaneGeometry(50,50,90,90);
  const waterMat=new THREE.MeshPhysicalMaterial({color:0x071b25,metalness:.08,roughness:.22,transparent:true,opacity:.88,
   bumpMap:waterNormal,bumpScale:.16,clearcoat:.7,clearcoatRoughness:.16,envMapIntensity:1.25});
- bergWater=new THREE.Mesh(waterGeo,waterMat);bergWater.rotation.x=-Math.PI/2;bergWater.position.y=0;bergScene.add(bergWater);
+ bergWater=new THREE.Mesh(waterGeo,waterMat);bergWater.rotation.x=-Math.PI/2;bergWater.position.y=0;bergWater.visible=false;bergScene.add(bergWater);
  bergWaterBase=waterGeo.attributes.position.array.slice();
  // Narrow shafts of surface light, strongest just below the ocean and fading into the abyss.
  const beamCanvas=document.createElement('canvas');beamCanvas.width=128;beamCanvas.height=512;
