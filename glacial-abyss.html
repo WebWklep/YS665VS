@@ -5,124 +5,177 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GLACIAL ABYSS — YS665VS</title>
 <style>
-:root{--paper:#e8f0ef;--ink:#081b27;--acid:#b9e8ed}
+:root{--paper:#e9efeb;--ink:#101e25;--muted:#7b898b;--acid:#c5f0e9;--rule:rgba(14,34,41,.2)}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071722;color:var(--paper);font-family:Arial,Helvetica,sans-serif}
-#stage{position:fixed;inset:0;display:grid;place-items:center;background:#071722}
-#frame{position:relative;width:min(100vw,177.7778vh);height:min(56.25vw,100vh);overflow:hidden;background:#0a2635}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}
+#app{height:100%;display:grid;grid-template-columns:minmax(310px,34%) 1fr}
+#editor{height:100%;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--rule);background:var(--paper)}
+.mast{padding:27px 30px 22px;border-bottom:1px solid var(--rule)}
+.eyebrow,.micro,.field-label,.level-meta{font:10px/1.5 'Courier New',monospace;letter-spacing:.14em;text-transform:uppercase}
+.eyebrow{color:#657477}
+h1{font-size:clamp(27px,3vw,42px);letter-spacing:-.085em;line-height:.82;margin:12px 0 9px;font-weight:850}
+.subline{font:10px 'Courier New',monospace;letter-spacing:.1em;color:#758285}
+.section-head{padding:18px 30px 10px;display:flex;align-items:center;justify-content:space-between}
+.section-head strong{font:11px 'Courier New',monospace;letter-spacing:.13em}
+.section-head span{font:9px 'Courier New',monospace;color:#879194}
+#level-list{overflow:auto;min-height:105px;max-height:38%;padding:0 20px 10px}
+.level-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid var(--rule);cursor:pointer}
+.level-row:last-child{border-bottom:1px solid var(--rule)}
+.level-row.selected{background:#dce7e2}
+.level-index{font:10px 'Courier New',monospace;color:#718082}
+.level-name{font-size:13px;font-weight:750;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.level-meta{font-size:9px;color:#718082}
+.level-row .current{width:5px;height:5px;background:#6a9b98;border-radius:50%;opacity:0}
+.level-row.selected .current{opacity:1}
+.add-row{display:flex;justify-content:space-between;align-items:center;padding:8px 30px 16px}
+.add-row small{font:9px 'Courier New',monospace;color:#829092;letter-spacing:.08em}
+button{border:1px solid #9ba9a6;background:transparent;color:var(--ink);padding:9px 12px;font:10px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#add{border-color:#1c343b}
+#inspector{border-top:1px solid var(--rule);padding:18px 30px 22px;display:flex;flex-direction:column;gap:13px;min-height:0;overflow:auto}
+.inspector-head{display:flex;justify-content:space-between;align-items:center}
+.inspector-head strong{font:10px 'Courier New',monospace;letter-spacing:.15em}
+.tools{display:flex;gap:5px}
+.tools button{padding:5px 8px;font-size:9px}
+label{display:grid;gap:6px}
+.field-label{color:#718082}
+input[type=text],input[type=number],textarea{width:100%;border:0;border-bottom:1px solid #aab5b1;background:transparent;border-radius:0;padding:7px 0 9px;color:var(--ink);outline:none;font-size:14px}
+input:focus,textarea:focus{border-color:#1c343b}
+textarea{resize:vertical;min-height:58px;max-height:120px;font:12px/1.5 'Courier New',monospace}
+.depth-input{display:grid;grid-template-columns:1fr 80px;gap:12px;align-items:end}
+.depth-input small{font:9px 'Courier New',monospace;color:#7e8b8d;padding-bottom:10px}
+#workspace{min-width:0;min-height:0;display:flex;flex-direction:column;background:#071a24;color:#eaf3ef}
+#viewport-head{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(231,244,239,.17)}
+#viewport-head .micro{color:rgba(232,244,239,.55)}
+#viewport-head b{font-weight:400;color:#eaf3ef}
+#viewport{position:relative;flex:1;min-height:0;overflow:hidden;background:#071a24}
 canvas{width:100%;height:100%;display:block}
-.ui{position:absolute;inset:0;pointer-events:none}
-.mast{position:absolute;left:4.1%;top:5.4%;display:flex;align-items:flex-start;gap:24px}
-.kicker,.micro{font:10px/1.5 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(225,243,242,.65)}
-.wordmark{font-size:clamp(20px,3.2vw,44px);font-weight:800;letter-spacing:-.075em;line-height:.82;margin-top:9px}
-.edition{border-left:1px solid rgba(220,242,244,.28);padding-left:16px;margin-top:2px}
-.edition b{display:block;color:#eaf5f2;font-weight:400}
-.chapter{position:absolute;left:4.1%;top:48%;transform:translateY(-50%);max-width:30%;transition:opacity .2s}
-.chapter .number{font:11px 'Courier New',monospace;letter-spacing:.16em;color:#b9e8ed}
-.chapter h1{font-size:clamp(28px,5.8vw,82px);line-height:.84;letter-spacing:-.075em;margin:14px 0 13px;font-weight:800}
-.chapter p{font:10px/1.6 'Courier New',monospace;letter-spacing:.1em;color:rgba(230,244,242,.68);max-width:230px;text-transform:uppercase}
-.depthmark{position:absolute;right:4.1%;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:10px 'Courier New',monospace;letter-spacing:.2em;color:rgba(224,242,243,.6)}
-.footer{position:absolute;left:4.1%;right:4.1%;bottom:5%;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.transport{display:flex;gap:8px;pointer-events:auto}
-button{border:1px solid rgba(223,242,243,.34);background:rgba(5,23,34,.28);color:#e9f4f1;padding:11px 15px;font:10px 'Courier New',monospace;letter-spacing:.12em;cursor:pointer}
-button:hover,button.active{background:#d9e9e6;color:#09202c;border-color:#d9e9e6}
-.timeline{flex:1;max-width:360px;display:grid;gap:8px}
-.timeline .line{height:1px;background:rgba(230,244,242,.25);position:relative}
-.timeline .fill{height:1px;width:0;background:#d9f0ed;position:absolute;left:0;top:0}
-input{width:100%;accent-color:#d9f0ed;cursor:pointer}
-.timeline .labels{display:flex;justify-content:space-between;font:9px 'Courier New',monospace;letter-spacing:.12em;color:rgba(230,244,242,.6)}
-.readout{text-align:right;font:10px/1.5 'Courier New',monospace;letter-spacing:.12em;color:rgba(230,244,242,.65)}
-.readout b{display:block;color:#eff8f5;font-weight:400;font-size:13px}
-@media(max-width:650px){.edition{display:none}.chapter{max-width:42%;top:47%}.chapter h1{font-size:clamp(27px,8vw,48px)}.chapter p{font-size:8px}.footer{flex-wrap:wrap}.timeline{order:3;flex-basis:100%;max-width:none}.transport button{padding:9px 10px}.readout{font-size:8px}}
+#view-overlay{position:absolute;inset:0;pointer-events:none}
+#view-tag{position:absolute;top:22px;left:24px;font:9px/1.6 'Courier New',monospace;letter-spacing:.13em;color:rgba(231,244,239,.55)}
+#view-tag b{display:block;color:#eff8f3;font-weight:400}
+#transport{flex:none;min-height:78px;display:grid;grid-template-columns:auto minmax(100px,1fr) auto;gap:20px;align-items:center;padding:13px 24px;border-top:1px solid rgba(231,244,239,.17)}
+.actions{display:flex;gap:6px}
+#transport button{color:#eaf3ef;border-color:rgba(231,244,239,.35);padding:10px 12px}
+#transport button:hover,#transport button.active{background:#dcebe5;color:#0b2029;border-color:#dcebe5}
+.timeline{display:grid;gap:5px;min-width:0}
+.timeline input{width:100%;accent-color:#c5f0e9}
+.ticklabels{display:flex;justify-content:space-between;font:8px 'Courier New',monospace;letter-spacing:.1em;color:rgba(231,244,239,.48)}
+.readout{text-align:right;font:9px/1.5 'Courier New',monospace;letter-spacing:.1em;color:rgba(231,244,239,.55);white-space:nowrap}
+.readout b{display:block;font-size:13px;color:#eff8f3;font-weight:400}
+@media(max-width:760px){html,body{overflow:auto}#app{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:auto minmax(520px,70vh)}#editor{height:auto;border-right:0;border-bottom:1px solid var(--rule)}.mast{padding:20px 20px 15px}.section-head{padding:13px 20px 8px}#level-list{max-height:180px;padding:0 12px 8px}.add-row{padding:6px 20px 12px}#inspector{padding:14px 20px 18px;gap:10px}#workspace{min-height:520px}#transport{grid-template-columns:1fr auto;gap:8px;padding:10px 12px}.timeline{grid-column:1/-1;grid-row:2}.actions{gap:4px}.actions button{padding:8px 9px;font-size:9px}#viewport-head{padding:0 14px}}
 </style>
 </head>
 <body>
-<div id="stage"><div id="frame">
-<canvas id="film" width="1600" height="900"></canvas>
-<div class="ui">
- <div class="mast"><div><div class="kicker">YS665VS / MOTION STUDY 01</div><div class="wordmark">GLACIAL<br>ABYSS</div></div><div class="edition micro">FIELD NOTE 006<br><b>THE VISIBLE / THE HIDDEN</b><br>16:09 — ICE STUDY</div></div>
- <div class="chapter" id="chapter"><div class="number" id="chapterNo">01 / 03</div><h1 id="chapterTitle">THE<br>SURFACE</h1><p id="chapterText">A small fraction of what exists.</p></div>
- <div class="depthmark" id="depthmark">00 M — ABOVE THE WATERLINE</div>
- <div class="footer">
-  <div class="transport"><button id="play" class="active">PLAY FILM</button><button id="reset">RESTART</button><button id="export">EXPORT WEBM</button></div>
-  <div class="timeline"><div class="line"><div class="fill" id="fill"></div></div><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Film timeline"><div class="labels"><span>ABOVE</span><span>WATERLINE</span><span>THE DEEP</span></div></div>
-  <div class="readout"><b id="depth">000 M</b>DESCENT / 4 200 M</div>
- </div>
+<div id="app">
+ <aside id="editor">
+  <header class="mast"><div class="eyebrow">YS665VS / MOTION SYSTEM — 01</div><h1>GLACIAL<br>ABYSS</h1><div class="subline">A TYPOGRAPHIC DESCENT / STORY SEQUENCE</div></header>
+  <div class="section-head"><strong>01 &nbsp; DESCENT LEVELS</strong><span id="level-count">03 LEVELS</span></div>
+  <div id="level-list"></div>
+  <div class="add-row"><small>THE LAST LEVEL IS THE END POINT</small><button id="add">+ ADD LEVEL</button></div>
+  <section id="inspector">
+   <div class="inspector-head"><strong>LEVEL CONTENT</strong><div class="tools"><button id="up" title="Move level up">↑</button><button id="down" title="Move level down">↓</button><button id="delete" title="Delete level">×</button></div></div>
+   <label><span class="field-label">LEVEL TITLE</span><input id="title" type="text" maxlength="42" value="THE SURFACE"></label>
+   <label><span class="field-label">ON-SCREEN TEXT</span><textarea id="copy" maxlength="180">A small fraction of what exists.</textarea></label>
+   <div class="depth-input"><label><span class="field-label">APPEAR AT DEPTH</span><input id="depth-input" type="number" min="0" max="12000" step="50" value="0"></label><small>METRES BELOW<br>WATERLINE</small></div>
+  </section>
+ </aside>
+ <main id="workspace">
+  <header id="viewport-head"><span class="micro">NEWPORT / <b>OBLIQUE DESCENT VIEW</b></span><span class="micro">LIVE PREVIEW &nbsp; · &nbsp; 16:09</span></header>
+  <div id="viewport"><canvas id="film" width="1400" height="900"></canvas><div id="view-overlay"><div id="view-tag">MOTION STUDY 01<b>THE VISIBLE / THE HIDDEN</b></div></div></div>
+  <footer id="transport">
+   <div class="actions"><button id="play" class="active">PLAY</button><button id="reset">RESET</button><button id="export">RENDER WEBM</button></div>
+   <div class="timeline"><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Descent timeline"><div class="ticklabels"><span>ABOVE</span><span>WATERLINE</span><span>DEEP</span><span>FINAL LEVEL</span></div></div>
+   <div class="readout"><b id="depth-readout">000 M</b>CAMERA DEPTH</div>
+  </footer>
+ </main>
 </div>
-</div></div>
 <script>
 const canvas=document.getElementById('film'),ctx=canvas.getContext('2d');
-const W=1600,H=900,waterY=315;
-let progress=0,playing=false,recording=false,last=0,duration=22,raf=0;
-const $=id=>document.getElementById(id);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const mix=(a,b,t)=>a+(b-a)*t;
-function polygon(points,fill,stroke=null,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
-function line(x1,y1,x2,y2,color,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+const $=id=>document.getElementById(id),W=1400,H=900;
+let levels=[
+ {id:1,title:'THE SURFACE',copy:'A small fraction of what exists.',depth:0},
+ {id:2,title:'THE HIDDEN MASS',copy:'Most of the structure remains unseen.',depth:1250},
+ {id:3,title:'THE ABYSS',copy:'The deeper form. The greater scale.',depth:4200}
+],selected=1,progress=0,playing=false,recording=false,last=0,duration=26,nextId=4;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+const sorted=()=>[...levels].sort((a,b)=>a.depth-b.depth);
+const maxDepth=()=>Math.max(1,...levels.map(x=>x.depth));
+function renderList(){
+ const list=$('level-list');list.innerHTML='';
+ sorted().forEach((l,i)=>{const row=document.createElement('div');row.className='level-row'+(l.id===selected?' selected':'');row.innerHTML='<span class="level-index">'+String(i+1).padStart(2,'0')+'</span><span><span class="level-name"></span><span class="level-meta"></span></span><span class="current"></span>';row.querySelector('.level-name').textContent=l.title||'UNTITLED';row.querySelector('.level-meta').textContent=String(l.depth).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' M';row.onclick=()=>selectLevel(l.id);list.appendChild(row)});
+ $('level-count').textContent=levels.length+' LEVEL'+(levels.length===1?'':'S');
+}
+function selectLevel(id){selected=id;const l=levels.find(x=>x.id===id);if(!l)return;$('title').value=l.title;$('copy').value=l.copy;$('depth-input').value=l.depth;progress=l.depth/maxDepth();playing=false;$('play').textContent='PLAY';$('play').classList.add('active');renderList();updateUI();draw(performance.now()*.001)}
+function saveSelected(){const l=levels.find(x=>x.id===selected);if(!l)return;l.title=$('title').value.toUpperCase();l.copy=$('copy').value;l.depth=clamp(Number($('depth-input').value)||0,0,12000);renderList();updateUI()}
+$('title').oninput=saveSelected;$('copy').oninput=saveSelected;$('depth-input').onchange=saveSelected;
+$('add').onclick=()=>{const s=sorted(),d=Math.min(12000,Math.round((maxDepth()+1000)/50)*50),l={id:nextId++,title:'NEW DEPTH',copy:'Write a short line for this level.',depth:d};levels.push(l);selectLevel(l.id)};
+$('delete').onclick=()=>{if(levels.length===1)return;levels=levels.filter(x=>x.id!==selected);const l=sorted()[Math.min(levels.length-1,0)];selectLevel(l.id)};
+$('up').onclick=()=>moveSelected(-1);$('down').onclick=()=>moveSelected(1);
+function moveSelected(dir){const s=sorted(),i=s.findIndex(x=>x.id===selected),j=i+dir;if(j<0||j>=s.length)return;const a=s[i],b=s[j],d=a.depth;a.depth=b.depth;b.depth=d;selectLevel(a.id)}
+function line(x1,y1,x2,y2,c,w=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
+function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
 function draw(t){
- const cam=progress*980;
- const submerged=clamp((cam-205)/150,0,1);
- const bg=ctx.createLinearGradient(0,0,0,H);
- if(cam<waterY){bg.addColorStop(0,'#102f40');bg.addColorStop(.46,'#183e4e');bg.addColorStop(.461,'#082634');bg.addColorStop(1,'#04131e')}
- else{bg.addColorStop(0,'#092332');bg.addColorStop(.45,'#061b28');bg.addColorStop(1,'#020b13')}
- ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- // Atmospheric shafts and restrained film grain
- for(let i=0;i<7;i++){const x=170+i*220;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+90,0);ctx.lineTo(x+300,H);ctx.lineTo(x+180,H);ctx.closePath();ctx.fillStyle='rgba(158,220,225,'+(0.012+submerged*.004)+')';ctx.fill()}
- // distant horizon / graphic depth strata
- for(let i=0;i<9;i++){const y=waterY+90+i*78-cam*.22;line(0,y,W,y,'rgba(130,198,207,'+(0.035+i*.003)+')',1)}
- // Iceberg silhouette in world coordinates, transformed by the descending camera.
- ctx.save();ctx.translate(0,235-cam);
- const outer=[[800,-18],[755,28],[727,83],[688,128],[648,170],[628,213],[578,252],[552,285],[500,319],[474,358],[420,396],[396,441],[355,484],[340,533],[368,578],[420,625],[485,678],[542,734],[598,791],[655,842],[710,900],[758,956],[800,1000],[846,958],[890,913],[934,866],[981,817],[1038,766],[1080,714],[1124,658],[1160,603],[1195,546],[1208,492],[1180,448],[1135,415],[1090,380],[1050,342],[1010,306],[970,267],[928,226],[892,184],[870,137],[842,90],[820,40]];
- polygon(outer,'#b7d5d8');
- // Faceted planes: graphic crystal geometry, not photoreal noise.
- polygon([[800,-18],[755,28],[727,83],[688,128],[648,170],[628,213],[578,252],[552,285],[500,319],[474,358],[420,396],[396,441],[355,484],[340,533],[368,578],[420,625],[542,734],[655,842],[710,900],[800,1000]],'#d8e9e5');
- polygon([[800,-18],[820,40],[842,90],[870,137],[892,184],[928,226],[970,267],[1010,306],[1050,342],[1090,380],[1135,415],[1180,448],[1208,492],[1195,546],[1160,603],[1124,658],[1080,714],[1038,766],[981,817],[934,866],[890,913],[846,958],[800,1000],[800,600],[845,455],[820,300]],'#789fac');
- polygon([[800,-18],[800,1000],[710,900],[655,842],[598,791],[542,734],[485,678],[420,625],[368,578],[340,533],[355,484],[396,441],[420,396],[474,358],[500,319],[552,285],[578,252],[628,213],[648,170],[688,128],[727,83],[755,28]],'rgba(245,250,242,.14)');
- polygon([[800,1000],[710,900],[655,842],[598,791],[542,734],[485,678],[420,625],[368,578],[340,533],[470,560],[600,585],[735,610],[800,625]],'#7ba7b1');
- polygon([[800,1000],[846,958],[890,913],[934,866],[981,817],[1038,766],[1080,714],[1124,658],[1160,603],[1195,546],[1208,492],[1110,555],[1020,602],[930,640],[800,680]],'#4f7c8d');
- // Long ice fractures, deliberately sparse.
- line(650,174,742,402,'rgba(255,255,255,.34)',3);line(742,402,705,572,'rgba(255,255,255,.2)',2);
- line(1010,306,930,470,'rgba(224,247,245,.22)',2);line(930,470,985,625,'rgba(224,247,245,.18)',2);
- line(430,396,590,455,'rgba(255,255,255,.2)',2);line(590,455,542,734,'rgba(255,255,255,.13)',2);
+ const d=progress*maxDepth(),camY=450-d*.19;
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#153b4b');g.addColorStop(.43,'#0b2a38');g.addColorStop(.44,'#061d2a');g.addColorStop(1,'#020b13');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // Soft top-down light, like a printed photographic plate.
+ for(let i=0;i<6;i++){ctx.beginPath();ctx.moveTo(190+i*195,0);ctx.lineTo(280+i*195,0);ctx.lineTo(760+i*95,H);ctx.lineTo(650+i*95,H);ctx.closePath();ctx.fillStyle='rgba(165,224,224,.018)';ctx.fill()}
+ // Underwater strata and sparse depth ticks.
+ for(let i=0;i<15;i++){let y=((i*118+camY*.14)%1250+1250)%1250;line(0,y,W,y,'rgba(151,204,207,.045)',1)}
+ // A broad, faceted submerged body in oblique perspective; the camera travels alongside it.
+ ctx.save();ctx.translate(0,camY);
+ ctx.transform(1,0,-.19,1,0,0);
+ const body=[[690,-380],[760,-430],[845,-400],[920,-330],[970,-230],[1020,-110],[1060,40],[1105,210],[1130,390],[1110,570],[1050,760],[980,930],[900,1110],[810,1280],[720,1410],[630,1320],[550,1190],[470,1040],[400,870],[350,690],[330,510],[360,340],[420,180],[490,40],[550,-110],[610,-250]];
+ poly(body,'#789eaa');
+ poly([[690,-380],[760,-430],[845,-400],[920,-330],[970,-230],[1020,-110],[1060,40],[1105,210],[1130,390],[1110,570],[1050,760],[980,930],[900,1110],[810,1280],[720,1410],[690,800],[700,360]],'#527e8e');
+ poly([[690,-380],[760,-430],[845,-400],[920,-330],[970,-230],[900,80],[820,280],[790,510],[750,770],[720,1410],[630,1320],[550,1190],[470,1040],[400,870],[350,690],[330,510],[360,340],[420,180],[490,40],[550,-110],[610,-250]],'#c6dcda');
+ poly([[690,-380],[760,-430],[845,-400],[920,-330],[970,-230],[900,80],[820,280],[790,510],[750,770],[720,1410],[680,980],[650,670],[630,390],[640,100]],'rgba(240,249,241,.23)');
+ poly([[720,1410],[810,1280],[900,1110],[980,930],[1050,760],[1110,570],[1130,390],[1050,520],[960,700],[870,880],[790,1050]],'#315d70');
+ // Crisp fracture planes, kept restrained.
+ line(495,40,710,440,'rgba(246,255,247,.32)',2);line(710,440,610,870,'rgba(246,255,247,.18)',2);
+ line(920,-180,820,250,'rgba(224,247,242,.25)',2);line(820,250,950,630,'rgba(224,247,242,.17)',2);
+ line(385,500,610,610,'rgba(246,255,247,.2)',2);line(610,610,550,1190,'rgba(246,255,247,.12)',2);
  ctx.restore();
- // Waterline: a fine luminous cut with a soft band, moves through the frame as camera descends.
- const wy=waterY+235-cam;
- if(wy>-30&&wy<H+30){
-  const band=ctx.createLinearGradient(0,wy-34,0,wy+34);band.addColorStop(0,'rgba(103,192,207,0)');band.addColorStop(.5,'rgba(139,224,228,.18)');band.addColorStop(1,'rgba(103,192,207,0)');
-  ctx.fillStyle=band;ctx.fillRect(0,wy-34,W,68);
-  line(0,wy,W,wy,'rgba(210,246,239,.78)',2);
-  for(let i=0;i<22;i++){const x=i*79+(t*12%79);line(x,wy-3,x+26,wy-3,'rgba(230,250,245,.2)',1)}
+ // The waterline stays horizontal as the camera sinks past the mass.
+ const wave=452+Math.sin(t*.45)*3;
+ const glow=ctx.createLinearGradient(0,wave-36,0,wave+36);glow.addColorStop(0,'rgba(133,214,220,0)');glow.addColorStop(.5,'rgba(147,224,225,.13)');glow.addColorStop(1,'rgba(133,214,220,0)');ctx.fillStyle=glow;ctx.fillRect(0,wave-36,W,72);line(0,wave,W,wave,'rgba(218,246,238,.62)',1.5);
+ for(let i=0;i<24;i++){const x=(i*67+t*9)%W;line(x,wave-2,x+22,wave-2,'rgba(232,249,241,.23)',1)}
+ // Fine suspended matter.
+ for(let i=0;i<95;i++){const x=(i*173.1+Math.sin(t*.2+i)*12)%W,y=(i*97.7+t*(3+i%5)*2.2)%H;ctx.fillStyle='rgba(201,230,226,'+(0.07+(i%4)*.018)+')';ctx.fillRect(x,y,1.5,1.5)}
+ // Depth level title rises from the water and resolves in place as camera reaches its marker.
+ const s=sorted();let active=s[0];for(const l of s)if(d>=l.depth)active=l;
+ const next=s.find(l=>l.depth>d);const dist=next?next.depth-d:d-active.depth;
+ const reveal=clamp(1-Math.abs(d-active.depth)/Math.max(260,maxDepth()*.075),0,1);
+ const alpha=Math.pow(reveal,.65);
+ if(alpha>.01){
+  ctx.save();ctx.globalAlpha=alpha;
+  const title=(active.title||'UNTITLED').toUpperCase();
+  ctx.fillStyle='#eaf5ef';ctx.font='800 54px Arial,Helvetica,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+  const yy=wave-95-(1-alpha)*45;
+  ctx.fillText(title,76,yy,900);
+  ctx.fillStyle='rgba(227,244,237,.72)';ctx.font='14px Courier New,monospace';ctx.fillText(String(s.indexOf(active)+1).padStart(2,'0')+' / '+String(s.length).padStart(2,'0')+'     '+(active.depth.toLocaleString('en-US')+' M'),78,yy+45);
+  const copy=(active.copy||'').toUpperCase();ctx.font='12px Courier New,monospace';ctx.fillStyle='rgba(227,244,237,.68)';ctx.fillText(copy,78,yy+76,700);
+  ctx.globalAlpha=alpha*.65;line(78,yy+96,Math.min(440,78+title.length*25),yy+96,'rgba(220,245,237,.7)',1);
+  ctx.restore();
  }
- // Subtle suspended particles; no glitter or game-like effects.
- for(let i=0;i<85;i++){const x=(i*197.3+Math.sin(t*.3+i)*18)%W,y=(i*113.7+t*(8+i%4)*3-cam*.18)%H;ctx.fillStyle='rgba(199,234,232,'+(0.08+(i%5)*.018)+')';ctx.fillRect(x,y,2,2)}
- // Minimal measuring marks, like a printed scientific plate.
- ctx.strokeStyle='rgba(205,234,232,.16)';ctx.lineWidth=1;for(let i=0;i<21;i++){const y=90+i*34;line(45,y, i%5===0?68:55,y,'rgba(205,234,232,.22)',1)}
- ctx.restore?.();
+ // Minimal frame registration marks.
+ ctx.strokeStyle='rgba(217,240,233,.22)';ctx.lineWidth=1;[[36,36,1,1],[W-36,36,-1,1],[36,H-36,1,-1],[W-36,H-36,-1,-1]].forEach(([x,y,sx,sy])=>{line(x,y,x+sx*22,y,'rgba(217,240,233,.3)');line(x,y,x,y+sy*22,'rgba(217,240,233,.3)')});
 }
-function updateText(){
- const d=Math.round(progress*4200),chap=progress<.28?0:progress<.62?1:2;
- const data=[
-  ['01 / 03','THE<br>SURFACE','A small fraction of what exists.','00 M — ABOVE THE WATERLINE'],
-  ['02 / 03','THE<br>MASS','Most of the structure remains unseen.','1 176 M — BELOW THE WATERLINE'],
-  ['03 / 03','THE<br>ABYSS','The deeper form. The greater scale.','2 604 M — INTO THE DEEP']
- ][chap];
- $('chapterNo').textContent=data[0];$('chapterTitle').innerHTML=data[1];$('chapterText').textContent=data[2];$('depthmark').textContent=data[3];
- $('depth').textContent=String(d).padStart(3,'0')+' M';$('scrub').value=Math.round(progress*1000);$('fill').style.width=(progress*100)+'%';
-}
-function render(now){const t=now*.001,dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;$('play').textContent='PLAY FILM'}}draw(t);updateText();raf=requestAnimationFrame(render)}
-$('play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;$('play').textContent=playing?'PAUSE':'PLAY FILM';$('play').classList.toggle('active',playing)};
-$('reset').onclick=()=>{progress=0;playing=false;$('play').textContent='PLAY FILM';$('play').classList.add('active')};
-$('scrub').oninput=e=>{progress=Number(e.target.value)/1000;playing=false;$('play').textContent='PLAY FILM'};
+function updateUI(){$('scrub').value=Math.round(progress*1000);$('depth-readout').textContent=Math.round(progress*maxDepth()).toLocaleString('en-US')+' M'}
+function frame(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;$('play').textContent='PLAY';$('play').classList.remove('active')}}draw(now*.001);updateUI();requestAnimationFrame(frame)}
+$('play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;$('play').textContent=playing?'PAUSE':'PLAY';$('play').classList.toggle('active',playing)};
+$('reset').onclick=()=>{progress=0;playing=false;$('play').textContent='PLAY';$('play').classList.add('active');updateUI()};
+$('scrub').oninput=e=>{progress=Number(e.target.value)/1000;playing=false;$('play').textContent='PLAY';$('play').classList.remove('active');updateUI()};
 $('export').onclick=()=>{
- if(!canvas.captureStream||!window.MediaRecorder){alert('Video export is not supported in this browser.');return}
- if(recording)return;recording=true;progress=0;playing=true;$('export').textContent='RECORDING…';
+ if(!canvas.captureStream||!window.MediaRecorder){alert('WebM export is not supported in this browser.');return}
+ if(recording)return;recording=true;progress=0;playing=true;$('export').textContent='RENDERING…';
  const stream=canvas.captureStream(30),mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
- if(!mime){alert('WebM encoding is unavailable.');recording=false;return}
+ if(!mime){alert('WebM encoding is unavailable in this browser.');recording=false;playing=false;return}
  const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'})),a=document.createElement('a');a.href=url;a.download='GLACIAL_ABYSS_MOTION_STUDY.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(x=>x.stop());recording=false;$('export').textContent='EXPORT WEBM'};
- rec.start();const stop=()=>{if(rec.state!=='inactive')rec.stop();playing=false;$('play').textContent='PLAY FILM'};setTimeout(stop,duration*1000);
+ rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'})),a=document.createElement('a');a.href=url;a.download='GLACIAL_ABYSS.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(x=>x.stop());recording=false;$('export').textContent='RENDER WEBM'};
+ rec.start();const stop=()=>{if(rec.state!=='inactive')rec.stop();playing=false;$('play').textContent='PLAY'};setTimeout(stop,duration*1000);
 };
-requestAnimationFrame(render);
+renderList();selectLevel(1);requestAnimationFrame(frame);
 </script>
 </body>
 </html>
