@@ -406,7 +406,7 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
   bergScene.add(beam);bergShafts.push(beam);
  }
  const line=new THREE.Mesh(new THREE.PlaneGeometry(50,.045),new THREE.MeshBasicMaterial({color:0x8acde0,transparent:true,opacity:.34}));line.position.y=.025;line.rotation.x=0;bergScene.add(line);
- bergResize();window.addEventListener('resize',bergResize);bergRender();cancelAnimationFrame(bergVisualFrame);bergVisualFrame=requestAnimationFrame(bergVisualTick);}
+ bergResize();window.addEventListener('resize',bergResize);bergSetDepth(bergDepth);bergRender();cancelAnimationFrame(bergVisualFrame);bergVisualFrame=requestAnimationFrame(bergVisualTick);}
 function bergApplyAspect(){
  const el=$('berg-stage'),v=$('berg-export-ratio')?.value||'16/9',parts=v.split('/').map(Number),ratio=parts[0]/parts[1],maxH=Math.min(window.innerHeight*.68,680),maxW=el.parentElement.clientWidth||el.clientWidth,w=Math.min(maxW,maxH*ratio),h=w/ratio;
  el.style.width=w+'px';el.style.height=h+'px';el.style.minHeight='0';el.style.marginInline='auto';
