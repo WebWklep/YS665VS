@@ -198,84 +198,104 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
 import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js";
 const $=id=>document.getElementById(id);
 /* BOGDAIZBERG — self-contained animation module */
-let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null,bergSun=null,bergShafts=[];
+let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergVisualFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null,bergWaterBase=null,bergSun=null,bergShafts=[];
 function bergMakeIce(){
- // A single sculpted iceberg: broad fractured shoulders above water,
- // a much wider irregular submerged body, and opaque cloudy ice.
- const seed=n=>{const x=Math.sin(n*127.1+78.23)*43758.5453;return x-Math.floor(x)};
- const geo=new THREE.IcosahedronGeometry(1,4);
- const p=geo.attributes.position, colors=[];
+ // High-resolution glacial mass: broad submerged shoulders, fractured crown,
+ // irregular erosion at several scales, and a cloudy mineral ice body.
+ const hash=(x,y,z)=>{let n=Math.sin(x*127.1+y*311.7+z*74.7+19.19)*43758.5453;return n-Math.floor(n)};
+ const fade=t=>t*t*(3-2*t);
+ const noise=(x,y,z)=>{
+  const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fx=fade(x-ix),fy=fade(y-iy),fz=fade(z-iz);
+  const a=THREE.MathUtils.lerp(hash(ix,iy,iz),hash(ix+1,iy,iz),fx);
+  const b=THREE.MathUtils.lerp(hash(ix,iy+1,iz),hash(ix+1,iy+1,iz),fx);
+  const c=THREE.MathUtils.lerp(hash(ix,iy,iz+1),hash(ix+1,iy,iz+1),fx);
+  const d=THREE.MathUtils.lerp(hash(ix,iy+1,iz+1),hash(ix+1,iy+1,iz+1),fx);
+  return THREE.MathUtils.lerp(THREE.MathUtils.lerp(a,b,fy),THREE.MathUtils.lerp(c,d,fy),fz)*2-1;
+ };
+ const fbm=(x,y,z)=>noise(x,y,z)*.56+noise(x*2.03+8,y*2.03-3,z*2.03+5)*.29+noise(x*4.07-2,y*4.07+7,z*4.07)*.15;
+ const geo=new THREE.SphereGeometry(1,192,128),p=geo.attributes.position,colors=[];
  for(let i=0;i<p.count;i++){
   let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-  const l=Math.hypot(x,y,z)||1;x/=l;y/=l;z/=l;
-  const broad=Math.sin(x*3.1+z*2.7+y*1.8)*.095;
-  const mid=Math.sin(x*6.8-y*4.1+z*5.7)*.052;
-  const cut=Math.sin(x*11.7+z*9.2-y*7.4)*.025;
-  const lower=THREE.MathUtils.smoothstep(-y,-.05,.8);
-  const upper=THREE.MathUtils.smoothstep(y,.05,.9);
-  let r=1+broad+mid+cut;
-  // Uneven, massive submerged shoulders and a broken, low crown.
-  let xx=x*r*(1+.30*lower-.10*upper);
-  let zz=z*r*(1+.25*lower-.08*upper);
-  let yy=y*r;
-  xx+=.10*Math.sin(y*4.5+z*3.2)+.055*Math.sin(z*10.0-y*4.0);
-  zz+=.09*Math.sin(y*3.7-x*3.8)+.05*Math.sin(x*9.0+y*5.0);
-  yy+=.075*Math.sin(x*5.2+z*4.6)+.035*Math.sin(x*12.0-z*8.0);
-  if(y>.12) yy+=.11*Math.sin(x*4.7+z*3.9)+.055*Math.cos(z*8.0-x*2.1);
-  // Broad angular cut-ins; avoid a smooth egg-shaped contour.
-  const terrace=Math.sin(x*5.0+z*4.2+y*2.4);
-  yy+=upper*.055*terrace;
+  const len=Math.hypot(x,y,z)||1;x/=len;y/=len;z/=len;
+  const broad=fbm(x*2.5+2,y*2.5,z*2.5-1);
+  const medium=fbm(x*6.5-4,y*6.5+1,z*6.5+3);
+  const fine=noise(x*17+3,y*17-5,z*17+2);
+  const lower=THREE.MathUtils.smoothstep(-y,-.18,.72);
+  const crown=THREE.MathUtils.smoothstep(y,.12,.92);
+  // Distinct, asymmetric lobes replace the old egg-like silhouette.
+  let radius=1+broad*.135+medium*.052+fine*.012;
+  radius+=.055*Math.sin(x*5.4+z*3.2+y*2.1)*Math.sin(z*4.1-y*2.7);
+  let xx=x*radius*(1+.43*lower-.13*crown);
+  let zz=z*radius*(1+.35*lower-.10*crown);
+  let yy=y*radius;
+  xx+=.075*noise(x*5+8,y*5,z*5-2)+.035*noise(x*13,y*13+4,z*13);
+  zz+=.075*noise(x*5-3,y*5+2,z*5+7)+.03*noise(x*12+5,y*12,z*12);
+  yy+=.065*noise(x*4+2,y*4-7,z*4)+.025*noise(x*12,y*12,z*12+4);
+  // Broken, slightly flattened crown and broad eroded shelves.
+  yy+=crown*(.055*Math.sin(x*7+z*5)+.035*noise(x*11,y*11,z*11));
+  yy-=lower*.035*Math.max(0,medium);
   p.setXYZ(i,xx,yy,zz);
-  const variation=.5+.22*Math.sin(x*4+z*3-y*2)+.12*Math.sin(z*9-x*5+y*4)+.08*(seed(i)-.5);
-  const deep=THREE.MathUtils.smoothstep(-y,-.15,.85);
-  const blue=deep*.10;
+  const cloud=fbm(x*3.7+11,y*3.7,z*3.7-8);
+  const veins=noise(x*10-3,y*10+4,z*10+6);
+  const depth=THREE.MathUtils.smoothstep(-y,-.12,.88);
+  const whiteness=THREE.MathUtils.clamp(.72+cloud*.105+veins*.025,.55,.91);
   colors.push(
-   THREE.MathUtils.clamp(.72+variation*.13-blue*.28,.58,.91),
-   THREE.MathUtils.clamp(.84+variation*.11-blue*.08,.70,.98),
-   THREE.MathUtils.clamp(.91+variation*.08+blue*.10,.79,1)
+   THREE.MathUtils.clamp(whiteness-.075*depth,.48,.91),
+   THREE.MathUtils.clamp(whiteness+.075-.025*depth,.58,.98),
+   THREE.MathUtils.clamp(whiteness+.13+.035*depth,.68,1)
   );
  }
  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
  geo.computeVertexNormals();
- // Fine cloudy surface relief: subtle mineral-like variation, not glitter/noise.
- const texCanvas=document.createElement('canvas');texCanvas.width=512;texCanvas.height=512;
- const ctx=texCanvas.getContext('2d'),img=ctx.createImageData(512,512);
- for(let yy=0;yy<512;yy++)for(let xx=0;xx<512;xx++){
-  const n= Math.sin(xx*.021+Math.sin(yy*.013)*2.1)*.24+
-          Math.sin(yy*.034-xx*.009)*.19+
-          Math.sin((xx+yy)*.071)*.08+
-          (seed(xx*512+yy)-.5)*.045;
-  const v=Math.round(128+n*255),q=(yy*512+xx)*4;
-  img.data[q]=img.data[q+1]=img.data[q+2]=v;img.data[q+3]=255;
+
+ // Layered cloudy ice, mineral bands and fine fracture marks baked into the surface.
+ const tex=document.createElement('canvas');tex.width=1024;tex.height=1024;
+ const ctx=tex.getContext('2d'),pixels=ctx.createImageData(1024,1024);
+ for(let y=0;y<1024;y++)for(let x=0;x<1024;x++){
+  const u=x/1024,v=y/1024;
+  const cloud=Math.sin(u*19+Math.sin(v*11)*2.2)*.30+
+   Math.sin(v*31-u*8)*.22+Math.sin((u+v)*57)*.08+
+   Math.sin(u*7+v*5)*.20+(hash(x*.09,y*.09,4)-.5)*.12;
+  const band=Math.sin(v*37+Math.sin(u*13)*1.7)*.045;
+  const q=(y*1024+x)*4,base=218+cloud*42+band*90;
+  pixels.data[q]=Math.max(120,Math.min(255,base-18));
+  pixels.data[q+1]=Math.max(145,Math.min(255,base+2));
+  pixels.data[q+2]=Math.max(165,Math.min(255,base+20));
+  pixels.data[q+3]=255;
  }
- ctx.putImageData(img,0,0);
- const iceRelief=new THREE.CanvasTexture(texCanvas);
- iceRelief.wrapS=iceRelief.wrapT=THREE.RepeatWrapping;iceRelief.repeat.set(2.2,2.2);
- iceRelief.colorSpace=THREE.NoColorSpace;
+ ctx.putImageData(pixels,0,0);
+ // Hairline fractures: sparse, branching, and low contrast rather than wire outlines.
+ for(let k=0;k<23;k++){
+  const x=hash(k,4,1)*1024,y=hash(k,8,2)*1024;
+  ctx.beginPath();ctx.moveTo(x,y);
+  let px=x,py=y,angle=(hash(k,2,9)-.5)*.8-Math.PI/2;
+  for(let j=0;j<8;j++){
+   angle+=(hash(k,j,5)-.5)*.48;px+=Math.cos(angle)*(18+hash(k,j,7)*23);py+=Math.sin(angle)*(18+hash(k,j,6)*23);
+   ctx.lineTo(px,py);
+  }
+  ctx.strokeStyle='rgba(91,157,184,'+(0.08+hash(k,3,7)*.10)+')';ctx.lineWidth=.7+hash(k,5,3)*1.1;ctx.stroke();
+ }
+ const iceMap=new THREE.CanvasTexture(tex);iceMap.colorSpace=THREE.SRGBColorSpace;iceMap.wrapS=iceMap.wrapT=THREE.RepeatWrapping;
+ const relief=document.createElement('canvas');relief.width=512;relief.height=512;
+ const rc=relief.getContext('2d'),ri=rc.createImageData(512,512);
+ for(let y=0;y<512;y++)for(let x=0;x<512;x++){
+  const n=fbm(x*.022,y*.022,2)+noise(x*.075,y*.075,8)*.12,v=Math.round(128+n*34),q=(y*512+x)*4;
+  ri.data[q]=ri.data[q+1]=ri.data[q+2]=v;ri.data[q+3]=255;
+ }
+ rc.putImageData(ri,0,0);
+ const iceRelief=new THREE.CanvasTexture(relief);iceRelief.wrapS=iceRelief.wrapT=THREE.RepeatWrapping;iceRelief.repeat.set(2.6,2.6);iceRelief.colorSpace=THREE.NoColorSpace;
  const iceMat=new THREE.MeshPhysicalMaterial({
-  color:0xffffff,vertexColors:true,metalness:0,roughness:.31,
-  roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.12,
-  transmission:.018,thickness:3.8,ior:1.31,
-  clearcoat:.18,clearcoatRoughness:.32,
-  attenuationColor:0x9ccbdc,attenuationDistance:5,
-  flatShading:true,envMapIntensity:.72
- });;
+  color:0xffffff,vertexColors:true,map:iceMap,metalness:0,
+  roughness:.46,roughnessMap:iceRelief,bumpMap:iceRelief,bumpScale:.075,
+  transmission:.045,thickness:1.8,ior:1.31,
+  clearcoat:.08,clearcoatRoughness:.52,
+  attenuationColor:0x91c9dc,attenuationDistance:2.8,
+  envMapIntensity:.52
+ });
  const mass=new THREE.Mesh(geo,iceMat);
  mass.scale.set(5.05,12.0,4.35);
  mass.position.set(-.28,-6.35,-.18);
  bergIce=mass;bergScene.add(mass);
- // Large embedded blue fracture seams, not decorative surface wire.
- const crackMat=new THREE.LineBasicMaterial({color:0x75b9d1,transparent:true,opacity:.24});
- for(let k=0;k<10;k++){
-  const angle=seed(k+41)*Math.PI*2;
-  const y0=2.1-seed(k+71)*5.0, pts=[];
-  for(let j=0;j<11;j++){
-   const t=j/10,ang=angle+Math.sin(t*3.1+k)*.12;
-   const radius=2.35+Math.sin(t*3.7+k)*.30;
-   pts.push(new THREE.Vector3(Math.cos(ang)*radius,y0-t*(4.0+seed(k+8)*7.0),Math.sin(ang)*radius*.82));
-  }
-  bergScene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),crackMat));
- }
 }
 function seedWater(n){const x=Math.sin(n*91.7+12.3)*43758.5453;return x-Math.floor(x)}
 function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$('berg-stage');bergScene=new THREE.Scene();bergScene.background=new THREE.Color(0x020609);bergScene.fog=new THREE.FogExp2(0x020609,.022);bergCamera=new THREE.PerspectiveCamera(43,1,.1,100);bergCamera.position.set(0,7.8,15.5);bergCamera.lookAt(0,-2,0);
@@ -304,6 +324,7 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
  const waterMat=new THREE.MeshPhysicalMaterial({color:0x071b25,metalness:.08,roughness:.22,transparent:true,opacity:.88,
   bumpMap:waterNormal,bumpScale:.16,clearcoat:.7,clearcoatRoughness:.16,envMapIntensity:1.25});
  bergWater=new THREE.Mesh(waterGeo,waterMat);bergWater.rotation.x=-Math.PI/2;bergWater.position.y=0;bergScene.add(bergWater);
+ bergWaterBase=waterGeo.attributes.position.array.slice();
  // Narrow shafts of surface light, strongest just below the ocean and fading into the abyss.
  const beamCanvas=document.createElement('canvas');beamCanvas.width=128;beamCanvas.height=512;
  const bctx=beamCanvas.getContext('2d'),grad=bctx.createLinearGradient(0,0,0,512);
@@ -317,7 +338,7 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
   bergScene.add(beam);bergShafts.push(beam);
  }
  const line=new THREE.Mesh(new THREE.PlaneGeometry(50,.045),new THREE.MeshBasicMaterial({color:0x8acde0,transparent:true,opacity:.34}));line.position.y=.025;line.rotation.x=0;bergScene.add(line);
- bergResize();window.addEventListener('resize',bergResize);bergRender();}
+ bergResize();window.addEventListener('resize',bergResize);bergRender();cancelAnimationFrame(bergVisualFrame);bergVisualFrame=requestAnimationFrame(bergVisualTick);}
 function bergApplyAspect(){
  const el=$('berg-stage'),v=$('berg-export-ratio')?.value||'16/9',parts=v.split('/').map(Number),ratio=parts[0]/parts[1],maxH=Math.min(window.innerHeight*.68,680),maxW=el.parentElement.clientWidth||el.clientWidth,w=Math.min(maxW,maxH*ratio),h=w/ratio;
  el.style.width=w+'px';el.style.height=h+'px';el.style.minHeight='0';el.style.marginInline='auto';
@@ -328,9 +349,24 @@ function bergSetDepth(v){bergDepth=THREE.MathUtils.clamp(Number(v)||0,0,100);$('
   bergCamera.position.y=7.8-bergDepth*.205;bergCamera.position.z=15.5-bergDepth*.025;bergCamera.lookAt(0,-2-bergDepth*.19,0);
   const lightFade=1-THREE.MathUtils.smoothstep(bergDepth,12,88);
   if(bergSun)bergSun.intensity=3.6*(.10+.90*lightFade);
+  if(bergScene?.fog){bergScene.fog.density=.018+.024*(1-lightFade);bergScene.fog.color.setRGB(.008+.006*(1-lightFade),.025+.025*(1-lightFade),.035+.035*(1-lightFade));}
   bergShafts.forEach((beam,i)=>{beam.material.opacity=.48*(1-THREE.MathUtils.smoothstep(bergDepth,8,72))*(.82+.18*Math.sin(performance.now()*.0007+i));});
   bergRender()
 }}
+function bergVisualTick(now){
+ if(!bergRenderer)return;
+ const t=now*.001;
+ if(bergWater&&bergWater.geometry&&bergWaterBase){
+  const a=bergWater.geometry.attributes.position;
+  for(let i=0;i<a.count;i++){
+   const x=bergWaterBase[i*3],y=bergWaterBase[i*3+1];
+   a.setZ(i,bergWaterBase[i*3+2]+.025*Math.sin(x*.42+t*.72)*Math.cos(y*.36-t*.53)+.012*Math.sin(x*.9+y*.6+t*.4));
+  }
+  a.needsUpdate=true;bergWater.geometry.computeVertexNormals();
+ }
+ bergRenderer.render(bergScene,bergCamera);
+ bergVisualFrame=requestAnimationFrame(bergVisualTick);
+}
 function bergRender(){if(!bergRenderer||!bergScene)return;bergRenderer.render(bergScene,bergCamera)}
 function bergTick(now){if(!bergPlaying)return;const dt=Math.min(.05,(now-bergLast)/1000||0);bergLast=now;const speed=Number($('berg-speed').value)||.8;bergSetDepth(Math.min(100,bergDepth+dt*speed*4.4));if(bergDepth>=100){bergPlaying=false;$('berg-play').textContent='↻ REPLAY';return;}bergFrame=requestAnimationFrame(bergTick)}
 function bergStart(){bergInit();if(bergDepth>=100)bergSetDepth(0);bergPlaying=true;bergLast=performance.now();$('berg-play').textContent='Ⅱ PAUSE';cancelAnimationFrame(bergFrame);bergFrame=requestAnimationFrame(bergTick)}
