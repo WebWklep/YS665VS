@@ -60,7 +60,7 @@ const mix=(a,b,t)=>a+(b-a)*t;
 function polygon(points,fill,stroke=null,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
 function line(x1,y1,x2,y2,color,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
 function draw(t){
- const cam=progress*690;
+ const cam=progress*980;
  const submerged=clamp((cam-205)/150,0,1);
  const bg=ctx.createLinearGradient(0,0,0,H);
  if(cam<waterY){bg.addColorStop(0,'#102f40');bg.addColorStop(.46,'#183e4e');bg.addColorStop(.461,'#082634');bg.addColorStop(1,'#04131e')}
