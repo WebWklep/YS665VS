@@ -368,6 +368,7 @@ function bergSetDepth(v){bergDepth=THREE.MathUtils.clamp(Number(v)||0,0,100);$('
 }}
 function bergVisualTick(now){
  if(!bergRenderer)return;
+ if(!$('bogdaizberg-view')?.classList.contains('active')){bergVisualFrame=0;return;}
  const t=now*.001;
  if(bergCaustics){bergCaustics.offset.set((t*.003)%1,(t*.0017)%1);}
  if(bergWater?.material?.bumpMap){bergWater.material.bumpMap.offset.set((t*.0018)%1,(t*.0011)%1);}
@@ -384,7 +385,7 @@ function bergVisualTick(now){
 }
 function bergRender(){if(!bergRenderer||!bergScene)return;bergRenderer.render(bergScene,bergCamera)}
 function bergTick(now){if(!bergPlaying)return;const dt=Math.min(.05,(now-bergLast)/1000||0);bergLast=now;const speed=Number($('berg-speed').value)||.8;bergSetDepth(Math.min(100,bergDepth+dt*speed*4.4));if(bergDepth>=100){bergPlaying=false;$('berg-play').textContent='↻ REPLAY';return;}bergFrame=requestAnimationFrame(bergTick)}
-function bergStart(){bergInit();if(bergDepth>=100)bergSetDepth(0);bergPlaying=true;bergLast=performance.now();$('berg-play').textContent='Ⅱ PAUSE';cancelAnimationFrame(bergFrame);bergFrame=requestAnimationFrame(bergTick)}
+function bergStart(){bergInit();if(!bergVisualFrame)bergVisualFrame=requestAnimationFrame(bergVisualTick);if(bergDepth>=100)bergSetDepth(0);bergPlaying=true;bergLast=performance.now();$('berg-play').textContent='Ⅱ PAUSE';cancelAnimationFrame(bergFrame);bergFrame=requestAnimationFrame(bergTick)}
 function bergStop(){bergPlaying=false;cancelAnimationFrame(bergFrame);if($('berg-play'))$('berg-play').textContent='▶ DESCEND'}
 $('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStart()};$('bogdaizberg-home').onclick=()=>show('home');$('berg-play').onclick=()=>{if(bergPlaying){bergStop()}else{bergStart()}};$('berg-reset').onclick=()=>{bergStop();bergSetDepth(0)};$('berg-depth').oninput=e=>{bergStop();bergSetDepth(e.target.value)};document.querySelectorAll('.berg-level').forEach(b=>b.onclick=()=>{bergStop();bergSetDepth(b.dataset.depth)});
 $('berg-export-ratio').onchange=()=>bergApplyAspect();
