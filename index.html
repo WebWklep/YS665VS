@@ -431,13 +431,13 @@ function bergMakeStockIce(){
   shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nattribute float iceTip;\nvarying float vIceTip;');
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvIceTip=iceTip;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vIceTip;');
-  shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    float iceGrazing=pow(1.0-abs(dot(normalize(normal),normalize(vViewPosition))),2.15);
    float iceRim=clamp(iceGrazing*.62+vIceTip*.72,0.0,1.0);
    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.55,.84,.96),iceRim*.52);
    diffuseColor.rgb+=vec3(.035,.075,.095)*iceRim;`);
  };
- iceMat.customProgramCacheKey=()=> 'bogdaizberg-ice-edge-v3';
+ iceMat.customProgramCacheKey=()=> 'bogdaizberg-ice-edge-v4';
  const mass=new THREE.Mesh(geo,iceMat);
  mass.scale.set(5.05,bergLevelNames.length*2,4.35);
  mass.position.set(-.28,-bergLevelNames.length*2*.5291667,-.18);
