@@ -117,7 +117,7 @@ header h1 span:last-child{display:none!important}
 .berg-workspace{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:14px;align-items:start}
 .berg-main-column{min-width:0}.berg-main-column .berg-stage-wrap{margin:0}
 .berg-level-editor{border:1px solid #e5e5e5;padding:11px;min-width:0}
-.berg-level-editor-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;color:#999;font:9px "Courier New",monospace}
+.berg-level-editor-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;color:#999;font:9px "Courier New",monospace;cursor:pointer;list-style:none}.berg-level-editor-head::-webkit-details-marker{display:none}.berg-level-editor-head:after{content:"−";font:14px Arial,sans-serif;color:#aaa}.berg-level-editor:not([open]) .berg-level-editor-head:after{content:"＋"}.berg-level-editor-content{border-top:1px solid #eee;padding-top:9px}
 .berg-level-inputs{display:flex;flex-direction:column;gap:6px}
 .berg-level-row{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;align-items:center}
 .berg-level-jump{height:29px;border:1px solid #e5e5e5;background:#fff;color:#999;font:9px "Courier New",monospace;cursor:pointer}
@@ -207,15 +207,15 @@ header h1 span:last-child{display:none!important}
 <nav class="path" aria-label="Путь"><button id="bogdaizberg-home">MOTION LIBRARY</button><span class="sep">/</span><button class="current" disabled>БОГДАЙЗБЕРГ / 001</button></nav>
 <div class="template-header"><div><div class="editorial-meta">MOTION EXPERIMENT / 007</div><h2 class="template-title">БОГДАЙЗБЕРГ</h2><p class="template-subtitle">A descent through a translucent mass of ice.</p></div><div class="template-code">REALTIME<br>3D / DEPTH</div></div>
 <div class="berg-tabs" role="tablist" aria-label="Bogdaizberg modules"><button class="berg-tab active" type="button" aria-selected="true">01 / ANIMATION</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">02 / LEVELS — SOON</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">03 / ASSETS — SOON</button></div>
-<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-depth-readout"><span>DEPTH</span><strong id="berg-depth-label">SURFACE / 000 M</strong></div><div class="berg-stage-caption">BLACK WATER · TRANSLUCENT ICE · SLOW DESCENT</div></div></div>
+<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-depth-readout"><span>DEPTH</span><strong id="berg-depth-label">SURFACE / 000 M</strong></div><div class="berg-stage-caption">GLACIAL ICE · WATER SURFACE · SLOW DESCENT</div></div></div>
 <div class="berg-controls"><div class="berg-control-group"><button class="small-action" id="berg-play">▶ DESCEND</button><button class="small-action" id="berg-reset">RESET</button><label class="berg-speed-label" for="berg-speed">SPEED</label><select id="berg-speed"><option value=".45">SLOW</option><option value=".8" selected>MEDIUM</option><option value="1.3">FAST</option></select></div><div class="berg-depth-control"><label for="berg-depth">CAMERA DEPTH</label><input id="berg-depth" type="range" min="0" max="100" value="0"><span id="berg-depth-value">0%</span></div></div>
  </div>
- <aside class="berg-level-editor">
-  <div class="berg-level-editor-head"><span>LEVELS</span><span id="berg-level-count">06 / 09</span></div>
-  <div id="berg-level-inputs" class="berg-level-inputs"></div>
+ <details class="berg-level-editor" open>
+  <summary class="berg-level-editor-head"><span>LEVELS</span><span id="berg-level-count">06 / 09</span></summary>
+  <div class="berg-level-editor-content"><div id="berg-level-inputs" class="berg-level-inputs"></div>
   <button class="small-action berg-level-add" id="berg-level-add" type="button">＋ ADD LEVEL</button>
-  <p class="berg-level-note">The iceberg grows with each level. Maximum: 9.</p>
- </aside>
+  <p class="berg-level-note">The iceberg grows with each level. Maximum: 9.</p></div>
+ </details>
 </div>
 <div class="berg-settings-stack">
  <details class="berg-fold" open>
@@ -519,7 +519,6 @@ $('bogdaizberg-home').onclick=()=>show('home');
 $('berg-play').onclick=()=>{if(bergPlaying){bergStop()}else{bergStart()}};
 $('berg-reset').onclick=()=>{bergStop();bergSetDepth(0)};
 $('berg-depth').oninput=e=>{bergStop();bergSetDepth(e.target.value)};
-document.querySelectorAll('.berg-level').forEach(b=>b.onclick=()=>{bergStop();bergSetDepth(b.dataset.depth)});
 $('berg-export-ratio').onchange=()=>bergApplyAspect();
 $('berg-export-button').onclick=async()=>{
  const button=$('berg-export-button'),note=$('berg-export-note');
