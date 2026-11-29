@@ -110,7 +110,29 @@ header h1 span:first-child{display:inline!important}
 header h1 span:first-child:after{content:" MOTION SYSTEM";}
 header h1 span:last-child{display:none!important}
 
-/* BOGDAIZBERG — GLACIAL EDITORIAL film identity */
+/* BOGDAIZBERG — HEAVY GLACIAL TYPE / TRANSPARENT STAGE */
+.berg-stage{isolation:isolate;background:transparent!important;border:0!important}
+.berg-editorial-intro{background:transparent!important;font-family:Arial,sans-serif}
+.berg-editorial-intro .bei-top,.berg-editorial-intro .bei-bottom{font-size:9px;font-weight:800;letter-spacing:.16em;color:rgba(239,250,255,.78)}
+.berg-editorial-intro .bei-main{left:6%;top:23%;max-width:88%}
+.berg-editorial-intro .bei-index{font:800 10px/1 Arial,sans-serif;letter-spacing:.22em;color:#b9eaff;margin-bottom:22px}
+.berg-editorial-intro .bei-title{font-family:Arial,sans-serif;font-size:clamp(64px,12vw,164px);font-weight:950;line-height:.82;letter-spacing:-.075em;text-transform:uppercase;white-space:nowrap;text-shadow:0 8px 38px rgba(0,0,0,.22)}
+.berg-editorial-intro .bei-title i{font-style:normal;font-weight:950;color:#d9f4ff}
+.berg-editorial-intro .bei-rule{width:96px;height:3px;background:#d9f4ff;margin:25px 0 14px}
+.berg-editorial-intro .bei-main p{font:800 10px/1.6 Arial,sans-serif;letter-spacing:.15em;color:rgba(230,246,249,.78)}
+.berg-editorial-intro .bei-side{font:800 9px Arial,sans-serif;letter-spacing:.2em;color:rgba(230,246,249,.72)}
+.berg-title-overlay{left:6%;right:6%;bottom:9%;max-width:88%;font-family:Arial,sans-serif!important;font-size:clamp(40px,8vw,112px)!important;font-weight:950!important;letter-spacing:-.065em!important;line-height:.86!important;text-align:left!important;text-transform:uppercase;text-shadow:0 5px 34px rgba(0,0,0,.35)!important}
+.berg-title-description{max-width:460px;margin-top:14px;font:800 10px/1.55 Arial,sans-serif!important;letter-spacing:.13em!important;color:rgba(235,249,255,.82)!important}
+.berg-title-overlay .berg-title-char{animation:none!important;display:inline-block;transform:none!important;filter:none!important;opacity:1!important}
+.berg-title-old{display:none!important}
+.berg-stage canvas{background:transparent!important}
+.berg-stage .berg-level-lift{position:absolute;z-index:12;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px}
+.berg-level-lift button{width:42px;height:42px;border:1px solid rgba(225,246,255,.38);background:rgba(3,15,23,.38);backdrop-filter:blur(8px);color:#eaf8ff;font:800 20px/1 Arial,sans-serif;cursor:pointer}
+.berg-level-lift button:hover,.berg-level-lift button.active{background:rgba(175,225,244,.2);border-color:rgba(235,250,255,.8)}
+.berg-level-lift .berg-idle-toggle{font-size:24px;font-weight:400}
+.berg-level-lift small{font:800 7px Arial,sans-serif;letter-spacing:.14em;color:rgba(235,248,255,.6);writing-mode:vertical-rl;margin:3px 0}
+@media(max-width:650px){.berg-editorial-intro .bei-title{font-size:clamp(48px,13vw,90px)}.berg-editorial-intro .bei-top,.berg-editorial-intro .bei-bottom{font-size:7px}.berg-editorial-intro .bei-side{display:none}.berg-title-overlay{left:5%;bottom:8%;font-size:clamp(34px,10vw,68px)!important}.berg-stage .berg-level-lift{right:8px}.berg-level-lift button{width:34px;height:34px}}
+/* legacy editorial overrides intentionally superseded */
 .berg-stage{isolation:isolate}
 .berg-editorial-intro{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;color:#edf7f8;opacity:0;background:linear-gradient(90deg,rgba(1,8,13,.54),transparent 72%);font-family:"IBM Plex Mono",monospace}
 .berg-editorial-intro.playing{animation:bei-enter 5.4s cubic-bezier(.2,.65,.2,1) both}
@@ -247,7 +269,7 @@ header h1 span:last-child{display:none!important}
 <div class="template-header"><div><div class="editorial-meta">MOTION EXPERIMENT / 007</div><h2 class="template-title">БОГДАЙЗБЕРГ</h2><p class="template-subtitle">A cinematic descent through the iceberg.</p></div><div class="template-code">REALTIME<br>CAMERA / LIGHT / TYPE</div></div>
 <div class="berg-tabs" role="tablist" aria-label="Bogdaizberg modules"><button class="berg-tab active" type="button" aria-selected="true">01 / ANIMATION</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">02 / LEVELS — SOON</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">03 / ASSETS — SOON</button></div>
 
-<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-title-overlay" id="berg-title-overlay" aria-live="polite"></div><div class="berg-editorial-intro" id="berg-editorial-intro" aria-hidden="true"><div class="bei-top"><span>YS665VS / FIELD STUDY 001</span><span>ICE / DEPTH / MEMORY</span></div><div class="bei-main"><span class="bei-index">FIG. 01 — THE HIDDEN MASS</span><div class="bei-title">BELOW<br><i>THE SURFACE</i></div><div class="bei-rule"></div><p>AN ATLAS OF WHAT REMAINS<br>WHEN THE LIGHT DISAPPEARS.</p></div><div class="bei-side">BOGDAIZBERG&nbsp; / &nbsp;NORTH ATLANTIC</div><div class="bei-bottom"><span>01 — 06</span><span>SCROLL INTO THE UNKNOWN</span><span>YS / 665</span></div></div></div></div>
+<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-title-overlay" id="berg-title-overlay" aria-live="polite"></div><div class="berg-editorial-intro" id="berg-editorial-intro" aria-hidden="true"><div class="bei-top"><span>YS665VS / FIELD STUDY 001</span><span>ICE / DEPTH / MEMORY</span></div><div class="bei-main"><span class="bei-index">FIG. 01 — THE HIDDEN MASS</span><div class="bei-title">BELOW<br><i>THE SURFACE</i></div><div class="bei-rule"></div><p>AN ATLAS OF WHAT REMAINS<br>WHEN THE LIGHT DISAPPEARS.</p></div><div class="bei-side">BOGDAIZBERG&nbsp; / &nbsp;NORTH ATLANTIC</div><div class="bei-bottom"><span>01 — 06</span><span>SCROLL INTO THE UNKNOWN</span><span>YS / 665</span></div></div><div class="berg-level-lift" aria-label="Level navigation"><button type="button" id="berg-level-up" aria-label="Previous level">↑</button><small>LEVEL</small><button type="button" id="berg-idle-toggle" class="berg-idle-toggle" aria-label="Toggle subtle loop" aria-pressed="false">−</button><small id="berg-lift-index">01 / 06</small><button type="button" id="berg-level-down" aria-label="Next level">↓</button></div></div></div>
 <div class="berg-controls"><div class="berg-control-group"><button class="small-action" id="berg-play">▶ DESCEND</button><button class="small-action" id="berg-reset">RESET</button><label class="berg-speed-label" for="berg-speed">SPEED</label><select id="berg-speed"><option value=".45">SLOW</option><option value=".8" selected>MEDIUM</option><option value="1.3">FAST</option></select></div><div class="berg-depth-control"><label for="berg-depth">CAMERA DEPTH</label><input id="berg-depth" type="range" min="0" max="100" value="0"><span id="berg-depth-value">0%</span></div></div>
  </div>
  <details class="berg-level-editor" open>
@@ -353,7 +375,7 @@ function bergMakeStockIce(){
   let radius=1+broad*.16+medium*.075+fine*.022;
   radius+=.065*Math.sin(x*5.4+z*3.2+y*2.1)*Math.sin(z*4.1-y*2.7);
   radius+=brokenRidge*.075+shelves*.075;
-  const crownFlatten=1-.22*THREE.MathUtils.smoothstep(y,.56,.96);
+  const crownFlatten=1-.075*THREE.MathUtils.smoothstep(y,.56,.96);
   let xx=x*radius*(1+.48*lower-.18*crown)*crownFlatten;
   let zz=z*radius*(1+.39*lower-.14*crown)*crownFlatten;
   let yy=y*radius;
@@ -361,7 +383,7 @@ function bergMakeStockIce(){
   zz+=.09*noise(x*5-3,y*5+2,z*5+7)+.04*noise(x*12+5,y*12,z*12);
   yy+=.075*noise(x*4+2,y*4-7,z*4)+.03*noise(x*12,y*12,z*12+4);
   // Uneven crown shelves and a few sharper glacial shoulders.
-  yy+=crown*(.085*Math.sin(x*7+z*5)+.055*noise(x*11,y*11,z*11));
+  yy+=crown*(.19+.12*Math.sin(x*10+z*7)+.085*noise(x*13+4,y*13,z*13-2));
   yy+=shelves*.045*Math.sign(y||1);
   yy-=lower*.045*Math.max(0,medium);
   p.setXYZ(i,xx,yy,zz);
@@ -463,7 +485,7 @@ function bergMakeStockIce(){
 }
 
 function seedWater(n){const x=Math.sin(n*91.7+12.3)*43758.5453;return x-Math.floor(x)}
-function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$('berg-stage');bergScene=new THREE.Scene();bergScene.background=null;bergScene.fog=new THREE.FogExp2(0x0a2634,.009);bergCamera=new THREE.PerspectiveCamera(43,1,.1,100);bergCamera.position.set(0,7.8,15.5);bergCamera.lookAt(0,-2,0);
+function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$('berg-stage');bergScene=new THREE.Scene();bergScene.background=null;bergScene.fog=new THREE.FogExp2(0x0a2634,.009);bergCamera=new THREE.PerspectiveCamera(39,1,.1,120);bergCamera.position.set(0,9.1,19.2);bergCamera.lookAt(0,-1.7,0);
  bergRenderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});bergRenderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));bergRenderer.setClearColor(0x000000,0);
  const pmrem=new THREE.PMREMGenerator(bergRenderer);
  const iceRoom=new RoomEnvironment();
@@ -491,19 +513,8 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
   bumpMap:waterNormal,bumpScale:.16,clearcoat:.7,clearcoatRoughness:.16,envMapIntensity:1.25});
  bergWater=new THREE.Mesh(waterGeo,waterMat);bergWater.rotation.x=-Math.PI/2;bergWater.position.y=0;bergWater.visible=false;bergScene.add(bergWater);
  bergWaterBase=waterGeo.attributes.position.array.slice();
- // Narrow shafts of surface light, strongest just below the ocean and fading into the abyss.
- const beamCanvas=document.createElement('canvas');beamCanvas.width=128;beamCanvas.height=512;
- const bctx=beamCanvas.getContext('2d'),grad=bctx.createLinearGradient(0,0,0,512);
- grad.addColorStop(0,'rgba(170,225,245,0.30)');grad.addColorStop(.22,'rgba(110,190,220,0.13)');grad.addColorStop(1,'rgba(65,145,180,0)');
- bctx.fillStyle=grad;bctx.fillRect(0,0,128,512);
- const beamTex=new THREE.CanvasTexture(beamCanvas);
- for(let k=0;k<5;k++){
-  const beam=new THREE.Mesh(new THREE.PlaneGeometry(1.5+seedWater(k+80)*2.8,22),
-   new THREE.MeshBasicMaterial({map:beamTex,color:0x9bdcf0,transparent:true,opacity:.48,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
-  beam.position.set(-7+k*3.1,-8,-4-seedWater(k+91)*5);beam.rotation.z=(seedWater(k+100)-.5)*.22;
-  bergScene.add(beam);bergShafts.push(beam);
- }
- const line=new THREE.Mesh(new THREE.PlaneGeometry(50,.045),new THREE.MeshBasicMaterial({color:0x8acde0,transparent:true,opacity:.34}));line.position.y=.025;line.rotation.x=0;bergScene.add(line);
+ // No visible god-rays or horizon stripe: keep the render clean for alpha compositing.
+ bergShafts.length=0;bergShaftIntensity=0;
  bergResize();window.addEventListener('resize',bergResize);bergApplyLevelCount();bergSetDepth(bergDepth);bergUpdatePlayLabel();bergRender();cancelAnimationFrame(bergVisualFrame);bergVisualFrame=requestAnimationFrame(bergVisualTick);}
 function bergApplyAspect(){
  const el=$('berg-stage'),v=$('berg-export-ratio')?.value||'16/9',parts=v.split('/').map(Number),ratio=parts[0]/parts[1],maxH=Math.min(window.innerHeight*.68,680),maxW=el.parentElement.clientWidth||el.clientWidth,w=Math.min(maxW,maxH*ratio),h=w/ratio;
@@ -532,25 +543,23 @@ function bergSetDepth(v){
  document.querySelectorAll('.berg-level-jump').forEach(b=>b.classList.toggle('active',Math.abs(Number(b.dataset.depth)-bergDepth)<(50/bergLevelNames.length)));
  if(bergCamera){
   const slope=.205+(bergLevelNames.length-6)*.026;
-  bergCamera.position.y=7.8-bergDepth*slope;bergCamera.position.z=15.5-bergDepth*.025;
+  bergCamera.position.y=9.1-bergDepth*slope;bergCamera.position.z=19.2-bergDepth*.025;
   bergCamera.lookAt(0,bergCamera.position.y-9.8,0);
   const lightFade=1-THREE.MathUtils.smoothstep(bergDepth,12,88);
   if(bergSun)bergSun.intensity=Number($('berg-key-intensity').value)*(.10+.90*lightFade);
   if(bergScene.fog){bergScene.fog.color.setRGB(.025*(1-lightFade)+.004,.095*(1-lightFade)+.008,.13*(1-lightFade)+.014);bergScene.fog.density=.009+.024*(1-lightFade);}
-  const stage=$('berg-stage');if(stage){const deep=THREE.MathUtils.smoothstep(bergDepth,18,92);stage.style.background=deep>.01?'radial-gradient(ellipse at 50% 18%, '+(deep>.65?'#07111a':'#0d2b3a')+' 0%, #06131d 48%, #010306 100%)':'radial-gradient(ellipse at 50% 24%,#173b4a 0%,#0a202c 43%,#02080d 78%,#010306 100%)';}
-  bergShafts.forEach((beam,i)=>{beam.material.opacity=.48*bergShaftIntensity*(1-THREE.MathUtils.smoothstep(bergDepth,8,72))*(.82+.18*Math.sin(performance.now()*.0007+i));});
+  const stage=$('berg-stage');if(stage)stage.style.background='transparent';
+  /* light shafts intentionally disabled */
   bergRender();
  }
 }
 function bergShowLevelTitle(index){
   const host=$('berg-title-overlay');if(!host||index<0||index>=bergLevelNames.length)return;
   bergActiveTitle=index;const title=bergLevelNames[index]||' ';
-  const previous=[...host.children].filter(node=>node.classList?.contains('berg-title-char')).map(node=>node.cloneNode(true));
-  host.querySelector('.berg-title-old')?.remove();host.replaceChildren();
+  host.replaceChildren();
   host.dataset.effect=$('berg-type-effect')?.value||'dissolve';host.style.fontFamily=$('berg-typeface')?.value||'Manrope';
   host.style.fontSize='clamp(24px,5vw,64px)';host.style.transform='scale('+Number($('berg-type-scale')?.value||1)+')';
-  const stagger=Number($('berg-type-stagger')?.value||45);
-  if(previous.length){const oldLayer=document.createElement('span');oldLayer.className='berg-title-old';previous.forEach((span,i)=>{span.style.setProperty('--delay',((previous.length-i-1)*18)+'ms');oldLayer.append(span)});host.append(oldLayer);setTimeout(()=>oldLayer.remove(),900);}
+  const stagger=0;
   [...title].forEach((char,i)=>{const span=document.createElement('span');span.className='berg-title-char';span.textContent=char===' '?' ':char;span.style.setProperty('--delay',(i*stagger)+'ms');host.append(span)});
   const description=document.createElement('span');description.className='berg-title-description';description.textContent=bergLevelDescriptions[index]||'';host.append(description);
 }
@@ -582,13 +591,29 @@ $('berg-water-preset').addEventListener('change',e=>{
  $('berg-water-roughness-value').textContent=p.rough.toFixed(2);$('berg-water-waves-value').textContent=p.waves.toFixed(2);$('berg-water-opacity-value').textContent=p.opacity.toFixed(2);bergApplyWaterSettings();
 });
 $('berg-level-add').addEventListener('click',()=>{if(bergLevelNames.length>=9)return;bergLevelNames.push('NEW LEVEL');bergLevelDescriptions.push('Add a short description for this depth.');bergApplyLevelCount();});
+let bergIdleMotion=false;
+function bergMoveLevel(step){
+ bergStop();bergFilmIntroActive=false;cancelAnimationFrame(bergFilmIntroFrame);
+ const current=Math.round(bergDepth/100*(bergLevelNames.length-1));
+ const next=THREE.MathUtils.clamp(current+step,0,bergLevelNames.length-1);
+ bergSetDepth(next/(bergLevelNames.length-1||1)*100);bergUpdatePlayLabel();
+ const label=$('berg-lift-index');if(label)label.textContent=String(next+1).padStart(2,'0')+' / '+String(bergLevelNames.length).padStart(2,'0');
+}
+$('berg-level-up').addEventListener('click',()=>bergMoveLevel(-1));
+$('berg-level-down').addEventListener('click',()=>bergMoveLevel(1));
+$('berg-idle-toggle').addEventListener('click',()=>{
+ bergIdleMotion=!bergIdleMotion;
+ const b=$('berg-idle-toggle');b.classList.toggle('active',bergIdleMotion);b.setAttribute('aria-pressed',String(bergIdleMotion));
+});
 function bergVisualTick(now){
  if(!bergRenderer)return;
  if(!$('bogdaizberg-view')?.classList.contains('active')){bergVisualFrame=0;return;}
  const t=now*.001;
  if(bergCaustics){bergCaustics.offset.set((t*.003)%1,(t*.0017)%1);}
   if(bergDust){bergDust.rotation.y=Math.sin(t*.09)*.025;bergDust.position.y=Math.sin(t*.16)*.12;}
-  if(bergCamera){bergCamera.position.x=Math.sin(t*.12)*.075;bergCamera.position.z=15.5-bergDepth*.025+Math.sin(t*.17)*.035;}
+  if(bergCamera&&bergIdleMotion){bergCamera.position.x=Math.sin(t*.12)*.035;bergCamera.position.z=19.2-bergDepth*.025+Math.sin(t*.17)*.018;}
+ if(bergIce&&bergIdleMotion){bergIce.position.y=-bergLevelNames.length*2*.5291667+Math.sin(t*.22)*.022;bergIce.rotation.z=Math.sin(t*.16)*.0025;}
+ else if(bergIce){bergIce.position.y=-bergLevelNames.length*2*.5291667;bergIce.rotation.z=0;}
  if(bergWater?.material?.bumpMap){bergWater.material.bumpMap.offset.set((t*.0018)%1,(t*.0011)%1);}
  if(bergWater&&bergWater.geometry&&bergWaterBase){
   const a=bergWater.geometry.attributes.position;
@@ -659,7 +684,7 @@ $('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStop(
 $('bogdaizberg-home').onclick=()=>show('home');
 
 $('berg-play').onclick=()=>{if(bergPlaying||bergFilmIntroActive){bergFilmIntroActive=false;cancelAnimationFrame(bergFilmIntroFrame);bergStop();$('berg-editorial-intro').classList.remove('playing')}else{bergStartFilm()}};
-$('berg-reset').onclick=()=>{bergStop();bergSetDepth(0);bergUpdatePlayLabel()};
+$('berg-reset').onclick=()=>{bergStop();bergSetDepth(0);bergUpdatePlayLabel();bergIdleMotion=false;$('berg-idle-toggle').classList.remove('active');$('berg-idle-toggle').setAttribute('aria-pressed','false');};
 $('berg-depth').oninput=e=>{bergStop();bergSetDepth(e.target.value);bergUpdatePlayLabel()};
 function bergApplyLighting(){
  if(!bergScene)return;
