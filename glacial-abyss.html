@@ -12,7 +12,7 @@
 .studio.open{display:grid;gap:14px}.studio-head{font:10px "Courier New",monospace;letter-spacing:.16em;color:#dff6fc;display:flex;justify-content:space-between}
 .control{display:grid;gap:6px}.control label{display:flex;justify-content:space-between;font:9px "Courier New",monospace;letter-spacing:.1em;color:#91b2bf}.control output{color:#e4f8ff}
 .studio input[type=range]{width:100%}.studio-actions{display:flex;gap:6px}.studio-actions button{flex:1;height:32px}
-#settings{position:fixed;right:clamp(18px,3vw,46px);top:clamp(18px,3vh,34px);height:32px;padding:0 12px}
+#settings{position:fixed;right:calc(clamp(18px,3vw,46px) + 150px);top:clamp(18px,3vh,34px);height:32px;padding:0 12px;bottom:auto;transform:none}
 #render{background:#c7edf7!important;color:#061720!important;border-color:#c7edf7!important;font-weight:bold}
 @media(max-width:650px){.studio{top:56px;right:12px;width:220px}.top{max-width:60vw}.brand b{font-size:20px}#scene{width:100vw;height:auto}}
 .hud{position:fixed;inset:0;pointer-events:none}
@@ -35,7 +35,7 @@ input[type=range]{width:100%;accent-color:#c7edf7;cursor:pointer}
 .readout{text-align:right;font:9px/1.7 "Courier New",monospace;letter-spacing:.1em;color:#86a7b4}
 .readout strong{display:block;color:#e5f7fc;font-size:12px;font-weight:400}
 .back{position:fixed;right:clamp(18px,3vw,46px);top:clamp(18px,3vh,34px);height:32px;padding:0 12px;text-decoration:none;display:flex;align-items:center}
-@media(max-width:650px){.meta{display:none}.bottom{align-items:stretch;flex-direction:column-reverse}.progress{width:100%}.readout{text-align:left}.side{right:12px}.side button{width:34px;height:34px}.transport button{padding:0 10px}.back{top:auto;bottom:104px}}
+@media(max-width:650px){.meta{display:none}.bottom{align-items:stretch;flex-direction:column-reverse}.progress{width:100%}.readout{text-align:left}.side{right:12px}.side button{width:34px;height:34px}.transport button{padding:0 10px} .back{top:auto;bottom:104px}#settings{right:12px;top:12px;bottom:auto}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
