@@ -635,7 +635,7 @@ function bergStartFilm(){
  bergFilmIntroActive=true;bergFilmIntroStart=performance.now();$('berg-play').textContent='Ⅱ INTRO…';
  const introTick=now=>{
   if(!bergFilmIntroActive)return;
-  if(now-bergFilmIntroStart>=3300){
+  if(now-bergFilmIntroStart>=5200){
    bergFilmIntroActive=false;intro.classList.remove('playing');
    bergTransitionFrom=0;bergTransitionTo=100;bergTransitionDuration=30000/(Number($('berg-speed').value)||.8);
    bergPlaying=true;bergTransitionStart=performance.now();$('berg-play').textContent='Ⅱ FILM';
