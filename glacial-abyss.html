@@ -3,305 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GLACIAL / ABYSS — YS665VS</title>
+<title>GLACIAL ABYSS — YS665VS</title>
 <style>
-:root{color-scheme:dark;--ice:#c7edf7;--line:rgba(195,231,243,.2);--muted:#7594a2}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#041018;color:#e8f7fb;font-family:Arial,Helvetica,sans-serif}
-#scene{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw, calc(100vh * 1.7777778));aspect-ratio:16/9;background:#02080d;box-shadow:0 0 0 1px rgba(195,231,243,.18),0 24px 100px rgba(0,0,0,.45)}canvas{display:block;width:100%;height:100%}
-.studio{position:fixed;right:clamp(18px,3vw,46px);top:76px;width:246px;padding:15px;background:rgba(3,17,25,.88);border:1px solid var(--line);backdrop-filter:blur(18px);pointer-events:auto;display:none;z-index:5}
-.studio.open{display:grid;gap:14px}.studio-head{font:10px "Courier New",monospace;letter-spacing:.16em;color:#dff6fc;display:flex;justify-content:space-between}
-.control{display:grid;gap:6px}.control label{display:flex;justify-content:space-between;font:9px "Courier New",monospace;letter-spacing:.1em;color:#91b2bf}.control output{color:#e4f8ff}
-.studio input[type=range]{width:100%}.studio-actions{display:flex;gap:6px}.studio-actions button{flex:1;height:32px}
-#settings{position:fixed;right:calc(clamp(18px,3vw,46px) + 150px);top:clamp(18px,3vh,34px);height:32px;padding:0 12px;bottom:auto;transform:none}
-#render{background:#c7edf7!important;color:#061720!important;border-color:#c7edf7!important;font-weight:bold}
-@media(max-width:650px){.studio{top:56px;right:12px;width:220px}.top{max-width:60vw}.brand b{font-size:20px}#scene{width:100vw;height:auto}}
-.hud{position:fixed;inset:0;pointer-events:none}
-.top{position:absolute;left:clamp(18px,3vw,46px);top:clamp(18px,3vh,34px);display:flex;align-items:flex-start;gap:24px}
-.brand{font:700 10px/1.2 "Courier New",monospace;letter-spacing:.22em;color:#b9dce8}
-.brand b{display:block;margin-top:8px;font:800 clamp(19px,2.8vw,32px)/.92 Arial,sans-serif;letter-spacing:-.065em;color:#effbff}
-.meta{margin-top:3px;padding-left:18px;border-left:1px solid var(--line);font:9px/1.7 "Courier New",monospace;letter-spacing:.12em;color:#82a4b2}
-.meta span{color:#d9f4fc}
-.side{position:absolute;right:clamp(16px,3vw,42px);top:50%;transform:translateY(-50%);display:grid;gap:7px;pointer-events:auto}
-.side button,.transport button,.back{border:1px solid var(--line);background:rgba(3,17,25,.55);color:#dff6fc;font:10px "Courier New",monospace;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(14px)}
-.side button{width:40px;height:40px;font-size:15px}
-.side button:hover,.transport button:hover,.back:hover{border-color:#d5f4ff;background:rgba(124,190,211,.16)}
-.bottom{position:absolute;left:clamp(18px,3vw,46px);right:clamp(18px,3vw,46px);bottom:clamp(18px,3vh,34px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
-.transport{display:flex;align-items:center;gap:7px;pointer-events:auto}
-.transport button{height:38px;padding:0 15px}
-.transport .primary{background:#d9f4fc;color:#071821;border-color:#d9f4fc;font-weight:700}
-.progress{width:min(30vw,360px);display:grid;gap:7px}
-.progress-head{display:flex;justify-content:space-between;font:9px "Courier New",monospace;letter-spacing:.12em;color:#8daebb}
-input[type=range]{width:100%;accent-color:#c7edf7;cursor:pointer}
-.readout{text-align:right;font:9px/1.7 "Courier New",monospace;letter-spacing:.1em;color:#86a7b4}
-.readout strong{display:block;color:#e5f7fc;font-size:12px;font-weight:400}
-.back{position:fixed;right:clamp(18px,3vw,46px);top:clamp(18px,3vh,34px);height:32px;padding:0 12px;text-decoration:none;display:flex;align-items:center}
-@media(max-width:650px){.meta{display:none}.bottom{align-items:stretch;flex-direction:column-reverse}.progress{width:100%}.readout{text-align:left}.side{right:12px}.side button{width:34px;height:34px}.transport button{padding:0 10px} .back{top:auto;bottom:104px}#settings{right:12px;top:12px;bottom:auto}}
+:root{--paper:#e8f0ef;--ink:#081b27;--acid:#b9e8ed}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071722;color:var(--paper);font-family:Arial,Helvetica,sans-serif}
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:#071722}
+#frame{position:relative;width:min(100vw,177.7778vh);height:min(56.25vw,100vh);overflow:hidden;background:#0a2635}
+canvas{width:100%;height:100%;display:block}
+.ui{position:absolute;inset:0;pointer-events:none}
+.mast{position:absolute;left:4.1%;top:5.4%;display:flex;align-items:flex-start;gap:24px}
+.kicker,.micro{font:10px/1.5 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(225,243,242,.65)}
+.wordmark{font-size:clamp(20px,3.2vw,44px);font-weight:800;letter-spacing:-.075em;line-height:.82;margin-top:9px}
+.edition{border-left:1px solid rgba(220,242,244,.28);padding-left:16px;margin-top:2px}
+.edition b{display:block;color:#eaf5f2;font-weight:400}
+.chapter{position:absolute;left:4.1%;top:48%;transform:translateY(-50%);max-width:30%;transition:opacity .2s}
+.chapter .number{font:11px 'Courier New',monospace;letter-spacing:.16em;color:#b9e8ed}
+.chapter h1{font-size:clamp(28px,5.8vw,82px);line-height:.84;letter-spacing:-.075em;margin:14px 0 13px;font-weight:800}
+.chapter p{font:10px/1.6 'Courier New',monospace;letter-spacing:.1em;color:rgba(230,244,242,.68);max-width:230px;text-transform:uppercase}
+.depthmark{position:absolute;right:4.1%;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font:10px 'Courier New',monospace;letter-spacing:.2em;color:rgba(224,242,243,.6)}
+.footer{position:absolute;left:4.1%;right:4.1%;bottom:5%;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.transport{display:flex;gap:8px;pointer-events:auto}
+button{border:1px solid rgba(223,242,243,.34);background:rgba(5,23,34,.28);color:#e9f4f1;padding:11px 15px;font:10px 'Courier New',monospace;letter-spacing:.12em;cursor:pointer}
+button:hover,button.active{background:#d9e9e6;color:#09202c;border-color:#d9e9e6}
+.timeline{flex:1;max-width:360px;display:grid;gap:8px}
+.timeline .line{height:1px;background:rgba(230,244,242,.25);position:relative}
+.timeline .fill{height:1px;width:0;background:#d9f0ed;position:absolute;left:0;top:0}
+input{width:100%;accent-color:#d9f0ed;cursor:pointer}
+.timeline .labels{display:flex;justify-content:space-between;font:9px 'Courier New',monospace;letter-spacing:.12em;color:rgba(230,244,242,.6)}
+.readout{text-align:right;font:10px/1.5 'Courier New',monospace;letter-spacing:.12em;color:rgba(230,244,242,.65)}
+.readout b{display:block;color:#eff8f5;font-weight:400;font-size:13px}
+@media(max-width:650px){.edition{display:none}.chapter{max-width:42%;top:47%}.chapter h1{font-size:clamp(27px,8vw,48px)}.chapter p{font-size:8px}.footer{flex-wrap:wrap}.timeline{order:3;flex-basis:100%;max-width:none}.transport button{padding:9px 10px}.readout{font-size:8px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body>
-<div id="scene"></div>
-<div class="hud">
- <div class="top"><div class="brand">YS665VS / FIELD STUDY<b>GLACIAL<br>ABYSS</b></div><div class="meta">ENVIRONMENT 002<br><span>ICEBERG / ABOVE & BELOW</span><br>REALTIME / PROCEDURAL</div></div>
- <a class="back" href="index.html">← MOTION LIBRARY</a>
- <button id="settings" class="back">⚙ STUDIO</button>
- <section class="studio" id="studio">
-  <div class="studio-head"><span>SHOT SETTINGS</span><span>NEWPORT / 16:9</span></div>
-  <div class="control"><label for="duration">TRAVERSE DURATION <output id="duration-out">18 S</output></label><input id="duration" type="range" min="6" max="60" value="18"></div>
-  <div class="control"><label for="fog">ATMOSPHERE <output id="fog-out">0.018</output></label><input id="fog" type="range" min="5" max="35" value="18"></div>
-  <div class="control"><label for="exposure">EXPOSURE <output id="exposure-out">1.12</output></label><input id="exposure" type="range" min="70" max="160" value="112"></div>
-  <div class="studio-actions"><button id="frame">FRAME 16:9</button><button id="close-studio">CLOSE</button></div>
- </section>
- <div class="side"><button id="rise" aria-label="Raise camera">↑</button><button id="lower" aria-label="Lower camera">↓</button><button id="idle" aria-label="Toggle drift">◌</button></div>
- <div class="bottom">
-  <div class="transport"><button class="primary" id="play">▶ PLAY</button><button id="reset">RESET</button><button id="render">● RENDER WEBM</button><button id="still">↧ FRAME PNG</button></div>
-  <div class="progress"><div class="progress-head"><span>CAMERA / DESCENT</span><span id="pct">00%</span></div><input id="depth" type="range" min="0" max="100" value="0"></div>
-  <div class="readout"><strong id="zone">ABOVE THE SURFACE</strong>DEPTH <span id="depth-read">000</span> M<br>ICE FIELD / LIVE</div>
+<div id="stage"><div id="frame">
+<canvas id="film" width="1600" height="900"></canvas>
+<div class="ui">
+ <div class="mast"><div><div class="kicker">YS665VS / MOTION STUDY 01</div><div class="wordmark">GLACIAL<br>ABYSS</div></div><div class="edition micro">FIELD NOTE 006<br><b>THE VISIBLE / THE HIDDEN</b><br>16:09 — ICE STUDY</div></div>
+ <div class="chapter" id="chapter"><div class="number" id="chapterNo">01 / 03</div><h1 id="chapterTitle">THE<br>SURFACE</h1><p id="chapterText">A small fraction of what exists.</p></div>
+ <div class="depthmark" id="depthmark">00 M — ABOVE THE WATERLINE</div>
+ <div class="footer">
+  <div class="transport"><button id="play" class="active">PLAY FILM</button><button id="reset">RESTART</button><button id="export">EXPORT WEBM</button></div>
+  <div class="timeline"><div class="line"><div class="fill" id="fill"></div></div><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Film timeline"><div class="labels"><span>ABOVE</span><span>WATERLINE</span><span>THE DEEP</span></div></div>
+  <div class="readout"><b id="depth">000 M</b>DESCENT / 4 200 M</div>
  </div>
 </div>
-<script type="module">
-import * as THREE from 'three';
-const host=document.querySelector('#scene');
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x071d2b);
-scene.fog=new THREE.FogExp2(0x082638,.012);
-const camera=new THREE.PerspectiveCamera(48,16/9,.1,220);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
-renderer.setSize(host.clientWidth,host.clientHeight);
-renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.12;
-host.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xbceeff,0x061521,1.5));
-const sun=new THREE.DirectionalLight(0xe5f8ff,3.4);sun.position.set(-9,18,11);scene.add(sun);
-const underwaterGlow=new THREE.DirectionalLight(0x2d9fbd,2.2);underwaterGlow.position.set(5,-5,-12);scene.add(underwaterGlow);
-const caustic=new THREE.PointLight(0x78d8ed,65,46,1.7);caustic.position.set(-3,-2,-9);scene.add(caustic);
-const rand=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const ice=new THREE.MeshPhysicalMaterial({color:0xb9e5f1,roughness:.2,metalness:.015,transmission:.12,thickness:2.8,ior:1.31,clearcoat:.72,clearcoatRoughness:.12,side:THREE.DoubleSide,vertexColors:true});
-const submerged=new THREE.MeshPhysicalMaterial({color:0x579bb2,roughness:.26,metalness:.025,transmission:.08,thickness:4.5,ior:1.32,clearcoat:.38,clearcoatRoughness:.2,side:THREE.DoubleSide,vertexColors:true});
-
-// One continuous iceberg generated as an implicit ice volume, not stacked rings.
-// Overlapping anisotropic masses create a broad submerged keel and a broken exposed crown.
-function makeIceberg(){
- const masses=[
-  // exposed crown: steep, offset pinnacles
-  {c:[-1.7,6.2,-.2],r:[1.65,3.5,1.45],w:1.0},
-  {c:[-.3,3.1,.15],r:[2.8,3.7,2.2],w:.92},
-  {c:[1.25,1.5,-.45],r:[2.0,2.5,1.75],w:.78},
-  // waterline shoulder
-  {c:[0,-.5,0],r:[4.7,3.2,3.55],w:1.0},
-  {c:[-2.0,-2.4,.8],r:[3.3,3.6,2.7],w:.88},
-  // submerged mass: broad, asymmetric, with a descending keel
-  {c:[.7,-5.0,-.1],r:[5.7,6.2,4.1],w:1.0},
-  {c:[2.6,-9.3,.65],r:[3.45,5.4,2.8],w:.92},
-  {c:[-2.0,-7.6,-1.0],r:[2.7,4.4,2.2],w:.82},
-  {c:[1.4,-13.1,.25],r:[1.75,3.1,1.65],w:.9}
- ];
- const field=(x,y,z)=>{
-  let f=-10;
-  for(const m of masses){
-   const dx=(x-m.c[0])/m.r[0],dy=(y-m.c[1])/m.r[1],dz=(z-m.c[2])/m.r[2];
-   const d=1-Math.sqrt(dx*dx+dy*dy+dz*dz);
-   f=Math.max(f,d*m.w);
-  }
-  const envelope=THREE.MathUtils.smoothstep(f,-.25,.35);
-  const rough=(Math.sin(x*1.7+y*.83+z*.6)*Math.sin(z*1.35-y*.71)+Math.sin(x*.67-z*1.9)*.42)*.065;
-  const fracture=(Math.sin(x*3.4+y*.55)*Math.sin(z*2.8+y*.9))*.028;
-  return f+(rough+fracture)*envelope;
- };
- const step=.58,x0=-9.2,y0=-17.2,z0=-6.5,nx=32,ny=50,nz=23;
- const values=new Float32Array((nx+1)*(ny+1)*(nz+1));
- const idx=(i,j,k)=>((j*(nz+1)+k)*(nx+1)+i);
- for(let j=0;j<=ny;j++)for(let k=0;k<=nz;k++)for(let i=0;i<=nx;i++)
-  values[idx(i,j,k)]=field(x0+i*step,y0+j*step,z0+k*step);
- const tetra=[[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]];
- const cube=[[0,0,0],[1,0,0],[1,0,1],[0,0,1],[0,1,0],[1,1,0],[1,1,1],[0,1,1]];
- const edges=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
- const positions=[],colors=[],indices=[];
- const emitTri=(p1,p2,p3)=>{
-  const base=positions.length/3;
-  for(const p of [p1,p2,p3]){
-   positions.push(p[0],p[1],p[2]);
-   const depth=THREE.MathUtils.clamp((-p[1]+.6)/15,0,1);
-   const facets=.94+rand(Math.floor((p[0]+13)*31+ (p[2]+9)*17+ (p[1]+20)*13)*7)*.1;
-   const c=new THREE.Color().setHSL(.535-depth*.018,.34+depth*.2,(.79-depth*.38)*facets);
-   colors.push(c.r,c.g,c.b);
-  }
-  indices.push(base,base+1,base+2);
- };
- for(let j=0;j<ny;j++)for(let k=0;k<nz;k++)for(let i=0;i<nx;i++){
-  const cp=cube.map(([dx,dy,dz])=>[x0+(i+dx)*step,y0+(j+dy)*step,z0+(k+dz)*step]);
-  const cv=cp.map(([x,y,z],q)=>values[idx(i+cube[q][0],j+cube[q][1],k+cube[q][2])]);
-  if(Math.max(...cv)<0||Math.min(...cv)>0)continue;
-  for(const tet of tetra){
-   const pts=tet.map(q=>cp[q]),vals=tet.map(q=>cv[q]),cuts=[];
-   for(const [u,v] of edges){
-    if((vals[u]<0&&vals[v]>=0)||(vals[v]<0&&vals[u]>=0)){
-     const t=vals[u]/(vals[u]-vals[v]);
-     cuts.push(pts[u].map((n,d)=>n+(pts[v][d]-n)*t));
-    }
-   }
-   if(cuts.length===3)emitTri(cuts[0],cuts[1],cuts[2]);
-   else if(cuts.length===4){emitTri(cuts[0],cuts[1],cuts[2]);emitTri(cuts[0],cuts[2],cuts[3]);}
-  }
- }
- const geo=new THREE.BufferGeometry();
- geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
- geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
- geo.setIndex(indices);geo.computeVertexNormals();
- const body=new THREE.Mesh(geo,ice);body.position.z=-8;scene.add(body);
-
- // Fracture planes embedded in the body: long, tapered blue seams, not decorative floating shards.
- const seamMat=new THREE.MeshBasicMaterial({color:0x3e9ab5,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false});
- for(let q=0;q<13;q++){
-  const curvePts=[];
-  const x=-3.8+rand(q+40)*7.2,z=-8.1+(rand(q+70)-.5)*4.2;
-  const y0=-12+rand(q+90)*17,len=2.2+rand(q+110)*5;
-  for(let n=0;n<6;n++)curvePts.push(new THREE.Vector3(x+Math.sin(n*.9+q)*.28,y0+n*len/5,z+Math.cos(n*.7+q)*.18));
-  const curve=new THREE.CatmullRomCurve3(curvePts);
-  const seam=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.018+rand(q+130)*.025,5,false),seamMat);
-  scene.add(seam);
- }
- // A few small brash-ice fragments at the waterline establish scale.
- for(let k=0;k<16;k++){
-  const geo=new THREE.IcosahedronGeometry(.16+rand(k+12)*.48,0),m=new THREE.Mesh(geo,ice);
-  const ang=rand(k+150)*Math.PI*2,r=4.7+rand(k+170)*3.1;
-  m.position.set(Math.cos(ang)*r,.08+rand(k+190)*.3,-8+Math.sin(ang)*r*.72);
-  m.rotation.set(rand(k)*3,rand(k+1)*3,rand(k+2)*3);scene.add(m);
- }
-}
-makeIceberg();
-
-// OCEAN SURFACE / animated directional wave field with Fresnel sky reflection.
-const waterGeo=new THREE.PlaneGeometry(100,100,220,220);
-const waterMat=new THREE.ShaderMaterial({
- uniforms:{uTime:{value:0},uSunDir:{value:new THREE.Vector3(-.42,.82,.38).normalize()},uCamera:{value:camera.position}},
- vertexShader:`
-  uniform float uTime;
-  varying vec3 vWorld;
-  varying vec3 vNormal;
-  varying float vWave;
-  float wave(vec2 p){
-   float t=uTime;
-   return
-    .105*sin(dot(p,normalize(vec2(1.0,.32))*1.15)+t*1.05)+
-    .052*sin(dot(p,normalize(vec2(-.48,1.0))*2.15-t*.72))+
-    .022*sin(dot(p,normalize(vec2(.82,-.57))*4.1+t*1.4))+
-    .009*sin(p.x*8.0+p.y*5.0-t*2.1);
-  }
-  void main(){
-   vec3 p=position;
-   float e=.035;
-   float h=wave(p.xy);
-   float hx=(wave(p.xy+vec2(e,0.0))-wave(p.xy-vec2(e,0.0)))/(2.0*e);
-   float hy=(wave(p.xy+vec2(0.0,e))-wave(p.xy-vec2(0.0,e)))/(2.0*e);
-   p.z+=h;
-   vec3 localN=normalize(vec3(-hx,-hy,1.0));
-   vec4 world=modelMatrix*vec4(p,1.0);
-   vWorld=world.xyz;
-   vNormal=normalize(mat3(modelMatrix)*localN);
-   vWave=h;
-   gl_Position=projectionMatrix*viewMatrix*world;
-  }`,
- fragmentShader:`
-  uniform vec3 uSunDir;
-  uniform vec3 uCamera;
-  varying vec3 vWorld;
-  varying vec3 vNormal;
-  varying float vWave;
-  void main(){
-   vec3 N=normalize(vNormal);
-   if(!gl_FrontFacing) N=-N;
-   vec3 V=normalize(uCamera-vWorld);
-   float above=step(0.0,V.y);
-   float NoV=max(dot(N,V),0.0);
-   float fresnel=.025+.975*pow(1.0-NoV,5.0);
-   vec3 R=reflect(-V,N);
-   float skyMix=clamp(R.y*.5+.5,0.0,1.0);
-   vec3 sky=mix(vec3(.015,.075,.105),vec3(.34,.58,.68),pow(skyMix,.8));
-   sky+=vec3(.16,.27,.31)*pow(max(dot(R,normalize(uSunDir)),0.0),110.0);
-   vec3 deep=mix(vec3(.006,.045,.064),vec3(.018,.16,.20),clamp((vWorld.y+1.0)*.12,0.0,1.0));
-   float crest=smoothstep(.035,.13,vWave);
-   vec3 waterColor=mix(deep,vec3(.045,.24,.29),crest*.25);
-   vec3 color=mix(waterColor,sky,fresnel*above);
-   float sunSpec=pow(max(dot(reflect(-uSunDir,N),V),0.0),180.0);
-   float broadSpec=pow(max(dot(reflect(-uSunDir,N),V),0.0),28.0)*.12;
-   color+=vec3(.72,.88,.92)*(sunSpec*.85+broadSpec);
-   float edge=smoothstep(.0,.22,abs(N.y));
-   color=mix(color,color*vec3(.68,.84,.91),edge*.12);
-   gl_FragColor=vec4(color,1.0);
-   #include <tonemapping_fragment>
-   #include <colorspace_fragment>
-  }`,
- side:THREE.DoubleSide,
- depthWrite:true
-});
-const water=new THREE.Mesh(waterGeo,waterMat);
-water.rotation.x=-Math.PI/2;
-water.position.y=0;
-water.renderOrder=1;
-scene.add(water);
-
-const horizon=new THREE.Mesh(new THREE.PlaneGeometry(180,100),new THREE.MeshBasicMaterial({color:0x092c3a,transparent:true,opacity:.48}));
-horizon.rotation.x=-Math.PI/2;horizon.position.set(0,-18,-8);scene.add(horizon);
-const dustGeo=new THREE.BufferGeometry(),dustPositions=[];
-for(let i=0;i<1100;i++)dustPositions.push((rand(i+200)-.5)*25,(rand(i+500)-.5)*27,(rand(i+800)-.5)*28-8);
-dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
-const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xc5f0ff,size:.035,transparent:true,opacity:.48,sizeAttenuation:true}));scene.add(dust);
-
-let progress=0,playing=false,idle=true,last=0,duration=18,recording=false;
+</div></div>
+<script>
+const canvas=document.getElementById('film'),ctx=canvas.getContext('2d');
+const W=1600,H=900,waterY=315;
+let progress=0,playing=false,recording=false,last=0,duration=22,raf=0;
 const $=id=>document.getElementById(id);
-function pose(v,t=0){
- // A single continuous descent: establish the peak, cross the waterline, reveal the submerged keel.
- const y=8.7-v*22.0+(idle&&!playing?Math.sin(t*.3)*.045:0);
- const z=22-v*5.5;
- camera.position.set(10.5+Math.sin(v*2.4)*.7,y,z);
- const targetY=2.5-v*11.2;
- camera.lookAt(-.35,targetY,-8);
- caustic.position.set(-3+Math.sin(v*4)*2,-1-v*7,-10);
- scene.fog.density=.009+v*.013;
- $('pct').textContent=String(Math.round(v*100)).padStart(2,'0')+'%';
- $('depth-read').textContent=String(Math.round(v*4200)).padStart(3,'0');
- $('zone').textContent=v<.22?'ABOVE THE SURFACE':v<.43?'WATERLINE CROSSING':v<.72?'SUBMERGED BODY':'DEEP ICE / KEEL';
- $('depth').value=Math.round(v*100);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,t)=>a+(b-a)*t;
+function polygon(points,fill,stroke=null,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}}
+function line(x1,y1,x2,y2,color,width=1){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+function draw(t){
+ const cam=progress*690;
+ const submerged=clamp((cam-205)/150,0,1);
+ const bg=ctx.createLinearGradient(0,0,0,H);
+ if(cam<waterY){bg.addColorStop(0,'#102f40');bg.addColorStop(.46,'#183e4e');bg.addColorStop(.461,'#082634');bg.addColorStop(1,'#04131e')}
+ else{bg.addColorStop(0,'#092332');bg.addColorStop(.45,'#061b28');bg.addColorStop(1,'#020b13')}
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Atmospheric shafts and restrained film grain
+ for(let i=0;i<7;i++){const x=170+i*220;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+90,0);ctx.lineTo(x+300,H);ctx.lineTo(x+180,H);ctx.closePath();ctx.fillStyle='rgba(158,220,225,'+(0.012+submerged*.004)+')';ctx.fill()}
+ // distant horizon / graphic depth strata
+ for(let i=0;i<9;i++){const y=waterY+90+i*78-cam*.22;line(0,y,W,y,'rgba(130,198,207,'+(0.035+i*.003)+')',1)}
+ // Iceberg silhouette in world coordinates, transformed by the descending camera.
+ ctx.save();ctx.translate(0,235-cam);
+ const outer=[[800,-18],[755,28],[727,83],[688,128],[648,170],[628,213],[578,252],[552,285],[500,319],[474,358],[420,396],[396,441],[355,484],[340,533],[368,578],[420,625],[485,678],[542,734],[598,791],[655,842],[710,900],[758,956],[800,1000],[846,958],[890,913],[934,866],[981,817],[1038,766],[1080,714],[1124,658],[1160,603],[1195,546],[1208,492],[1180,448],[1135,415],[1090,380],[1050,342],[1010,306],[970,267],[928,226],[892,184],[870,137],[842,90],[820,40]];
+ polygon(outer,'#b7d5d8');
+ // Faceted planes: graphic crystal geometry, not photoreal noise.
+ polygon([[800,-18],[755,28],[727,83],[688,128],[648,170],[628,213],[578,252],[552,285],[500,319],[474,358],[420,396],[396,441],[355,484],[340,533],[368,578],[420,625],[542,734],[655,842],[710,900],[800,1000]],'#d8e9e5');
+ polygon([[800,-18],[820,40],[842,90],[870,137],[892,184],[928,226],[970,267],[1010,306],[1050,342],[1090,380],[1135,415],[1180,448],[1208,492],[1195,546],[1160,603],[1124,658],[1080,714],[1038,766],[981,817],[934,866],[890,913],[846,958],[800,1000],[800,600],[845,455],[820,300]],'#789fac');
+ polygon([[800,-18],[800,1000],[710,900],[655,842],[598,791],[542,734],[485,678],[420,625],[368,578],[340,533],[355,484],[396,441],[420,396],[474,358],[500,319],[552,285],[578,252],[628,213],[648,170],[688,128],[727,83],[755,28]],'rgba(245,250,242,.14)');
+ polygon([[800,1000],[710,900],[655,842],[598,791],[542,734],[485,678],[420,625],[368,578],[340,533],[470,560],[600,585],[735,610],[800,625]],'#7ba7b1');
+ polygon([[800,1000],[846,958],[890,913],[934,866],[981,817],[1038,766],[1080,714],[1124,658],[1160,603],[1195,546],[1208,492],[1110,555],[1020,602],[930,640],[800,680]],'#4f7c8d');
+ // Long ice fractures, deliberately sparse.
+ line(650,174,742,402,'rgba(255,255,255,.34)',3);line(742,402,705,572,'rgba(255,255,255,.2)',2);
+ line(1010,306,930,470,'rgba(224,247,245,.22)',2);line(930,470,985,625,'rgba(224,247,245,.18)',2);
+ line(430,396,590,455,'rgba(255,255,255,.2)',2);line(590,455,542,734,'rgba(255,255,255,.13)',2);
+ ctx.restore();
+ // Waterline: a fine luminous cut with a soft band, moves through the frame as camera descends.
+ const wy=waterY+235-cam;
+ if(wy>-30&&wy<H+30){
+  const band=ctx.createLinearGradient(0,wy-34,0,wy+34);band.addColorStop(0,'rgba(103,192,207,0)');band.addColorStop(.5,'rgba(139,224,228,.18)');band.addColorStop(1,'rgba(103,192,207,0)');
+  ctx.fillStyle=band;ctx.fillRect(0,wy-34,W,68);
+  line(0,wy,W,wy,'rgba(210,246,239,.78)',2);
+  for(let i=0;i<22;i++){const x=i*79+(t*12%79);line(x,wy-3,x+26,wy-3,'rgba(230,250,245,.2)',1)}
+ }
+ // Subtle suspended particles; no glitter or game-like effects.
+ for(let i=0;i<85;i++){const x=(i*197.3+Math.sin(t*.3+i)*18)%W,y=(i*113.7+t*(8+i%4)*3-cam*.18)%H;ctx.fillStyle='rgba(199,234,232,'+(0.08+(i%5)*.018)+')';ctx.fillRect(x,y,2,2)}
+ // Minimal measuring marks, like a printed scientific plate.
+ ctx.strokeStyle='rgba(205,234,232,.16)';ctx.lineWidth=1;for(let i=0;i<21;i++){const y=90+i*34;line(45,y, i%5===0?68:55,y,'rgba(205,234,232,.22)',1)}
+ ctx.restore?.();
 }
-function tick(now){
- requestAnimationFrame(tick);const t=now*.001,dt=Math.min(.05,(now-last)/1000||0);last=now;
- if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;$('play').textContent='▶ PLAY'}pose(progress,t)}
- else if(idle&&progress===0)pose(progress,t);
- dust.position.y=Math.sin(t*.16)*.12;dust.rotation.y=t*.001;
- waterGeo.attributes.position.needsUpdate=true;
- renderer.render(scene,camera);
+function updateText(){
+ const d=Math.round(progress*4200),chap=progress<.28?0:progress<.62?1:2;
+ const data=[
+  ['01 / 03','THE<br>SURFACE','A small fraction of what exists.','00 M — ABOVE THE WATERLINE'],
+  ['02 / 03','THE<br>MASS','Most of the structure remains unseen.','1 176 M — BELOW THE WATERLINE'],
+  ['03 / 03','THE<br>ABYSS','The deeper form. The greater scale.','2 604 M — INTO THE DEEP']
+ ][chap];
+ $('chapterNo').textContent=data[0];$('chapterTitle').innerHTML=data[1];$('chapterText').textContent=data[2];$('depthmark').textContent=data[3];
+ $('depth').textContent=String(d).padStart(3,'0')+' M';$('scrub').value=Math.round(progress*1000);$('fill').style.width=(progress*100)+'%';
 }
-requestAnimationFrame(tick);
-$('play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;$('play').textContent=playing?'Ⅱ PAUSE':'▶ PLAY'};
-$('settings').onclick=()=>$('studio').classList.toggle('open');
-$('close-studio').onclick=()=>$('studio').classList.remove('open');
-$('duration').oninput=e=>{duration=Number(e.target.value);$('duration-out').textContent=duration+' S'};
-$('fog').oninput=e=>{scene.fog.density=Number(e.target.value)/1000;$('fog-out').textContent=scene.fog.density.toFixed(3)};
-$('exposure').oninput=e=>{renderer.toneMappingExposure=Number(e.target.value)/100;$('exposure-out').textContent=renderer.toneMappingExposure.toFixed(2)};
-$('frame').onclick=()=>{host.style.width='min(100vw, calc(100vh * 1.7777778))';host.style.aspectRatio='16 / 9';onResize()};
-$('still').onclick=()=>{renderer.render(scene,camera);const a=document.createElement('a');a.download='YS665VS_ICEBERG.png';a.href=renderer.domElement.toDataURL('image/png');a.click()};
-$('render').onclick=()=>{
- if(!('MediaRecorder'in window)||!renderer.domElement.captureStream){alert('WEBM recording is not supported in this browser.');return}
- if(recording)return;
- const stream=renderer.domElement.captureStream(30);
- const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
- if(!mime){alert('WEBM encoding is not available in this browser.');return}
- const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime});
- rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='YS665VS_ICEBERG.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(t=>t.stop());$('render').textContent='● RENDER WEBM';recording=false};
- progress=0;pose(0);playing=true;recording=true;$('play').textContent='Ⅱ PAUSE';$('render').textContent='● RECORDING…';rec.start();setTimeout(()=>{playing=false;$('play').textContent='▶ PLAY';rec.stop()},duration*1000);
+function render(now){const t=now*.001,dt=Math.min(.05,(now-last)/1000||0);last=now;if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;$('play').textContent='PLAY FILM'}}draw(t);updateText();raf=requestAnimationFrame(render)}
+$('play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;$('play').textContent=playing?'PAUSE':'PLAY FILM';$('play').classList.toggle('active',playing)};
+$('reset').onclick=()=>{progress=0;playing=false;$('play').textContent='PLAY FILM';$('play').classList.add('active')};
+$('scrub').oninput=e=>{progress=Number(e.target.value)/1000;playing=false;$('play').textContent='PLAY FILM'};
+$('export').onclick=()=>{
+ if(!canvas.captureStream||!window.MediaRecorder){alert('Video export is not supported in this browser.');return}
+ if(recording)return;recording=true;progress=0;playing=true;$('export').textContent='RECORDING…';
+ const stream=canvas.captureStream(30),mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+ if(!mime){alert('WebM encoding is unavailable.');recording=false;return}
+ const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime});rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'})),a=document.createElement('a');a.href=url;a.download='GLACIAL_ABYSS_MOTION_STUDY.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(x=>x.stop());recording=false;$('export').textContent='EXPORT WEBM'};
+ rec.start();const stop=()=>{if(rec.state!=='inactive')rec.stop();playing=false;$('play').textContent='PLAY FILM'};setTimeout(stop,duration*1000);
 };
-$('reset').onclick=()=>{playing=false;progress=0;pose(0);$('play').textContent='▶ PLAY'};
-$('depth').oninput=e=>{playing=false;progress=Number(e.target.value)/100;pose(progress);$('play').textContent='▶ PLAY'};
-$('rise').onclick=()=>{progress=Math.max(0,progress-.035);playing=false;pose(progress)};
-$('lower').onclick=()=>{progress=Math.min(1,progress+.035);playing=false;pose(progress)};
-$('idle').onclick=()=>{idle=!idle;$('idle').style.color=idle?'#e8f7fb':'#54717d'};
-function onResize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
-addEventListener('resize',onResize);onResize();pose(0);
+requestAnimationFrame(render);
 </script>
 </body>
 </html>
