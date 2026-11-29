@@ -111,7 +111,7 @@ header h1 span:first-child:after{content:" MOTION SYSTEM";}
 header h1 span:last-child{display:none!important}
 
 /* BOGDAIZBERG — independent 3D descent module */
-.berg-tabs{display:flex;gap:0;border-bottom:1px solid #e5e5e5;margin:8px 0 14px;flex-wrap:wrap}.berg-tab{height:34px;padding:0 14px;border:1px solid transparent;border-bottom:0;background:#fff;color:#999;font:9px "Courier New",monospace}.berg-tab.active{border-color:#e5e5e5;color:#171717;font-weight:700}.berg-tab:disabled{opacity:.45;cursor:default}.berg-stage{position:relative;width:100%;height:clamp(390px,68vh,680px);min-height:350px;overflow:hidden;background:#020609;border:1px solid #151d22}.berg-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}.berg-depth-readout{position:absolute;top:16px;left:17px;display:flex;flex-direction:column;gap:5px;color:#82949d;font:9px "Courier New",monospace;pointer-events:none}.berg-depth-readout strong{color:#e0edf1;font-size:11px;font-weight:400}.berg-stage-caption{position:absolute;right:15px;bottom:13px;color:#61727a;font:8px "Courier New",monospace;letter-spacing:.08em;pointer-events:none}.berg-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #e8e8e8}.berg-control-group,.berg-depth-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.berg-speed-label,.berg-depth-control label{color:#999;font:9px "Courier New",monospace}.berg-controls select{height:32px;border:1px solid #ddd;background:white;padding:0 8px;font:10px "Courier New",monospace}.berg-depth-control input{width:min(220px,36vw);accent-color:#526c78}.berg-depth-control span{min-width:32px;color:#999;font:9px "Courier New",monospace}.berg-footnote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 9px;color:#aaa;font:8px "Courier New",monospace}.berg-levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8}.berg-level{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:62px;padding:11px 8px;border:0;border-right:1px solid #eee;background:#fff;color:#999;text-align:left;cursor:pointer}.berg-level:last-child{border-right:0}.berg-level b{font:9px "Courier New",monospace;color:#bbb}.berg-level span{font:8px "Courier New",monospace}.berg-level.active{background:#f5f7f7;color:#17252b}.berg-level.active b{color:#365867}@media(max-width:650px){.berg-stage{height:62vh;min-height:360px}.berg-levels{grid-template-columns:repeat(3,minmax(0,1fr))}.berg-level:nth-child(3){border-right:0}.berg-level:nth-child(-n+3){border-bottom:1px solid #eee}.berg-depth-control{width:100%}.berg-depth-control input{flex:1}}
+.berg-tabs{display:flex;gap:0;border-bottom:1px solid #e5e5e5;margin:8px 0 14px;flex-wrap:wrap}.berg-tab{height:34px;padding:0 14px;border:1px solid transparent;border-bottom:0;background:#fff;color:#999;font:9px "Courier New",monospace}.berg-tab.active{border-color:#e5e5e5;color:#171717;font-weight:700}.berg-tab:disabled{opacity:.45;cursor:default}.berg-stage{position:relative;width:100%;height:clamp(390px,68vh,680px);min-height:350px;overflow:hidden;background:#020609;border:1px solid #151d22}.berg-stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}.berg-title-overlay{position:absolute;z-index:5;left:7%;right:7%;bottom:12%;text-align:center;pointer-events:none;perspective:700px;color:#eaf7fb;text-shadow:0 2px 24px rgba(85,190,225,.24);font-family:Manrope,Arial,sans-serif;font-size:clamp(24px,5vw,64px);font-weight:700;letter-spacing:-.065em;line-height:.95}.berg-title-overlay .berg-title-char{display:inline-block;transform-origin:50% 70%;animation:berg-title-in .9s cubic-bezier(.16,.72,.2,1) both;animation-delay:var(--delay,0ms)}.berg-title-overlay[data-effect="dissolve"] .berg-title-char{animation-name:berg-title-dissolve}.berg-title-overlay[data-effect="wheel"] .berg-title-char{animation-name:berg-title-wheel}.berg-title-overlay[data-effect="fade"] .berg-title-char{animation-name:berg-title-fade}@keyframes berg-title-in{from{opacity:0;transform:translateY(24px);filter:blur(9px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}@keyframes berg-title-dissolve{from{opacity:0;transform:translateY(16px) scale(.92);filter:blur(12px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}@keyframes berg-title-wheel{from{opacity:0;transform:rotateX(-88deg) translateY(12px);filter:blur(5px)}to{opacity:1;transform:rotateX(0) translateY(0);filter:blur(0)}}@keyframes berg-title-fade{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}.berg-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #e8e8e8}.berg-control-group,.berg-depth-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.berg-speed-label,.berg-depth-control label{color:#999;font:9px "Courier New",monospace}.berg-controls select{height:32px;border:1px solid #ddd;background:white;padding:0 8px;font:10px "Courier New",monospace}.berg-depth-control input{width:min(220px,36vw);accent-color:#526c78}.berg-depth-control span{min-width:32px;color:#999;font:9px "Courier New",monospace}.berg-footnote{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:20px 0 9px;color:#aaa;font:8px "Courier New",monospace}.berg-levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #e8e8e8;border-bottom:1px solid #e8e8e8}.berg-level{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:62px;padding:11px 8px;border:0;border-right:1px solid #eee;background:#fff;color:#999;text-align:left;cursor:pointer}.berg-level:last-child{border-right:0}.berg-level b{font:9px "Courier New",monospace;color:#bbb}.berg-level span{font:8px "Courier New",monospace}.berg-level.active{background:#f5f7f7;color:#17252b}.berg-level.active b{color:#365867}@media(max-width:650px){.berg-stage{height:62vh;min-height:360px}.berg-levels{grid-template-columns:repeat(3,minmax(0,1fr))}.berg-level:nth-child(3){border-right:0}.berg-level:nth-child(-n+3){border-bottom:1px solid #eee}.berg-depth-control{width:100%}.berg-depth-control input{flex:1}}
 .berg-export{margin:18px 0 12px;padding:13px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.berg-export-head{display:flex;justify-content:space-between;color:#999;font:9px "Courier New",monospace;margin-bottom:10px}.berg-export-row{display:flex;align-items:end;gap:9px;flex-wrap:wrap}.berg-export-row label{display:flex;flex-direction:column;gap:5px;color:#999;font:8px "Courier New",monospace}.berg-export-row select{height:32px;min-width:88px;border:1px solid #ddd;border-radius:0;background:#fff;padding:0 7px;color:#333;font:10px "Courier New",monospace}.berg-export-note{margin:9px 0 0;color:#aaa;font:9px/1.5 "Courier New",monospace}.berg-export button:disabled{opacity:.45;cursor:wait}@media(max-width:650px){.berg-export-row{display:grid;grid-template-columns:1fr 1fr}.berg-export-row button{grid-column:1/-1;height:36px}}.berg-model-tools{margin:18px 0 12px;padding:13px 0;border-top:1px solid #e5e5e5;border-bottom:1px solid #e5e5e5}.berg-model-upload{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 14px}.berg-model-upload input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.berg-file-label{display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:0 10px;border:1px solid #bbb;color:#333;font:9px "Courier New",monospace;cursor:pointer}.berg-file-label span{color:#999}.berg-model-status{color:#999;font:9px "Courier New",monospace}.berg-model-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}.berg-model-controls label{display:flex;flex-direction:column;gap:6px;color:#999;font:8px "Courier New",monospace}.berg-model-controls select{height:30px;border:1px solid #ddd;border-radius:0;background:#fff;padding:0 7px;color:#333;font:10px "Courier New",monospace}.berg-model-controls input[type=color]{width:100%;height:30px;border:1px solid #ddd;background:#fff;padding:2px}.berg-model-controls input[type=range]{width:100%;accent-color:#526c78}.berg-model-controls label span{color:#536b75;font-size:9px}.berg-model-note{margin:10px 0 0;color:#aaa;font:9px/1.5 "Courier New",monospace}@media(max-width:650px){.berg-model-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .berg-object-tabs{display:flex;gap:0;border-bottom:1px solid #e8e8e8;margin:8px 0 12px}.berg-object-tab{height:30px;padding:0 12px;border:1px solid transparent;border-bottom:0;background:#fff;color:#999;font:9px "Courier New",monospace;cursor:pointer}.berg-object-tab.active{border-color:#e5e5e5;color:#171717;font-weight:700}.berg-object-panel[hidden],.berg-model-controls[hidden]{display:none}.berg-compact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}.berg-compact-grid label{display:flex;flex-direction:column;gap:6px;color:#999;font:8px "Courier New",monospace}.berg-compact-grid input{width:100%;accent-color:#526c78}.berg-compact-grid span{color:#536b75;font-size:9px}.berg-object-panel .berg-model-upload{margin:8px 0 12px}.berg-water-head{display:flex;justify-content:space-between;margin:17px 0 10px;padding-top:12px;border-top:1px solid #e8e8e8;color:#999;font:8px "Courier New",monospace}.berg-water-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 16px}.berg-water-grid label{display:flex;flex-direction:column;gap:6px;color:#999;font:8px "Courier New",monospace}.berg-water-grid select{height:28px;border:1px solid #ddd;border-radius:0;background:#fff;padding:0 6px;color:#333;font:9px "Courier New",monospace}.berg-water-grid input[type=range]{width:100%;accent-color:#526c78}.berg-water-grid input[type=color]{width:100%;height:28px;border:1px solid #ddd;background:#fff;padding:2px}.berg-water-grid span{color:#536b75;font-size:9px}
 .berg-workspace{display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:14px;align-items:start}
@@ -207,7 +207,7 @@ header h1 span:last-child{display:none!important}
 <nav class="path" aria-label="Путь"><button id="bogdaizberg-home">MOTION LIBRARY</button><span class="sep">/</span><button class="current" disabled>БОГДАЙЗБЕРГ / 001</button></nav>
 <div class="template-header"><div><div class="editorial-meta">MOTION EXPERIMENT / 007</div><h2 class="template-title">БОГДАЙЗБЕРГ</h2><p class="template-subtitle">A descent through a translucent mass of ice.</p></div><div class="template-code">REALTIME<br>3D / DEPTH</div></div>
 <div class="berg-tabs" role="tablist" aria-label="Bogdaizberg modules"><button class="berg-tab active" type="button" aria-selected="true">01 / ANIMATION</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">02 / LEVELS — SOON</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">03 / ASSETS — SOON</button></div>
-<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-depth-readout"><span>DEPTH</span><strong id="berg-depth-label">SURFACE / 000 M</strong></div><div class="berg-stage-caption">GLACIAL ICE · WATER SURFACE · SLOW DESCENT</div></div></div>
+<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated translucent iceberg with underwater camera descent"></canvas><div class="berg-title-overlay" id="berg-title-overlay" aria-live="polite"></div></div></div>
 <div class="berg-controls"><div class="berg-control-group"><button class="small-action" id="berg-play">▶ DESCEND</button><button class="small-action" id="berg-reset">RESET</button><label class="berg-speed-label" for="berg-speed">SPEED</label><select id="berg-speed"><option value=".45">SLOW</option><option value=".8" selected>MEDIUM</option><option value="1.3">FAST</option></select></div><div class="berg-depth-control"><label for="berg-depth">CAMERA DEPTH</label><input id="berg-depth" type="range" min="0" max="100" value="0"><span id="berg-depth-value">0%</span></div></div>
  </div>
  <details class="berg-level-editor" open>
@@ -230,12 +230,31 @@ header h1 span:last-child{display:none!important}
   </div>
  </details>
  <details class="berg-fold">
+  <summary><span>LIGHTING</span><span>KEY / FILL / RIM / SHAFTS</span></summary>
+  <div class="berg-fold-content"><div class="berg-water-grid">
+   <label>KEY LIGHT <input id="berg-key-intensity" type="range" min="0" max="6" step="0.05" value="3.6"><span id="berg-key-intensity-value">3.60</span></label>
+   <label>FILL LIGHT <input id="berg-fill-intensity" type="range" min="0" max="3" step="0.05" value="1.05"><span id="berg-fill-intensity-value">1.05</span></label>
+   <label>RIM LIGHT <input id="berg-rim-intensity" type="range" min="0" max="3" step="0.05" value="1.25"><span id="berg-rim-intensity-value">1.25</span></label>
+   <label>LIGHT COLOR <input id="berg-key-color" type="color" value="#d5f4ff"></label>
+   <label>LIGHT SHAFTS <input id="berg-shaft-intensity" type="range" min="0" max="2" step="0.05" value="1"><span id="berg-shaft-intensity-value">1.00</span></label>
+   <label>LIGHT POSITION <select id="berg-light-angle"><option value="front">FRONT / HIGH</option><option value="side">SIDE / RAKING</option><option value="back">BACK / RIM</option></select></label>
+  </div></div>
+ </details>
+ <details class="berg-fold">
+  <summary><span>TYPOGRAPHY</span><span>LEVEL TITLES / MOTION</span></summary>
+  <div class="berg-fold-content"><div class="berg-water-grid">
+   <label>TYPEFACE <select id="berg-typeface"><option value="Manrope">MANROPE / MODERN</option><option value="Cormorant Garamond">CORMORANT / EDITORIAL</option><option value="IBM Plex Mono">IBM PLEX MONO</option></select></label>
+   <label>TRANSITION <select id="berg-type-effect"><option value="dissolve">LETTER DISSOLVE</option><option value="wheel">IOS WHEEL</option><option value="fade">SOFT FADE</option></select></label>
+   <label>TYPE SCALE <input id="berg-type-scale" type="range" min="0.65" max="1.5" step="0.05" value="1"><span id="berg-type-scale-value">1.00</span></label>
+   <label>LETTER STAGGER <input id="berg-type-stagger" type="range" min="15" max="110" step="5" value="45"><span id="berg-type-stagger-value">45 MS</span></label>
+  </div></div>
+ </details>
+ <details class="berg-fold">
   <summary><span>WATER / ENVIRONMENT</span><span>SURFACE + REFLECTIONS</span></summary>
   <div class="berg-fold-content">
    <div class="berg-water-grid">
     <label>WATER MATERIAL <select id="berg-water-preset"><option value="glacial">GLACIAL / CLEAR</option><option value="dark">DARK MIRROR</option><option value="matte">MATTE DEEP</option><option value="rough">ROUGH SURFACE</option></select></label>
     <label>WATER COLOR <input id="berg-water-color" type="color" value="#071b25"></label>
-    <label>BACKGROUND <select id="berg-background-preset"><option value="transparent">TRANSPARENT</option><option value="chroma">CHROMA GREEN</option><option value="navy">DEEP BLUE</option><option value="black">BLACK</option><option value="white">WHITE</option></select></label>
     <label>SURFACE ROUGHNESS <input id="berg-water-roughness" type="range" min="0.02" max="1" step="0.01" value="0.22"><span id="berg-water-roughness-value">0.22</span></label>
     <label>WAVE RELIEF <input id="berg-water-waves" type="range" min="0" max="0.4" step="0.01" value="0.16"><span id="berg-water-waves-value">0.16</span></label>
     <label>WATER OPACITY <input id="berg-water-opacity" type="range" min="0.15" max="1" step="0.01" value="0.88"><span id="berg-water-opacity-value">0.88</span></label>
@@ -263,7 +282,7 @@ import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/exam
 const $=id=>document.getElementById(id);
 /* BOGDAIZBERG — self-contained animation module */
 let bergLevelNames=["SURFACE","UPPER ICE","BLUE ZONE","DEEP WATER","ABYSS","THE BOTTOM"];
-let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergVisualFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null,bergWaterBase=null,bergSun=null,bergCrownLight=null,bergCaustics=null,bergShafts=[];
+let bergRenderer=null,bergScene=null,bergCamera=null,bergIce=null,bergCore=null,bergFrame=0,bergVisualFrame=0,bergPlaying=false,bergLast=0,bergDepth=0,bergWater=null,bergWaterBase=null,bergSun=null,bergCrownLight=null,bergFillLight=null,bergRimLight=null,bergCaustics=null,bergShafts=[],bergShaftIntensity=1,bergActiveTitle=-1;
 function bergMakeIce(){
  // High-resolution glacial mass: broad submerged shoulders, fractured crown,
  // irregular erosion at several scales, and a cloudy mineral ice body.
@@ -382,10 +401,10 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
  const iceRoom=new RoomEnvironment();
  bergScene.environment=pmrem.fromScene(iceRoom,.04).texture;
  iceRoom.dispose();pmrem.dispose();bergRenderer.outputColorSpace=THREE.SRGBColorSpace;bergRenderer.toneMapping=THREE.ACESFilmicToneMapping;bergRenderer.toneMappingExposure=1.18;
- bergScene.add(new THREE.HemisphereLight(0x9bd8f0,0x06111a,1.05));
- bergSun=new THREE.DirectionalLight(0xd5f4ff,3.6);bergSun.position.set(-5,10,7);bergScene.add(bergSun);
- bergCrownLight=new THREE.PointLight(0xc8f2ff,34,24,1.55);bergCrownLight.position.set(-1.8,8.7,5.2);bergScene.add(bergCrownLight);
- const rim=new THREE.PointLight(0x3b9fc7,38,35);rim.position.set(5,-5,-4);bergScene.add(rim);
+ bergFillLight=new THREE.HemisphereLight(0x9bd8f0,0x06111a,1.05);bergScene.add(bergFillLight);
+  bergSun=new THREE.DirectionalLight(0xd5f4ff,3.6);bergSun.position.set(-5,10,7);bergScene.add(bergSun);
+  bergCrownLight=new THREE.PointLight(0xc8f2ff,34,24,1.55);bergCrownLight.position.set(-1.8,8.7,5.2);bergScene.add(bergCrownLight);
+  bergRimLight=new THREE.PointLight(0x3b9fc7,38,35);bergRimLight.position.set(5,-5,-4);bergScene.add(bergRimLight);
  bergMakeIce();
  // Procedural moving-water relief: broad, soft wave normals rather than a flat dark sheet.
  const waterCanvas=document.createElement('canvas');waterCanvas.width=512;waterCanvas.height=512;
@@ -417,21 +436,13 @@ function bergInit(){if(bergRenderer)return;const canvas=$('berg-canvas'),stage=$
   bergScene.add(beam);bergShafts.push(beam);
  }
  const line=new THREE.Mesh(new THREE.PlaneGeometry(50,.045),new THREE.MeshBasicMaterial({color:0x8acde0,transparent:true,opacity:.34}));line.position.y=.025;line.rotation.x=0;bergScene.add(line);
- bergResize();window.addEventListener('resize',bergResize);bergApplyBackground();bergApplyLevelCount();bergSetDepth(bergDepth);bergRender();cancelAnimationFrame(bergVisualFrame);bergVisualFrame=requestAnimationFrame(bergVisualTick);}
+ bergResize();window.addEventListener('resize',bergResize);bergApplyLevelCount();bergSetDepth(bergDepth);bergRender();cancelAnimationFrame(bergVisualFrame);bergVisualFrame=requestAnimationFrame(bergVisualTick);}
 function bergApplyAspect(){
  const el=$('berg-stage'),v=$('berg-export-ratio')?.value||'16/9',parts=v.split('/').map(Number),ratio=parts[0]/parts[1],maxH=Math.min(window.innerHeight*.68,680),maxW=el.parentElement.clientWidth||el.clientWidth,w=Math.min(maxW,maxH*ratio),h=w/ratio;
  el.style.width=w+'px';el.style.height=h+'px';el.style.minHeight='0';el.style.marginInline='auto';
  if(bergRenderer){bergRenderer.setSize(Math.max(1,el.clientWidth),Math.max(1,el.clientHeight),false);bergCamera.aspect=ratio;bergCamera.updateProjectionMatrix();bergRender()}
 }
 function bergResize(){if(!bergRenderer)return;bergApplyAspect()}
-const bergBackgrounds={transparent:null,chroma:0x00ff00,navy:0x071b25,black:0x000000,white:0xffffff};
-function bergApplyBackground(){
- const mode=$('berg-background-preset').value,color=bergBackgrounds[mode],stage=$('berg-stage');
- stage.dataset.bg=mode;
- bergScene.background=color===null?null:new THREE.Color(color);
- bergRenderer.setClearColor(color===null?0x000000:color,color===null?0:1);
- bergRender();
-}
 function bergApplyWaterSettings(){
  if(!bergScene)return;
  const color=$('berg-water-color').value;
@@ -448,17 +459,26 @@ function bergApplyWaterSettings(){
 function bergSetDepth(v){
  bergDepth=THREE.MathUtils.clamp(Number(v)||0,0,100);$('berg-depth').value=bergDepth;$('berg-depth-value').textContent=Math.round(bergDepth)+'%';
  const meters=Math.round(bergDepth*(24+(bergLevelNames.length-6)*8)/100);
- $('berg-depth-label').textContent=(bergDepth<2?'SURFACE':bergDepth<35?'UPPER ICE':bergDepth<70?'DEEP WATER':'ABYSS')+' / '+String(meters).padStart(3,'0')+' M';
+ const levelIndex=Math.min(bergLevelNames.length-1,Math.floor(bergDepth/100*bergLevelNames.length));
+ if(levelIndex!==bergActiveTitle)bergShowLevelTitle(levelIndex);
  document.querySelectorAll('.berg-level-jump').forEach(b=>b.classList.toggle('active',Math.abs(Number(b.dataset.depth)-bergDepth)<(50/bergLevelNames.length)));
  if(bergCamera){
   const slope=.205+(bergLevelNames.length-6)*.026;
   bergCamera.position.y=7.8-bergDepth*slope;bergCamera.position.z=15.5-bergDepth*.025;
   bergCamera.lookAt(0,bergCamera.position.y-9.8,0);
   const lightFade=1-THREE.MathUtils.smoothstep(bergDepth,12,88);
-  if(bergSun)bergSun.intensity=3.6*(.10+.90*lightFade);
-  bergShafts.forEach((beam,i)=>{beam.material.opacity=.48*(1-THREE.MathUtils.smoothstep(bergDepth,8,72))*(.82+.18*Math.sin(performance.now()*.0007+i));});
+  if(bergSun)bergSun.intensity=Number($('berg-key-intensity').value)*(.10+.90*lightFade);
+  bergShafts.forEach((beam,i)=>{beam.material.opacity=.48*bergShaftIntensity*(1-THREE.MathUtils.smoothstep(bergDepth,8,72))*(.82+.18*Math.sin(performance.now()*.0007+i));});
   bergRender();
  }
+}
+function bergShowLevelTitle(index){
+ const host=$('berg-title-overlay');if(!host||index<0||index>=bergLevelNames.length)return;
+ bergActiveTitle=index;const title=bergLevelNames[index]||' ';host.replaceChildren();
+ host.dataset.effect=$('berg-type-effect')?.value||'dissolve';host.style.fontFamily=$('berg-typeface')?.value||'Manrope';
+ host.style.fontSize=`calc(clamp(24px,5vw,64px) * ${Number($('berg-type-scale')?.value||1)})`;
+ const stagger=Number($('berg-type-stagger')?.value||45);
+ [...title].forEach((char,i)=>{const span=document.createElement('span');span.className='berg-title-char';span.textContent=char===' '?'\\u00a0':char;span.style.setProperty('--delay',(i*stagger)+'ms');host.append(span)});
 }
 function bergRenderLevels(){
  const host=$('berg-level-inputs');host.innerHTML='';
@@ -467,7 +487,7 @@ function bergRenderLevels(){
   const jump=document.createElement('button');jump.type='button';jump.className='berg-level-jump';jump.textContent=String(index+1).padStart(2,'0');
   jump.dataset.depth=String(index/(bergLevelNames.length-1||1)*100);jump.addEventListener('click',()=>{bergStop();bergSetDepth(Number(jump.dataset.depth));});
   const input=document.createElement('input');input.type='text';input.maxLength=28;input.value=name;input.setAttribute('aria-label','Level '+(index+1)+' name');
-  input.addEventListener('input',()=>{bergLevelNames[index]=input.value;});
+  input.addEventListener('input',()=>{bergLevelNames[index]=input.value;if(bergActiveTitle===index)bergShowLevelTitle(index);});
   row.append(jump,input);host.append(row);
  });
  $('berg-level-count').textContent=String(bergLevelNames.length).padStart(2,'0')+' / 09';
@@ -479,7 +499,6 @@ function bergApplyLevelCount(){
 }
 [['berg-water-roughness','berg-water-roughness-value',2],['berg-water-waves','berg-water-waves-value',2],['berg-water-opacity','berg-water-opacity-value',2]].forEach(([id,out,d])=>$(id).addEventListener('input',e=>{$(out).textContent=Number(e.target.value).toFixed(d);bergApplyWaterSettings()}));
 $('berg-water-color').addEventListener('input',bergApplyWaterSettings);
-$('berg-background-preset').addEventListener('change',bergApplyBackground);
 $('berg-water-preset').addEventListener('change',e=>{
  const presets={glacial:{rough:.22,waves:.16,opacity:.88},dark:{rough:.075,waves:.1,opacity:.94},matte:{rough:.72,waves:.08,opacity:.96},rough:{rough:.86,waves:.34,opacity:.9}};
  const p=presets[e.target.value];$('berg-water-roughness').value=p.rough;$('berg-water-waves').value=p.waves;$('berg-water-opacity').value=p.opacity;
@@ -515,11 +534,26 @@ function bergApplyIceSettings(){
  bergRender();
 }
 [['berg-ice-highlight','berg-ice-highlight-value'],['berg-ice-reflection','berg-ice-reflection-value'],['berg-ice-crown','berg-ice-crown-value']].forEach(([input,out])=>$(input).addEventListener('input',e=>{$(out).textContent=Number(e.target.value).toFixed(2);bergApplyIceSettings()}));
-$('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStop();if(!bergVisualFrame)bergVisualFrame=requestAnimationFrame(bergVisualTick);bergRenderLevels();bergApplyBackground();};
+$('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStop();if(!bergVisualFrame)bergVisualFrame=requestAnimationFrame(bergVisualTick);bergRenderLevels();};
 $('bogdaizberg-home').onclick=()=>show('home');
 $('berg-play').onclick=()=>{if(bergPlaying){bergStop()}else{bergStart()}};
 $('berg-reset').onclick=()=>{bergStop();bergSetDepth(0)};
 $('berg-depth').oninput=e=>{bergStop();bergSetDepth(e.target.value)};
+function bergApplyLighting(){
+ if(!bergScene)return;
+ const key=Number($('berg-key-intensity').value),fill=Number($('berg-fill-intensity').value),rim=Number($('berg-rim-intensity').value);
+ if(bergSun){bergSun.intensity=key;bergSun.color.set($('berg-key-color').value);}
+ if(bergFillLight)bergFillLight.intensity=fill;
+ if(bergRimLight)bergRimLight.intensity=rim*30;
+ const positions={front:[-5,10,7],side:[-10,5,1],back:[4,8,-8]};if(bergSun)bergSun.position.set(...positions[$('berg-light-angle').value]);
+ if(bergCrownLight)bergCrownLight.intensity=26*Number($('berg-ice-crown').value);
+ bergRender();
+}
+[['berg-key-intensity','berg-key-intensity-value'],['berg-fill-intensity','berg-fill-intensity-value'],['berg-rim-intensity','berg-rim-intensity-value'],['berg-shaft-intensity','berg-shaft-intensity-value']].forEach(([id,out])=>$(id).addEventListener('input',e=>{$(out).textContent=Number(e.target.value).toFixed(2);if(id==='berg-shaft-intensity')bergShaftIntensity=Number(e.target.value);bergApplyLighting()}));
+$('berg-key-color').addEventListener('input',bergApplyLighting);$('berg-light-angle').addEventListener('change',bergApplyLighting);
+$('berg-typeface').addEventListener('change',()=>bergShowLevelTitle(bergActiveTitle));$('berg-type-effect').addEventListener('change',()=>bergShowLevelTitle(bergActiveTitle));
+$('berg-type-scale').addEventListener('input',e=>{$('berg-type-scale-value').textContent=Number(e.target.value).toFixed(2);bergShowLevelTitle(bergActiveTitle)});
+$('berg-type-stagger').addEventListener('input',e=>{$('berg-type-stagger-value').textContent=e.target.value+' MS';bergShowLevelTitle(bergActiveTitle)});
 $('berg-export-ratio').onchange=()=>bergApplyAspect();
 $('berg-export-button').onclick=async()=>{
  const button=$('berg-export-button'),note=$('berg-export-note');
