@@ -222,6 +222,41 @@ header h1 span:last-child{display:none!important}
 #berg-stage.berg-stage{background:radial-gradient(ellipse at 50% 20%,#244858 0%,#102b39 42%,#07131c 76%,#020609 100%)!important;border:1px solid #182b35!important}
 #berg-stage .berg-editorial-intro,#berg-stage .berg-title-overlay{display:none!important}
 #berg-stage .berg-level-lift{z-index:14}
+
+/* FIX — optical layer */
+.berg-stage{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 20%,#244858 0%,#102b39 42%,#07131c 76%,#020609 100%)!important}
+.berg-stage .berg-fix-overlay{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;opacity:0;mix-blend-mode:screen;--fix-tint:188,238,255;--fix-alpha:.58;--fix-speed:8s;--fix-scale:42}
+.berg-fix-overlay span{position:absolute;inset:-2%;display:block;pointer-events:none}
+.berg-fix-frost{opacity:0;background:
+ radial-gradient(ellipse at 16% 18%,rgba(var(--fix-tint),.42),transparent 30%),
+ radial-gradient(ellipse at 84% 78%,rgba(var(--fix-tint),.32),transparent 35%),
+ repeating-linear-gradient(127deg,transparent 0 17px,rgba(220,249,255,.10) 18px,transparent 19px 34px),
+ repeating-linear-gradient(42deg,transparent 0 29px,rgba(220,249,255,.08) 30px,transparent 31px 57px);
+ filter:blur(.35px);transform:scale(1.08)}
+.berg-fix-scan{opacity:0;background:repeating-linear-gradient(180deg,rgba(221,248,255,.25) 0 1px,transparent 1px 5px),linear-gradient(90deg,transparent 0%,rgba(var(--fix-tint),.22) 48%,transparent 54%);background-size:100% 6px,200% 100%;animation:bergFixSweep var(--fix-speed) linear infinite}
+.berg-fix-sparks{opacity:0;background:
+ radial-gradient(circle at 18% 24%,rgba(255,255,255,.98) 0 1px,rgba(var(--fix-tint),.6) 2px,transparent 9px),
+ radial-gradient(circle at 73% 19%,rgba(255,255,255,.95) 0 1px,rgba(var(--fix-tint),.65) 2px,transparent 11px),
+ radial-gradient(circle at 81% 72%,rgba(255,255,255,.9) 0 1px,rgba(var(--fix-tint),.55) 2px,transparent 10px),
+ radial-gradient(circle at 31% 83%,rgba(255,255,255,.9) 0 1px,rgba(var(--fix-tint),.55) 2px,transparent 8px);
+ filter:drop-shadow(0 0 7px rgba(var(--fix-tint),.8));animation:bergFixPulse calc(var(--fix-speed)*.72) ease-in-out infinite alternate}
+.berg-stage.fix-frost .berg-fix-overlay,.berg-stage.fix-spark .berg-fix-overlay,.berg-stage.fix-scan .berg-fix-overlay{opacity:var(--fix-alpha)}
+.berg-stage.fix-frost .berg-fix-frost{opacity:1}
+.berg-stage.fix-spark .berg-fix-sparks{opacity:1}
+.berg-stage.fix-scan .berg-fix-scan{opacity:1}
+.berg-stage.fix-prism canvas{filter:invert(1) hue-rotate(155deg) contrast(1.12) saturate(.78)}
+.berg-stage.fix-frost canvas{filter:saturate(.72) contrast(1.12) brightness(.96)}
+.berg-stage.fix-spark canvas{filter:saturate(1.22) contrast(1.05)}
+.berg-stage.fix-scan canvas{filter:contrast(1.12) saturate(.82)}
+@keyframes bergFixSweep{from{background-position:0 0,-100% 0}to{background-position:0 0,100% 0}}
+@keyframes bergFixPulse{from{transform:translate3d(-.4%,.2%,0) scale(.99);opacity:.55}to{transform:translate3d(.5%,-.3%,0) scale(1.025);opacity:1}}
+.berg-fix-window summary span:first-child{color:#d8f4ff}
+.berg-fix-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 13px}
+.berg-fix-preset{min-height:34px;border:1px solid rgba(190,224,238,.22);background:rgba(7,24,34,.72);color:#9bb7c4;font:700 8px/1 "Courier New",monospace;letter-spacing:.08em;cursor:pointer}
+.berg-fix-preset:hover,.berg-fix-preset.active{border-color:#c7efff;background:rgba(139,205,231,.16);color:#f0fbff;box-shadow:inset 0 -2px 0 rgba(196,239,255,.65)}
+.berg-fix-controls label{min-width:0}
+@media(max-width:650px){.berg-fix-presets{grid-template-columns:repeat(5,minmax(0,1fr))}.berg-fix-preset{font-size:7px;min-height:31px}}
+
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><div class="page"><header><h1><span style="display:block;font-size:18px;letter-spacing:-.045em"># SWEET SIX SIX FIVE</span><span style="display:block;margin-top:3px;color:#999;font:10px &quot;Courier New&quot;,monospace;letter-spacing:.02em">Motion systems</span></h1></header><main>
 <section id="home" class="view active">
 <nav class="path" aria-label="Путь"><button class="current" disabled>MOTION LIBRARY</button><span class="sep">/</span><span class="editorial-meta">PERSONAL VISUAL SYSTEMS</span></nav>
@@ -286,7 +321,7 @@ header h1 span:last-child{display:none!important}
 <div class="template-header"><div><div class="editorial-meta">MOTION EXPERIMENT / 007</div><h2 class="template-title">БОГДАЙЗБЕРГ</h2><p class="template-subtitle">A cinematic descent through the iceberg.</p></div><div class="template-code">REALTIME<br>CAMERA / LIGHT / TYPE</div></div>
 <div class="berg-tabs" role="tablist" aria-label="Bogdaizberg modules"><button class="berg-tab active" type="button" aria-selected="true">01 / ANIMATION</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">02 / LEVELS — SOON</button><button class="berg-tab" type="button" disabled title="Будет добавлено позже">03 / ASSETS — SOON</button></div>
 
-<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated iceberg with underwater camera descent"></canvas><div class="berg-level-lift" aria-label="Level navigation"><button type="button" id="berg-level-up" aria-label="Previous level">↑</button><small>LEVEL</small><button type="button" id="berg-idle-toggle" class="berg-idle-toggle" aria-label="Toggle subtle loop" aria-pressed="false">−</button><small id="berg-lift-index">01 / 06</small><button type="button" id="berg-level-down" aria-label="Next level">↓</button></div></div></div>
+<div class="berg-workspace"><div class="berg-main-column"><div class="berg-stage-wrap"><div class="berg-stage" id="berg-stage"><canvas id="berg-canvas" aria-label="Animated iceberg with underwater camera descent"></canvas><div class="berg-fix-overlay" id="berg-fix-overlay" aria-hidden="true"><span class="berg-fix-frost"></span><span class="berg-fix-scan"></span><span class="berg-fix-sparks"></span></div><div class="berg-level-lift" aria-label="Level navigation"><button type="button" id="berg-level-up" aria-label="Previous level">↑</button><small>LEVEL</small><button type="button" id="berg-idle-toggle" class="berg-idle-toggle" aria-label="Toggle subtle loop" aria-pressed="false">−</button><small id="berg-lift-index">01 / 06</small><button type="button" id="berg-level-down" aria-label="Next level">↓</button></div></div></div>
 <div class="berg-controls"><div class="berg-control-group"><button class="small-action" id="berg-play">▶ DESCEND</button><button class="small-action" id="berg-reset">RESET</button><label class="berg-speed-label" for="berg-speed">SPEED</label><select id="berg-speed"><option value=".45">SLOW</option><option value=".8" selected>MEDIUM</option><option value="1.3">FAST</option></select></div><div class="berg-depth-control"><label for="berg-depth">CAMERA DEPTH</label><input id="berg-depth" type="range" min="0" max="100" value="0"><span id="berg-depth-value">0%</span></div></div>
  </div>
  <details class="berg-level-editor" open>
@@ -322,6 +357,26 @@ header h1 span:last-child{display:none!important}
    <label>LIGHT POSITION <select id="berg-light-angle"><option value="front">FRONT / HIGH</option><option value="side">SIDE / RAKING</option><option value="back">BACK / RIM</option></select></label>
   </div></div>
  </details>
+ </details>
+
+ <details class="berg-fold berg-fix-window" open>
+  <summary><span>FIX / OPTICAL LAYER</span><span>FROST · SCAN · PRISM</span></summary>
+  <div class="berg-fold-content">
+   <div class="berg-fix-presets" role="group" aria-label="FIX presets">
+    <button type="button" class="berg-fix-preset active" data-fix="off">OFF</button>
+    <button type="button" class="berg-fix-preset" data-fix="frost">FROST</button>
+    <button type="button" class="berg-fix-preset" data-fix="spark">GLINT</button>
+    <button type="button" class="berg-fix-preset" data-fix="scan">SCAN</button>
+    <button type="button" class="berg-fix-preset" data-fix="prism">INVERT</button>
+   </div>
+   <div class="berg-water-grid berg-fix-controls">
+    <label>INTENSITY <input id="berg-fix-intensity" type="range" min="0" max="100" value="58"><span id="berg-fix-intensity-value">58</span></label>
+    <label>GRAIN / CRYSTAL <input id="berg-fix-scale" type="range" min="1" max="100" value="42"><span id="berg-fix-scale-value">42</span></label>
+    <label>ANIMATION <input id="berg-fix-speed" type="range" min="0" max="100" value="32"><span id="berg-fix-speed-value">32</span></label>
+    <label>FIX TINT <input id="berg-fix-color" type="color" value="#bceeff"></label>
+   </div>
+   <p class="berg-model-note">OPTICAL DISTORTION / SURFACE INTERFERENCE — independent from material and lighting.</p>
+  </div>
  </details>
  <details class="berg-fold" style="display:none">
   <summary><span>WATER / ENVIRONMENT</span><span>SURFACE + REFLECTIONS</span></summary>
@@ -700,6 +755,30 @@ function bergApplyIceSettings(){
 }
 [['berg-ice-highlight','berg-ice-highlight-value'],['berg-ice-reflection','berg-ice-reflection-value'],['berg-ice-crown','berg-ice-crown-value'],['berg-ice-transmission','berg-ice-transmission-value'],['berg-ice-roughness','berg-ice-roughness-value']].forEach(([input,out])=>$(input).addEventListener('input',e=>{$(out).textContent=Number(e.target.value).toFixed(2);bergApplyIceSettings()}));
 $('berg-ice-tint').addEventListener('input',bergApplyIceSettings);
+
+function bergApplyFix(){
+ const stage=$('berg-stage'),canvas=$('berg-canvas');if(!stage||!canvas)return;
+ const mode=document.querySelector('.berg-fix-preset.active')?.dataset.fix||'off';
+ const intensity=Number($('berg-fix-intensity').value)/100;
+ const scale=Number($('berg-fix-scale').value);
+ const speed=Number($('berg-fix-speed').value);
+ const hex=$('berg-fix-color').value;
+ const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(',');
+ const overlay=$('berg-fix-overlay');
+ overlay.style.setProperty('--fix-alpha',String(intensity));
+ overlay.style.setProperty('--fix-tint',rgb);
+ overlay.style.setProperty('--fix-speed',(12.5-speed*.105).toFixed(2)+'s');
+ overlay.style.setProperty('--fix-scale',String(scale));
+ overlay.querySelector('.berg-fix-frost').style.backgroundSize=(70+scale*2)+'px '+(70+scale*2)+'px, '+(95+scale*2.5)+'px '+(95+scale*2.5)+'px, '+(18+scale*.35)+'px '+(18+scale*.35)+'px, '+(29+scale*.5)+'px '+(29+scale*.5)+'px';
+ stage.classList.remove('fix-frost','fix-spark','fix-scan','fix-prism');
+ if(mode!=='off')stage.classList.add('fix-'+mode);
+ document.querySelectorAll('.berg-fix-preset').forEach(b=>b.classList.toggle('active',b.dataset.fix===mode));
+}
+document.querySelectorAll('.berg-fix-preset').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.berg-fix-preset').forEach(x=>x.classList.remove('active'));b.classList.add('active');bergApplyFix()}));
+[['berg-fix-intensity','berg-fix-intensity-value'],['berg-fix-scale','berg-fix-scale-value'],['berg-fix-speed','berg-fix-speed-value']].forEach(([id,out])=>$(id).addEventListener('input',e=>{$(out).textContent=e.target.value;bergApplyFix()}));
+$('berg-fix-color').addEventListener('input',bergApplyFix);
+bergApplyFix();
+
 $('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStop();if(!bergVisualFrame)bergVisualFrame=requestAnimationFrame(bergVisualTick);bergRenderLevels();};
 $('bogdaizberg-home').onclick=()=>show('home');
 
