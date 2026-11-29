@@ -318,7 +318,7 @@ header h1 span:last-child{display:none!important}
    <label>FILL LIGHT <input id="berg-fill-intensity" type="range" min="0" max="3" step="0.05" value="1.05"><span id="berg-fill-intensity-value">1.05</span></label>
    <label>RIM LIGHT <input id="berg-rim-intensity" type="range" min="0" max="3" step="0.05" value="1.25"><span id="berg-rim-intensity-value">1.25</span></label>
    <label>LIGHT COLOR <input id="berg-key-color" type="color" value="#d5f4ff"></label>
-   <label>LIGHT SHAFTS <input id="berg-shaft-intensity" type="range" min="0" max="2" step="0.05" value="1"><span id="berg-shaft-intensity-value">1.00</span></label>
+   
    <label>LIGHT POSITION <select id="berg-light-angle"><option value="front">FRONT / HIGH</option><option value="side">SIDE / RAKING</option><option value="back">BACK / RIM</option></select></label>
   </div></div>
  </details>
@@ -626,7 +626,7 @@ function bergVisualTick(now){
  const t=now*.001;
  if(bergCaustics){bergCaustics.offset.set((t*.003)%1,(t*.0017)%1);}
   if(bergDust){bergDust.rotation.y=Math.sin(t*.09)*.025;bergDust.position.y=Math.sin(t*.16)*.12;}
-  if(bergCamera&&bergIdleMotion){bergCamera.position.x=Math.sin(t*.12)*.035;bergCamera.position.z=19.2-bergDepth*.025+Math.sin(t*.17)*.018;}
+  if(bergCamera&&bergIdleMotion){bergCamera.position.x=Math.sin(t*.12)*.035;bergCamera.position.z=25-bergDepth*.025+Math.sin(t*.17)*.018;}
  if(bergIce&&bergIdleMotion){bergIce.position.y=-bergLevelNames.length*2*.5291667+Math.sin(t*.22)*.022;bergIce.rotation.z=Math.sin(t*.16)*.0025;}
  else if(bergIce){bergIce.position.y=-bergLevelNames.length*2*.5291667;bergIce.rotation.z=0;}
  if(bergWater?.material?.bumpMap){bergWater.material.bumpMap.offset.set((t*.0018)%1,(t*.0011)%1);}
@@ -670,20 +670,11 @@ function bergStart(){
 let bergFilmIntroFrame=0,bergFilmIntroStart=0,bergFilmIntroActive=false;
 function bergStartFilm(){
  bergInit();bergStop();cancelAnimationFrame(bergFilmIntroFrame);
- bergSetDepth(0);bergActiveTitle=-1;bergShowLevelTitle(0);
- const intro=$('berg-editorial-intro');intro.classList.remove('playing');void intro.offsetWidth;intro.classList.add('playing');
- bergFilmIntroActive=true;bergFilmIntroStart=performance.now();$('berg-play').textContent='Ⅱ INTRO…';
- const introTick=now=>{
-  if(!bergFilmIntroActive)return;
-  if(now-bergFilmIntroStart>=5200){
-   bergFilmIntroActive=false;intro.classList.remove('playing');
-   bergTransitionFrom=0;bergTransitionTo=100;bergTransitionDuration=30000/(Number($('berg-speed').value)||.8);
-   bergPlaying=true;bergTransitionStart=performance.now();$('berg-play').textContent='Ⅱ FILM';
-   cancelAnimationFrame(bergFrame);bergFrame=requestAnimationFrame(bergTick);return;
-  }
-  bergFilmIntroFrame=requestAnimationFrame(introTick);
- };
- bergFilmIntroFrame=requestAnimationFrame(introTick);
+ bergFilmIntroActive=false;bergSetDepth(0);
+ bergTransitionFrom=0;bergTransitionTo=100;
+ bergTransitionDuration=30000/(Number($('berg-speed').value)||.8);
+ bergPlaying=true;bergTransitionStart=performance.now();$('berg-play').textContent='Ⅱ FILM';
+ cancelAnimationFrame(bergFrame);bergFrame=requestAnimationFrame(bergTick);
 }
 function bergStop(){bergPlaying=false;cancelAnimationFrame(bergFrame);bergUpdatePlayLabel()}
 function bergApplyIceSettings(){
@@ -712,7 +703,7 @@ $('berg-ice-tint').addEventListener('input',bergApplyIceSettings);
 $('open-bogdaizberg').onclick=()=>{show('bogdaizberg-view');bergInit();bergStop();if(!bergVisualFrame)bergVisualFrame=requestAnimationFrame(bergVisualTick);bergRenderLevels();};
 $('bogdaizberg-home').onclick=()=>show('home');
 
-$('berg-play').onclick=()=>{if(bergPlaying||bergFilmIntroActive){bergFilmIntroActive=false;cancelAnimationFrame(bergFilmIntroFrame);bergStop();$('berg-editorial-intro').classList.remove('playing')}else{bergStartFilm()}};
+$('berg-play').onclick=()=>{if(bergPlaying||bergFilmIntroActive){bergFilmIntroActive=false;cancelAnimationFrame(bergFilmIntroFrame);bergStop()}else{bergStartFilm()}};
 $('berg-reset').onclick=()=>{bergStop();bergSetDepth(0);bergUpdatePlayLabel();bergIdleMotion=false;$('berg-idle-toggle').classList.remove('active');$('berg-idle-toggle').setAttribute('aria-pressed','false');};
 $('berg-depth').oninput=e=>{bergStop();bergSetDepth(e.target.value);bergUpdatePlayLabel()};
 function bergApplyLighting(){
