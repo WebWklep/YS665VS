@@ -7,7 +7,14 @@
 <style>
 :root{color-scheme:dark;--ice:#c7edf7;--line:rgba(195,231,243,.2);--muted:#7594a2}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#041018;color:#e8f7fb;font-family:Arial,Helvetica,sans-serif}
-#scene{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+#scene{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw, calc(100vh * 1.7777778));aspect-ratio:16/9;background:#02080d;box-shadow:0 0 0 1px rgba(195,231,243,.18),0 24px 100px rgba(0,0,0,.45)}canvas{display:block;width:100%;height:100%}
+.studio{position:fixed;right:clamp(18px,3vw,46px);top:76px;width:246px;padding:15px;background:rgba(3,17,25,.88);border:1px solid var(--line);backdrop-filter:blur(18px);pointer-events:auto;display:none;z-index:5}
+.studio.open{display:grid;gap:14px}.studio-head{font:10px "Courier New",monospace;letter-spacing:.16em;color:#dff6fc;display:flex;justify-content:space-between}
+.control{display:grid;gap:6px}.control label{display:flex;justify-content:space-between;font:9px "Courier New",monospace;letter-spacing:.1em;color:#91b2bf}.control output{color:#e4f8ff}
+.studio input[type=range]{width:100%}.studio-actions{display:flex;gap:6px}.studio-actions button{flex:1;height:32px}
+#settings{position:fixed;right:clamp(18px,3vw,46px);top:clamp(18px,3vh,34px);height:32px;padding:0 12px}
+#render{background:#c7edf7!important;color:#061720!important;border-color:#c7edf7!important;font-weight:bold}
+@media(max-width:650px){.studio{top:56px;right:12px;width:220px}.top{max-width:60vw}.brand b{font-size:20px}#scene{width:100vw;height:auto}}
 .hud{position:fixed;inset:0;pointer-events:none}
 .top{position:absolute;left:clamp(18px,3vw,46px);top:clamp(18px,3vh,34px);display:flex;align-items:flex-start;gap:24px}
 .brand{font:700 10px/1.2 "Courier New",monospace;letter-spacing:.22em;color:#b9dce8}
@@ -37,9 +44,17 @@ input[type=range]{width:100%;accent-color:#c7edf7;cursor:pointer}
 <div class="hud">
  <div class="top"><div class="brand">YS665VS / FIELD STUDY<b>GLACIAL<br>ABYSS</b></div><div class="meta">ENVIRONMENT 002<br><span>FRACTURED ICE CANYON</span><br>REALTIME / PROCEDURAL</div></div>
  <a class="back" href="index.html">← MOTION LIBRARY</a>
+ <button id="settings" class="back">⚙ STUDIO</button>
+ <section class="studio" id="studio">
+  <div class="studio-head"><span>SHOT SETTINGS</span><span>NEWPORT / 16:9</span></div>
+  <div class="control"><label for="duration">TRAVERSE DURATION <output id="duration-out">18 S</output></label><input id="duration" type="range" min="6" max="60" value="18"></div>
+  <div class="control"><label for="fog">ATMOSPHERE <output id="fog-out">0.018</output></label><input id="fog" type="range" min="5" max="35" value="18"></div>
+  <div class="control"><label for="exposure">EXPOSURE <output id="exposure-out">1.12</output></label><input id="exposure" type="range" min="70" max="160" value="112"></div>
+  <div class="studio-actions"><button id="frame">FRAME 16:9</button><button id="close-studio">CLOSE</button></div>
+ </section>
  <div class="side"><button id="rise" aria-label="Raise camera">↑</button><button id="lower" aria-label="Lower camera">↓</button><button id="idle" aria-label="Toggle drift">◌</button></div>
  <div class="bottom">
-  <div class="transport"><button class="primary" id="play">▶ ENTER THE ABYSS</button><button id="reset">RESET</button></div>
+  <div class="transport"><button class="primary" id="play">▶ PLAY</button><button id="reset">RESET</button><button id="render">● RENDER WEBM</button><button id="still">↧ FRAME PNG</button></div>
   <div class="progress"><div class="progress-head"><span>CAMERA / TRAVERSE</span><span id="pct">00%</span></div><input id="depth" type="range" min="0" max="100" value="0"></div>
   <div class="readout"><strong id="zone">UPPER RIFT</strong>DEPTH <span id="depth-read">000</span> M<br>ICE FIELD / LIVE</div>
  </div>
@@ -115,7 +130,7 @@ const dustGeo=new THREE.BufferGeometry(),dustPos=[];
 for(let i=0;i<850;i++)dustPos.push((rand(i+200)-.5)*20,rand(i+500)*13-1,(rand(i+800)-.5)*100);
 dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPos,3));
 const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xb9eafa,size:.035,transparent:true,opacity:.52,sizeAttenuation:true}));scene.add(dust);
-let progress=0,playing=false,idle=true,last=0;
+let progress=0,playing=false,idle=true,last=0,duration=18,recording=false;
 function pose(v,t=0){
  const z=30-v*65;
  const y=4.6-v*5.1+(idle?Math.sin(t*.32)*.055:0);
@@ -131,19 +146,38 @@ function pose(v,t=0){
 }
 function tick(now){
  requestAnimationFrame(tick);const t=now*.001,dt=Math.min(.05,(now-last)/1000||0);last=now;
- if(playing){progress=Math.min(1,progress+dt*.027);if(progress>=1)playing=false;pose(progress,t)}
+ if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;document.querySelector('#play').textContent='▶ PLAY'}pose(progress,t)}
  else if(idle&&progress===0)pose(progress,t);
  dust.position.y=Math.sin(t*.16)*.12;dust.rotation.y=t*.002;
  renderer.render(scene,camera);
 }
 requestAnimationFrame(tick);
-document.querySelector('#play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;document.querySelector('#play').textContent=playing?'Ⅱ PAUSE':'▶ ENTER THE ABYSS'};
+document.querySelector('#play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;document.querySelector('#play').textContent=playing?'Ⅱ PAUSE':'▶ PLAY'};
+document.querySelector('#settings').onclick=()=>document.querySelector('#studio').classList.toggle('open');
+document.querySelector('#close-studio').onclick=()=>document.querySelector('#studio').classList.remove('open');
+document.querySelector('#duration').oninput=e=>{duration=Number(e.target.value);document.querySelector('#duration-out').textContent=duration+' S'};
+document.querySelector('#fog').oninput=e=>{scene.fog.density=Number(e.target.value)/1000;document.querySelector('#fog-out').textContent=scene.fog.density.toFixed(3)};
+document.querySelector('#exposure').oninput=e=>{renderer.toneMappingExposure=Number(e.target.value)/100;document.querySelector('#exposure-out').textContent=renderer.toneMappingExposure.toFixed(2)};
+document.querySelector('#frame').onclick=()=>{host.style.width='min(100vw, calc(100vh * 1.7777778))';host.style.aspectRatio='16 / 9';onResize()};
+document.querySelector('#still').onclick=()=>{renderer.render(scene,camera);const a=document.createElement('a');a.download='YS665VS_GLACIAL_ABYSS.png';a.href=renderer.domElement.toDataURL('image/png');a.click()};
+document.querySelector('#render').onclick=()=>{
+ if(!('MediaRecorder' in window)||!renderer.domElement.captureStream){alert('WEBM recording is not supported in this browser.');return}
+ if(recording)return;
+ const stream=renderer.domElement.captureStream(30);
+ const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+ if(!mime){alert('WEBM encoding is not available in this browser.');return}
+ const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime});
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='YS665VS_GLACIAL_ABYSS.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(t=>t.stop());document.querySelector('#render').textContent='● RENDER WEBM';recording=false};
+ progress=0;pose(0);playing=true;recording=true;document.querySelector('#play').textContent='Ⅱ PAUSE';document.querySelector('#render').textContent='● RECORDING…';rec.start();setTimeout(()=>{playing=false;document.querySelector('#play').textContent='▶ PLAY';rec.stop()},duration*1000);
+};
 document.querySelector('#reset').onclick=()=>{playing=false;progress=0;pose(0);document.querySelector('#play').textContent='▶ ENTER THE ABYSS'};
 document.querySelector('#depth').oninput=e=>{playing=false;progress=Number(e.target.value)/100;pose(progress);document.querySelector('#play').textContent='▶ ENTER THE ABYSS'};
 document.querySelector('#rise').onclick=()=>{progress=Math.max(0,progress-.035);playing=false;pose(progress)};
 document.querySelector('#lower').onclick=()=>{progress=Math.min(1,progress+.035);playing=false;pose(progress)};
 document.querySelector('#idle').onclick=()=>{idle=!idle;document.querySelector('#idle').style.color=idle?'#e8f7fb':'#54717d'};
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+function onResize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+addEventListener('resize',onResize);onResize();
 pose(0);
 </script>
 </body>
