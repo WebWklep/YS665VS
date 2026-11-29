@@ -42,7 +42,7 @@ input[type=range]{width:100%;accent-color:#c7edf7;cursor:pointer}
 <body>
 <div id="scene"></div>
 <div class="hud">
- <div class="top"><div class="brand">YS665VS / FIELD STUDY<b>GLACIAL<br>ABYSS</b></div><div class="meta">ENVIRONMENT 002<br><span>FRACTURED ICE CANYON</span><br>REALTIME / PROCEDURAL</div></div>
+ <div class="top"><div class="brand">YS665VS / FIELD STUDY<b>GLACIAL<br>ABYSS</b></div><div class="meta">ENVIRONMENT 002<br><span>ICEBERG / ABOVE & BELOW</span><br>REALTIME / PROCEDURAL</div></div>
  <a class="back" href="index.html">← MOTION LIBRARY</a>
  <button id="settings" class="back">⚙ STUDIO</button>
  <section class="studio" id="studio">
@@ -55,130 +55,159 @@ input[type=range]{width:100%;accent-color:#c7edf7;cursor:pointer}
  <div class="side"><button id="rise" aria-label="Raise camera">↑</button><button id="lower" aria-label="Lower camera">↓</button><button id="idle" aria-label="Toggle drift">◌</button></div>
  <div class="bottom">
   <div class="transport"><button class="primary" id="play">▶ PLAY</button><button id="reset">RESET</button><button id="render">● RENDER WEBM</button><button id="still">↧ FRAME PNG</button></div>
-  <div class="progress"><div class="progress-head"><span>CAMERA / TRAVERSE</span><span id="pct">00%</span></div><input id="depth" type="range" min="0" max="100" value="0"></div>
-  <div class="readout"><strong id="zone">UPPER RIFT</strong>DEPTH <span id="depth-read">000</span> M<br>ICE FIELD / LIVE</div>
+  <div class="progress"><div class="progress-head"><span>CAMERA / DESCENT</span><span id="pct">00%</span></div><input id="depth" type="range" min="0" max="100" value="0"></div>
+  <div class="readout"><strong id="zone">ABOVE THE SURFACE</strong>DEPTH <span id="depth-read">000</span> M<br>ICE FIELD / LIVE</div>
  </div>
 </div>
 <script type="module">
 import * as THREE from 'three';
 const host=document.querySelector('#scene');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x06131d);scene.fog=new THREE.FogExp2(0x071b27,.018);
-const camera=new THREE.PerspectiveCamera(53,innerWidth/innerHeight,.1,180);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x071d2b);
+scene.fog=new THREE.FogExp2(0x082638,.012);
+const camera=new THREE.PerspectiveCamera(48,16/9,.1,220);
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0x9ed8e9,0x061018,1.35));
-const key=new THREE.DirectionalLight(0xd9f5ff,3.2);key.position.set(-8,17,12);scene.add(key);
-const rim=new THREE.DirectionalLight(0x3a9cba,2.1);rim.position.set(8,3,-18);scene.add(rim);
-const fill=new THREE.PointLight(0x8ed9ed,34,55,1.8);fill.position.set(0,1,-24);scene.add(fill);
-const rand=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const iceMat=new THREE.MeshPhysicalMaterial({color:0xb8e4f0,roughness:.29,metalness:.015,transmission:.16,thickness:1.8,ior:1.38,clearcoat:.42,clearcoatRoughness:.24,vertexColors:true,side:THREE.DoubleSide});
-const deepMat=new THREE.MeshPhysicalMaterial({color:0x326c80,roughness:.36,metalness:.02,transmission:.08,thickness:2.4,clearcoat:.3,vertexColors:true});
-function cliff(side,seed){
- const zs=52,ys=8,verts=[],colors=[],indices=[];
- for(let iz=0;iz<=zs;iz++){
-  const z=38-iz*1.65;
-  const wave=Math.sin(iz*.19+seed)*.9+Math.sin(iz*.51+seed*2)*.42;
-  const base=side*(5.5+wave);
-  const peak=11.5+rand(iz+seed*90)*7+Math.sin(iz*.31+seed)*2;
-  for(let iy=0;iy<=ys;iy++){
-   const v=iy/ys;
-   const jag=(rand(iz*19+iy*7+seed*300)-.5)*.65;
-   const x=base+side*(v*v*(rand(iz+seed*7)*2.8)+jag*(.3+v));
-   const y=-1.9+v*peak+(iy===ys?(rand(iz+seed*100)*2.5):0);
-   verts.push(x,y,z);
-   const c=new THREE.Color().setHSL(.53+rand(iz*3+iy+seed)*.025,.32,.48+v*.26+rand(iz+iy*9)*.12);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
+renderer.setSize(host.clientWidth,host.clientHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+host.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xbceeff,0x061521,1.5));
+const sun=new THREE.DirectionalLight(0xe5f8ff,3.4);sun.position.set(-9,18,11);scene.add(sun);
+const underwaterGlow=new THREE.DirectionalLight(0x2d9fbd,2.2);underwaterGlow.position.set(5,-5,-12);scene.add(underwaterGlow);
+const caustic=new THREE.PointLight(0x78d8ed,65,46,1.7);caustic.position.set(-3,-2,-9);scene.add(caustic);
+const rand=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const ice=new THREE.MeshPhysicalMaterial({color:0xb9e5f1,roughness:.2,metalness:.015,transmission:.12,thickness:2.8,ior:1.31,clearcoat:.72,clearcoatRoughness:.12,side:THREE.DoubleSide,vertexColors:true});
+const submerged=new THREE.MeshPhysicalMaterial({color:0x579bb2,roughness:.26,metalness:.025,transmission:.08,thickness:4.5,ior:1.32,clearcoat:.38,clearcoatRoughness:.2,side:THREE.DoubleSide,vertexColors:true});
+
+function makeIceberg(){
+ const rings=[
+  {y:-16.5,r:1.0,offX:-.6,offZ:.2},{y:-14.2,r:2.8,offX:-.4,offZ:.1},
+  {y:-11.5,r:4.6,offX:-.2,offZ:0},{y:-8.5,r:6.2,offX:.3,offZ:.1},
+  {y:-5.5,r:6.8,offX:.5,offZ:0},{y:-2.5,r:5.9,offX:.2,offZ:-.2},
+  {y:0,r:4.7,offX:0,offZ:0},{y:2.5,r:3.9,offX:-.4,offZ:.2},
+  {y:5,r:2.7,offX:-.7,offZ:.4},{y:7.2,r:1.45,offX:-1.0,offZ:.5},
+  {y:8.5,r:.35,offX:-1.25,offZ:.55}
+ ];
+ const N=64,positions=[],colors=[],indices=[];
+ for(let j=0;j<rings.length;j++){
+  const ring=rings[j];
+  for(let i=0;i<N;i++){
+   const a=i/N*Math.PI*2;
+   const n1=(rand(j*91+i*7)-.5)*.23;
+   const n2=Math.sin(a*3+j*.7)*.10+Math.sin(a*7-j*.42)*.055;
+   const r=ring.r*(1+n1+n2);
+   const x=ring.offX+Math.cos(a)*r*(1+.12*Math.sin(a*2+j*.3));
+   const z=ring.offZ+Math.sin(a)*r*.78;
+   const y=ring.y+(rand(i*13+j*27)-.5)*.32;
+   positions.push(x,y,z);
+   const deep=THREE.MathUtils.clamp((-y+1)/17,0,1);
+   const c=new THREE.Color().setHSL(.53-deep*.015,.38+deep*.12,.76-deep*.27+rand(i+j*9)*.07);
    colors.push(c.r,c.g,c.b);
   }
  }
- for(let iz=0;iz<zs;iz++)for(let iy=0;iy<ys;iy++){
-  const a=iz*(ys+1)+iy,b=a+ys+1;
-  if((iz+iy+seed)%2){indices.push(a,b,a+1,b,b+1,a+1)}else{indices.push(a,b,b+1,a,b+1,a+1)}
+ for(let j=0;j<rings.length-1;j++)for(let i=0;i<N;i++){
+  const a=j*N+i,b=j*N+(i+1)%N,c=(j+1)*N+i,d=(j+1)*N+(i+1)%N;
+  if((i+j)%2){indices.push(a,c,b,b,c,d)}else{indices.push(a,c,d,a,d,b)}
  }
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setIndex(indices);g.computeVertexNormals();
- const mesh=new THREE.Mesh(g,iceMat);mesh.material=iceMat;scene.add(mesh);
- // broken, angular buttresses along the cliff face
- for(let k=0;k<22;k++){
-  const z=31-rand(k+seed*50)*66;
-  const h=2.5+rand(k*4+seed)*7.5,w=.7+rand(k*7+seed)*2.1;
-  const x=side*(5.7+rand(k*11+seed)*2.1);
-  const shape=new THREE.BufferGeometry(),p=[
-   x,-1.8,z, x+side*w,-1.8,z+.2, x+side*(w*.55),h,z-.4,
-   x-side*.25,-1.8,z-1.5, x+side*(w*.8),h*.66,z-1.2,
-   x+side*(w*.2),h*.45,z+1.3
-  ];
-  shape.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
-  shape.setIndex([0,1,2,0,2,3,3,2,4,0,3,5,3,4,5,5,2,1,5,1,0]);
-  shape.computeVertexNormals();
-  const shard=new THREE.Mesh(shape,new THREE.MeshPhysicalMaterial({color:0xa9d8e7,roughness:.25,metalness:.01,transmission:.12,thickness:1.2,side:THREE.DoubleSide,flatShading:true}));
-  scene.add(shard);
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+ g.setIndex(indices);g.computeVertexNormals();
+ const body=new THREE.Mesh(g,ice);body.position.z=-8;scene.add(body);
+
+ // Large angular fractures and shelves create a natural, non-spherical silhouette.
+ for(let k=0;k<28;k++){
+  const a=rand(k+40)*Math.PI*2,y=-13+rand(k+90)*19;
+  const radius=y>0?3.1-(y/9)*1.6:5.5+Math.sin((y+14)*.2)*1.2;
+  const x=Math.cos(a)*radius,z=-8+Math.sin(a)*radius*.78;
+  const sx=.45+rand(k*3)*1.55,sy=.5+rand(k*5)*2.1,sz=.5+rand(k*7)*1.35;
+  const shardGeo=new THREE.IcosahedronGeometry(1,0);
+  const p=shardGeo.attributes.position;
+  for(let q=0;q<p.count;q++){const m=.72+rand(k*100+q)*.62;p.setXYZ(q,p.getX(q)*m*sx,p.getY(q)*m*sy,p.getZ(q)*m*sz)}
+  shardGeo.computeVertexNormals();
+  const shard=new THREE.Mesh(shardGeo,y<0?submerged:ice);
+  shard.position.set(x,y,z);shard.rotation.set(rand(k)*2,rand(k+1)*3,rand(k+2)*2);scene.add(shard);
+ }
+ // Detached small ice fragments around the waterline.
+ for(let k=0;k<18;k++){
+  const geo=new THREE.IcosahedronGeometry(.18+rand(k+12)*.58,0);
+  const m=new THREE.Mesh(geo,ice);
+  const a=rand(k+150)*Math.PI*2,r=5.2+rand(k+170)*3.5;
+  m.position.set(Math.cos(a)*r,.12+rand(k+190)*.55,-8+Math.sin(a)*r*.8);
+  m.rotation.set(rand(k)*3,rand(k+1)*3,rand(k+2)*3);scene.add(m);
  }
 }
-cliff(-1,1.3);cliff(1,3.7);
-// Floating fractured ice, deliberately sparse and large enough to read as scale.
-for(let i=0;i<34;i++){
- const g=new THREE.IcosahedronGeometry(.45+rand(i+3)*1.35,0);
- const p=g.attributes.position;
- for(let j=0;j<p.count;j++){const k=1+(rand(i*100+j)-.5)*.55;p.setXYZ(j,p.getX(j)*k,p.getY(j)*k,p.getZ(j)*k)}
- g.computeVertexNormals();
- const m=new THREE.Mesh(g,iceMat);m.position.set((rand(i+20)-.5)*13,-.2+rand(i+80)*8,26-rand(i+40)*68);m.rotation.set(rand(i)*2,rand(i+1)*2,rand(i+2)*2);scene.add(m);
-}
-const waterGeo=new THREE.PlaneGeometry(120,150,1,1);
-const waterMat=new THREE.MeshPhysicalMaterial({color:0x082b3a,roughness:.18,metalness:.12,clearcoat:1,clearcoatRoughness:.12,transparent:true,opacity:.92});
-const water=new THREE.Mesh(waterGeo,waterMat);water.rotation.x=-Math.PI/2;water.position.set(0,-2.1,-12);scene.add(water);
-// Fine suspended ice dust
-const dustGeo=new THREE.BufferGeometry(),dustPos=[];
-for(let i=0;i<850;i++)dustPos.push((rand(i+200)-.5)*20,rand(i+500)*13-1,(rand(i+800)-.5)*100);
-dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPos,3));
-const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xb9eafa,size:.035,transparent:true,opacity:.52,sizeAttenuation:true}));scene.add(dust);
+makeIceberg();
+
+// A transparent, gently rippled ocean surface keeps the underwater silhouette visible.
+const waterGeo=new THREE.PlaneGeometry(100,100,90,90);
+const wp=waterGeo.attributes.position;
+for(let i=0;i<wp.count;i++){const x=wp.getX(i),y=wp.getY(i);wp.setZ(i,Math.sin(x*.16)*.045+Math.cos(y*.13)*.035)}
+waterGeo.computeVertexNormals();
+const waterMat=new THREE.MeshPhysicalMaterial({color:0x2d8199,roughness:.16,metalness:.12,transparent:true,opacity:.27,depthWrite:false,clearcoat:1,clearcoatRoughness:.08,side:THREE.DoubleSide});
+const water=new THREE.Mesh(waterGeo,waterMat);water.rotation.x=-Math.PI/2;water.position.y=0;water.renderOrder=3;scene.add(water);
+
+const horizon=new THREE.Mesh(new THREE.PlaneGeometry(180,100),new THREE.MeshBasicMaterial({color:0x092c3a,transparent:true,opacity:.48}));
+horizon.rotation.x=-Math.PI/2;horizon.position.set(0,-18,-8);scene.add(horizon);
+const dustGeo=new THREE.BufferGeometry(),dustPositions=[];
+for(let i=0;i<1100;i++)dustPositions.push((rand(i+200)-.5)*25,(rand(i+500)-.5)*27,(rand(i+800)-.5)*28-8);
+dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xc5f0ff,size:.035,transparent:true,opacity:.48,sizeAttenuation:true}));scene.add(dust);
+
 let progress=0,playing=false,idle=true,last=0,duration=18,recording=false;
+const $=id=>document.getElementById(id);
 function pose(v,t=0){
- const z=30-v*65;
- const y=4.6-v*5.1+(idle?Math.sin(t*.32)*.055:0);
- const x=Math.sin(v*7.5)*.75;
- camera.position.set(x,y,z);
- camera.lookAt(Math.sin(v*6.2+.7)*.7,y-1.2,z-16);
- camera.rotation.z=Math.sin(v*4.4)*.012;
- fill.position.set(Math.sin(v*4)*4,1.2,z-18);
- document.querySelector('#pct').textContent=String(Math.round(v*100)).padStart(2,'0')+'%';
- document.querySelector('#depth-read').textContent=String(Math.round(v*4200)).padStart(3,'0');
- document.querySelector('#zone').textContent=v<.25?'UPPER RIFT':v<.62?'THE BLUE VAULT':'ABYSSAL PASSAGE';
- document.querySelector('#depth').value=Math.round(v*100);
+ // A single continuous descent: establish the peak, cross the waterline, reveal the submerged keel.
+ const y=5.2-v*11.8+(idle&&!playing?Math.sin(t*.3)*.045:0);
+ const z=19-v*7.5;
+ camera.position.set(Math.sin(v*2.8)*.55,y,z);
+ const targetY=3.1-v*9.5;
+ camera.lookAt(-.25,targetY,-8);
+ caustic.position.set(-3+Math.sin(v*4)*2,-1-v*7,-10);
+ scene.fog.density=.010+v*.009;
+ $('pct').textContent=String(Math.round(v*100)).padStart(2,'0')+'%';
+ $('depth-read').textContent=String(Math.round(v*4200)).padStart(3,'0');
+ $('zone').textContent=v<.22?'ABOVE THE SURFACE':v<.43?'WATERLINE CROSSING':v<.72?'SUBMERGED BODY':'DEEP ICE / KEEL';
+ $('depth').value=Math.round(v*100);
 }
 function tick(now){
  requestAnimationFrame(tick);const t=now*.001,dt=Math.min(.05,(now-last)/1000||0);last=now;
- if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;document.querySelector('#play').textContent='▶ PLAY'}pose(progress,t)}
+ if(playing){progress=Math.min(1,progress+dt/duration);if(progress>=1){playing=false;$('play').textContent='▶ PLAY'}pose(progress,t)}
  else if(idle&&progress===0)pose(progress,t);
- dust.position.y=Math.sin(t*.16)*.12;dust.rotation.y=t*.002;
+ dust.position.y=Math.sin(t*.16)*.12;dust.rotation.y=t*.001;
+ waterGeo.attributes.position.needsUpdate=true;
  renderer.render(scene,camera);
 }
 requestAnimationFrame(tick);
-document.querySelector('#play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;document.querySelector('#play').textContent=playing?'Ⅱ PAUSE':'▶ PLAY'};
-document.querySelector('#settings').onclick=()=>document.querySelector('#studio').classList.toggle('open');
-document.querySelector('#close-studio').onclick=()=>document.querySelector('#studio').classList.remove('open');
-document.querySelector('#duration').oninput=e=>{duration=Number(e.target.value);document.querySelector('#duration-out').textContent=duration+' S'};
-document.querySelector('#fog').oninput=e=>{scene.fog.density=Number(e.target.value)/1000;document.querySelector('#fog-out').textContent=scene.fog.density.toFixed(3)};
-document.querySelector('#exposure').oninput=e=>{renderer.toneMappingExposure=Number(e.target.value)/100;document.querySelector('#exposure-out').textContent=renderer.toneMappingExposure.toFixed(2)};
-document.querySelector('#frame').onclick=()=>{host.style.width='min(100vw, calc(100vh * 1.7777778))';host.style.aspectRatio='16 / 9';onResize()};
-document.querySelector('#still').onclick=()=>{renderer.render(scene,camera);const a=document.createElement('a');a.download='YS665VS_GLACIAL_ABYSS.png';a.href=renderer.domElement.toDataURL('image/png');a.click()};
-document.querySelector('#render').onclick=()=>{
- if(!('MediaRecorder' in window)||!renderer.domElement.captureStream){alert('WEBM recording is not supported in this browser.');return}
+$('play').onclick=()=>{if(progress>=1)progress=0;playing=!playing;$('play').textContent=playing?'Ⅱ PAUSE':'▶ PLAY'};
+$('settings').onclick=()=>$('studio').classList.toggle('open');
+$('close-studio').onclick=()=>$('studio').classList.remove('open');
+$('duration').oninput=e=>{duration=Number(e.target.value);$('duration-out').textContent=duration+' S'};
+$('fog').oninput=e=>{scene.fog.density=Number(e.target.value)/1000;$('fog-out').textContent=scene.fog.density.toFixed(3)};
+$('exposure').oninput=e=>{renderer.toneMappingExposure=Number(e.target.value)/100;$('exposure-out').textContent=renderer.toneMappingExposure.toFixed(2)};
+$('frame').onclick=()=>{host.style.width='min(100vw, calc(100vh * 1.7777778))';host.style.aspectRatio='16 / 9';onResize()};
+$('still').onclick=()=>{renderer.render(scene,camera);const a=document.createElement('a');a.download='YS665VS_ICEBERG.png';a.href=renderer.domElement.toDataURL('image/png');a.click()};
+$('render').onclick=()=>{
+ if(!('MediaRecorder'in window)||!renderer.domElement.captureStream){alert('WEBM recording is not supported in this browser.');return}
  if(recording)return;
  const stream=renderer.domElement.captureStream(30);
  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
  if(!mime){alert('WEBM encoding is not available in this browser.');return}
  const chunks=[],rec=new MediaRecorder(stream,{mimeType:mime});
  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
- rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='YS665VS_GLACIAL_ABYSS.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(t=>t.stop());document.querySelector('#render').textContent='● RENDER WEBM';recording=false};
- progress=0;pose(0);playing=true;recording=true;document.querySelector('#play').textContent='Ⅱ PAUSE';document.querySelector('#render').textContent='● RECORDING…';rec.start();setTimeout(()=>{playing=false;document.querySelector('#play').textContent='▶ PLAY';rec.stop()},duration*1000);
+ rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='YS665VS_ICEBERG.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);stream.getTracks().forEach(t=>t.stop());$('render').textContent='● RENDER WEBM';recording=false};
+ progress=0;pose(0);playing=true;recording=true;$('play').textContent='Ⅱ PAUSE';$('render').textContent='● RECORDING…';rec.start();setTimeout(()=>{playing=false;$('play').textContent='▶ PLAY';rec.stop()},duration*1000);
 };
-document.querySelector('#reset').onclick=()=>{playing=false;progress=0;pose(0);document.querySelector('#play').textContent='▶ ENTER THE ABYSS'};
-document.querySelector('#depth').oninput=e=>{playing=false;progress=Number(e.target.value)/100;pose(progress);document.querySelector('#play').textContent='▶ ENTER THE ABYSS'};
-document.querySelector('#rise').onclick=()=>{progress=Math.max(0,progress-.035);playing=false;pose(progress)};
-document.querySelector('#lower').onclick=()=>{progress=Math.min(1,progress+.035);playing=false;pose(progress)};
-document.querySelector('#idle').onclick=()=>{idle=!idle;document.querySelector('#idle').style.color=idle?'#e8f7fb':'#54717d'};
+$('reset').onclick=()=>{playing=false;progress=0;pose(0);$('play').textContent='▶ PLAY'};
+$('depth').oninput=e=>{playing=false;progress=Number(e.target.value)/100;pose(progress);$('play').textContent='▶ PLAY'};
+$('rise').onclick=()=>{progress=Math.max(0,progress-.035);playing=false;pose(progress)};
+$('lower').onclick=()=>{progress=Math.min(1,progress+.035);playing=false;pose(progress)};
+$('idle').onclick=()=>{idle=!idle;$('idle').style.color=idle?'#e8f7fb':'#54717d'};
 function onResize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
-addEventListener('resize',onResize);onResize();
-pose(0);
+addEventListener('resize',onResize);onResize();pose(0);
 </script>
 </body>
 </html>
